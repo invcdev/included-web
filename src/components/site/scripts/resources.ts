@@ -38,7 +38,7 @@ tags.addEventListener('click',function(e){var btn=e.target.closest('button');if(
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(cur<0)open(2);auto();}else clearInterval(timer);})},{threshold:.2});io.observe(sh);})();
 
 /* ---- original script 1 ---- */
-(function(){var f=document.getElementById('zfan'),zs=[].slice.call(f.children);zs.forEach(function(z){z.addEventListener('click',function(e){if(e.target.closest('.dt'))return;var on=z.classList.contains('on');zs.forEach(function(x){x.classList.remove('on')});if(!on)z.classList.add('on');});});})();
+/* (the field notes fan was replaced by the comic reader, src/components/site/ComicReader.tsx) */
 
 /* ---- original script 2 ---- */
 (function(){var cv=document.getElementById('constel');if(!cv)return;var ctx=cv.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),C=['#5533eb','#0033ff','#00f2ff','#00ff04','#b0ff05','#ffff00'],N=[],S=[];
