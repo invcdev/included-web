@@ -656,6 +656,7 @@ const footerColumns = [
     links: [
       { label: "About", href: "/about" },
       { label: "Instructors & Mentors", href: "/instructors" },
+      { label: "Resources", href: "/resources" },
     ],
   },
   {
