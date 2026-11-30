@@ -7,7 +7,7 @@ import type { ComicChapter } from "@/content/pages/resources";
 import { siteConfig } from "@/config/site";
 import { ComicBlock } from "./ComicBlock";
 import { ComicCover } from "./ComicCover";
-import { chapterHref, coverNo, pageCount, pdfDownloadUrl, pdfPageUrl, type ChapterLink } from "./chapter";
+import { chapterHref, comicPageCount, coverNo, pageCount, pdfDownloadUrl, pdfPageUrl, type ChapterLink } from "./chapter";
 
 const MODE_KEY = "ivc-comic-mode";
 
@@ -17,6 +17,13 @@ const Chevron = ({ d }: { d: string }) => (
   </svg>
 );
 const LEFT = "M15 18l-6-6 6-6";
+
+/** A Cloudinary image at most w wide (other images are used as they are). */
+function sizedPage(url: string, w: number) {
+  return url.includes("res.cloudinary.com/") && url.includes("/image/upload/")
+    ? url.replace("/image/upload/", `/image/upload/w_${w},c_limit,f_auto,q_auto/`)
+    : url;
+}
 
 /** Scroll so an element sits just below the sticky site header and chapter bar. */
 function scrollBelowBar(bar: HTMLElement | null, el: Element | null, behavior: ScrollBehavior = "auto", extra = 0) {
@@ -50,7 +57,9 @@ export function ComicReader({
   const n = pageCount(chapter);
   const live = n > 0;
   const pdf = chapter.pdf;
-  const pdfPages = pdf?.pages ?? 0;
+  // The comic's pages: uploaded page images, or (with none) the pages of its PDF.
+  const usePdfPages = !chapter.pages.length && Boolean(pdf);
+  const comicPages = comicPageCount(chapter);
   const [mode, setMode] = useState<"strip" | "page">("strip");
   const [page, setPage] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -205,8 +214,24 @@ export function ComicReader({
               <button className="tap l" type="button" aria-label="Previous page" onClick={() => turn(-1)} />
               <button className="tap r" type="button" aria-label="Next page" onClick={() => turn(1)} />
               <div className="blocks" ref={blocksRef}>
-                {pdf &&
-                  Array.from({ length: pdfPages }, (_, i) => (
+                {chapter.pages.map((img, i) => (
+                  <figure key={`pg${i}`} className={`panel pdfpage${i === page ? " cur" : ""}`} data-i={i}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary sizes each page */}
+                    <img
+                      src={sizedPage(img.url, 1200)}
+                      srcSet={[800, 1200, 1600].map((w) => `${sizedPage(img.url, w)} ${w}w`).join(", ")}
+                      sizes="(max-width: 760px) 100vw, 760px"
+                      width={img.width}
+                      height={img.height}
+                      alt={img.alt && !/^Page \d+$/.test(img.alt) ? img.alt : `${chapter.title}, page ${i + 1} of ${comicPages}`}
+                      loading={i < 2 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </figure>
+                ))}
+                {usePdfPages &&
+                  pdf &&
+                  Array.from({ length: pdf.pages }, (_, i) => (
                     <figure key={`pdf${i}`} className={`panel pdfpage${i === page ? " cur" : ""}`} data-i={i}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary renders and sizes each PDF page */}
                       <img
@@ -215,7 +240,7 @@ export function ComicReader({
                         sizes="(max-width: 760px) 100vw, 760px"
                         width={pdf.width}
                         height={pdf.height}
-                        alt={`${chapter.title}, page ${i + 1} of ${pdfPages}`}
+                        alt={`${chapter.title}, page ${i + 1} of ${pdf.pages}`}
                         loading={i < 2 ? "eager" : "lazy"}
                         decoding="async"
                       />
@@ -225,8 +250,8 @@ export function ComicReader({
                   <ComicBlock
                     key={i}
                     block={b}
-                    index={pdfPages + i}
-                    className={pdfPages + i === page ? "cur" : undefined}
+                    index={comicPages + i}
+                    className={comicPages + i === page ? "cur" : undefined}
                   />
                 ))}
               </div>
