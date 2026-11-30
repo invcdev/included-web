@@ -8,6 +8,7 @@
  *   object  -> its fields (images, links and [x, y] pairs get their own widgets)
  *   array   -> a list with add / remove / reorder; fixed-length lists can only be edited
  *   string  -> a text box (multi-line for longer text), enum -> a select
+ *   one of several kinds (a zod discriminated union) -> a "Kind" select, then that kind's fields
  *   optional fields -> "Add" / "Remove"
  *
  * Top-level groups read as headed parts of a document; nested groups indent
@@ -33,6 +34,10 @@ export type JsonSchema = {
   minimum?: number;
   maximum?: number;
   exclusiveMinimum?: number;
+  /** A fixed value: the discriminator of one kind in a union. */
+  const?: string;
+  /** The kinds of a discriminated union (z.discriminatedUnion). */
+  oneOf?: JsonSchema[];
 };
 
 type Path = (string | number)[];
@@ -103,11 +108,15 @@ function readablePath(p: string) {
 
 /* ---------- Schema helpers ---------- */
 
+/** An uploaded PDF (a comic): its address and page count, set by the upload. */
+const isPdf = (s: JsonSchema) => Boolean(s.properties?.url && s.properties?.pages && !s.properties?.alt);
 const isImage = (s: JsonSchema) => Boolean(s.properties?.url && s.properties?.width && s.properties?.alt);
 const isLink = (s: JsonSchema) =>
   Boolean(s.properties && Object.keys(s.properties).length === 2 && s.properties.label && s.properties.href);
 
 function emptyFor(s: JsonSchema): unknown {
+  if (s.const !== undefined) return s.const;
+  if (s.oneOf) return emptyFor(s.oneOf[0]);
   if (s.enum) return s.enum[0];
   switch (s.type) {
     case "string":
@@ -135,9 +144,10 @@ function summary(v: unknown): string {
   if (typeof v === "string") return v;
   if (v && typeof v === "object") {
     const o = v as Record<string, unknown>;
-    for (const k of ["title", "name", "label", "q", "k", "heading", "quote", "slug", "day", "value"]) {
-      if (typeof o[k] === "string" && o[k]) return o[k] as string;
+    for (const k of ["title", "name", "label", "q", "k", "heading", "quote", "slug", "day", "value", "text"]) {
+      if (typeof o[k] === "string" && o[k]) return typeof o.kind === "string" ? `${humanise(o.kind)}: ${o[k]}` : (o[k] as string);
     }
+    if (typeof o.kind === "string") return humanise(o.kind);
   }
   return "";
 }
@@ -201,7 +211,11 @@ function GroupHead({
 
 function Field(props: FieldProps) {
   const { schema: s } = props;
+  // A union's discriminator is chosen with the "Kind" select (UnionField), not typed.
+  if (s.const !== undefined) return null;
+  if (s.oneOf) return <UnionField {...props} />;
   if (s.enum) return <EnumField {...props} />;
+  if (s.type === "object" && isPdf(s)) return <PdfField {...props} />;
   if (s.type === "object" && isImage(s)) return <ImageField {...props} />;
   if (s.type === "object" && isLink(s)) return <LinkField {...props} />;
   if (s.type === "object") return <ObjectField {...props} />;
@@ -316,6 +330,62 @@ function EnumField({ name, value, onChange, path, ctx, schema }: FieldProps) {
       </select>
       <FieldError path={path} ctx={ctx} />
     </div>
+  );
+}
+
+/** The discriminator: the property that has a fixed value in every kind. */
+function unionKey(options: JsonSchema[]) {
+  const first = options[0]?.properties ?? {};
+  return Object.keys(first).find((k) => options.every((o) => o.properties?.[k]?.const !== undefined)) ?? "kind";
+}
+
+/** One of several kinds (e.g. a comic panel, a caption or a checklist): pick the kind, then fill in its fields. */
+function UnionField({ name, value, onChange, path, ctx, schema }: FieldProps) {
+  const options = schema.oneOf!;
+  const key = unionKey(options);
+  const v = (value ?? {}) as Record<string, unknown>;
+  const index = Math.max(
+    0,
+    options.findIndex((o) => o.properties?.[key]?.const === v[key]),
+  );
+  const current = options[index];
+  const id = pathKey([...path, key]);
+  const label = (o: JsonSchema) => o.properties?.[key]?.description || humanise(String(o.properties?.[key]?.const));
+  const body = (
+    <>
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor={id}>
+          Kind
+        </label>
+        <select
+          id={id}
+          className={`${styles.input} ${styles.select}`}
+          value={index}
+          onChange={(e) => {
+            // A new kind starts empty, keeping any fields both kinds share (such as a title).
+            const next = emptyFor(options[Number(e.target.value)]) as Record<string, unknown>;
+            const nextProps = options[Number(e.target.value)].properties ?? {};
+            for (const k of Object.keys(v)) if (k !== key && k in nextProps && typeof v[k] === typeof next[k]) next[k] = v[k];
+            onChange(next);
+          }}
+        >
+          {options.map((o, i) => (
+            <option key={i} value={i}>
+              {label(o)}
+            </option>
+          ))}
+        </select>
+        {current.description && <p className={styles.hint}>{current.description}</p>}
+      </div>
+      <ObjectField name="" schema={current} value={v} onChange={onChange} path={path} ctx={ctx} />
+    </>
+  );
+  if (name === "") return body;
+  return (
+    <Group path={path}>
+      <GroupHead path={path} name={name} description={schema.description} />
+      {body}
+    </Group>
   );
 }
 
@@ -548,6 +618,93 @@ function Item({
       </div>
       {shown && <div className={styles.itemBody}>{children}</div>}
     </li>
+  );
+}
+
+/* ---------- PDFs ---------- */
+
+type Pdf = { url: string; publicId?: string; pages: number; width: number; height: number };
+
+/** Upload a PDF to Cloudinary. It renders each page as an image, so the site can show the pages one by one. */
+function PdfField({ name, value, onChange, path, ctx }: FieldProps) {
+  const v = (value ?? { url: "", pages: 1, width: 1, height: 1 }) as Pdf;
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string>();
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const upload = async (file: File) => {
+    setBusy(true);
+    setProblem(undefined);
+    try {
+      if (file.type && file.type !== "application/pdf") throw new Error("Choose a PDF file.");
+      const sig = await getUploadSignature();
+      const form = new FormData();
+      form.append("file", file);
+      form.append("api_key", String(sig.apiKey));
+      form.append("timestamp", String(sig.timestamp));
+      form.append("signature", String(sig.signature));
+      form.append("folder", String(sig.folder));
+      // PDFs go up as images: Cloudinary then counts the pages and can show each one.
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`, { method: "POST", body: form });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error?.message ?? "Upload failed");
+      if (json.format !== "pdf") throw new Error("That file is not a PDF.");
+      onChange({ url: json.secure_url, publicId: json.public_id, pages: json.pages ?? 1, width: json.width, height: json.height });
+    } catch (err) {
+      setProblem(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setBusy(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  const firstPage = v.url ? v.url.replace("/image/upload/", "/image/upload/pg_1,w_240,c_limit,f_auto,q_auto/").replace(/\.pdf$/i, ".jpg") : "";
+  const errors = Object.entries(ctx.errors).filter(([k]) => k === pathKey(path) || k.startsWith(pathKey(path) + "."));
+
+  return (
+    <Group path={path}>
+      <GroupHead path={path} name={name || "PDF"} />
+      <div className={styles.image}>
+        <div className={styles.preview} data-empty={!v.url || undefined}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- admin preview of the first page */}
+          {v.url ? <img src={firstPage} alt="" /> : <span>No PDF</span>}
+        </div>
+        <div className={styles.imageFields}>
+          <div className={styles.imageMeta}>
+            <span className={styles.dimensions}>{v.url ? `${v.pages} page${v.pages === 1 ? "" : "s"}` : "Not uploaded"}</span>
+            {ctx.cloudinary ? (
+              <>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="application/pdf"
+                  hidden
+                  onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])}
+                />
+                <button type="button" className={styles.secondary} disabled={busy} onClick={() => fileRef.current?.click()}>
+                  <Upload /> {busy ? "Uploading…" : v.url ? "Replace PDF" : "Upload PDF"}
+                </button>
+              </>
+            ) : (
+              <span className={styles.hint}>Uploads turn on once Cloudinary is connected.</span>
+            )}
+          </div>
+          {problem && <p className={styles.fieldError}>{problem}</p>}
+          {v.url && (
+            <p className={styles.hint}>
+              <a href={v.url} target="_blank" rel="noopener noreferrer">
+                Open the uploaded PDF
+              </a>
+            </p>
+          )}
+          {errors.map(([k, msg]) => (
+            <p key={k} className={styles.fieldError}>
+              {msg}
+            </p>
+          ))}
+        </div>
+      </div>
+    </Group>
   );
 }
 
