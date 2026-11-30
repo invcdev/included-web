@@ -1,10 +1,13 @@
 import type { ComicChapter, ComicPdf } from "@/content/pages/resources";
 
-/** A chapter is live (readable) once it has a PDF or blocks; until then it shows as coming soon. */
-export const isLive = (c: ComicChapter) => Boolean(c.pdf) || c.blocks.length > 0;
+/** The comic's own pages: the uploaded page images, or else the pages of its PDF. */
+export const comicPageCount = (c: ComicChapter) => (c.pages.length ? c.pages.length : (c.pdf?.pages ?? 0));
 
-/** How many pages the reader shows: the PDF's pages, then the blocks. */
-export const pageCount = (c: ComicChapter) => (c.pdf?.pages ?? 0) + c.blocks.length;
+/** A chapter is live (readable) once it has pages, a PDF or blocks; until then it shows as coming soon. */
+export const isLive = (c: ComicChapter) => comicPageCount(c) > 0 || c.blocks.length > 0;
+
+/** How many pages the reader shows: the comic's pages, then the blocks. */
+export const pageCount = (c: ComicChapter) => comicPageCount(c) + c.blocks.length;
 
 /** Page n (from 1) of an uploaded PDF as an image, at most w wide (Cloudinary renders it). */
 export const pdfPageUrl = (pdf: ComicPdf, n: number, w: number) =>

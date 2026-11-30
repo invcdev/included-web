@@ -38,6 +38,10 @@ export type JsonSchema = {
   const?: string;
   /** The kinds of a discriminated union (z.discriminatedUnion). */
   oneOf?: JsonSchema[];
+  /** A list of images that can be filled from a PDF's pages (comic pages). */
+  fromPdf?: boolean;
+  /** The value used when none is saved (zod .default()). */
+  default?: unknown;
 };
 
 type Path = (string | number)[];
@@ -448,7 +452,8 @@ function ObjectField({ name, value, onChange, path, ctx, schema }: FieldProps) {
   const body = (
     <>
       {Object.entries(schema.properties ?? {}).map(([k, s]) => {
-        const optional = !(schema.required ?? []).includes(k);
+        // A field with a default is never "missing": it shows its default (e.g. an empty list).
+        const optional = !(schema.required ?? []).includes(k) && s.default === undefined;
         const set = (nv: unknown) => onChange({ ...v, [k]: nv });
         if (optional && v[k] === undefined) {
           return (
@@ -459,7 +464,7 @@ function ObjectField({ name, value, onChange, path, ctx, schema }: FieldProps) {
         }
         return (
           <div key={k} className={optional ? styles.optional : styles.slot}>
-            <Field name={k} schema={s} value={v[k]} onChange={set} path={[...path, k]} ctx={ctx} />
+            <Field name={k} schema={s} value={v[k] ?? s.default} onChange={set} path={[...path, k]} ctx={ctx} />
             {optional && (
               <button
                 type="button"
@@ -526,6 +531,13 @@ function ArrayField({ name, value, onChange, path, ctx, schema }: FieldProps) {
   return (
     <Group path={path}>
       <GroupHead path={path} name={name} count={list.length} description={description || undefined} />
+
+      {schema.fromPdf && isImage(item) && ctx.cloudinary && (
+        <PdfPagesTool
+          existing={list.length}
+          onDone={(pages) => update(pages, pages.map(() => nextId++))}
+        />
+      )}
 
       <ol className={styles.list}>
         {list.map((v, i) => {
@@ -621,6 +633,108 @@ function Item({
   );
 }
 
+/* ---------- Uploads ---------- */
+
+/** Uploads a file to Cloudinary (signed by the server) and returns Cloudinary's answer. */
+async function uploadToCloudinary(file: Blob, filename?: string) {
+  const sig = await getUploadSignature();
+  const form = new FormData();
+  form.append("file", file, filename);
+  form.append("api_key", String(sig.apiKey));
+  form.append("timestamp", String(sig.timestamp));
+  form.append("signature", String(sig.signature));
+  form.append("folder", String(sig.folder));
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`, { method: "POST", body: form });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json?.error?.message ?? "Upload failed");
+  return json as { secure_url: string; public_id: string; width: number; height: number; format: string; pages?: number };
+}
+
+/** The Cloudinary plan's largest upload (Free plan: 10 MB). */
+const MAX_UPLOAD_MB = 10;
+
+/* ---------- Comic pages from a PDF ---------- */
+
+/**
+ * Fills a list of images from a PDF of any size: the browser renders each page
+ * as a screen-sized JPEG and only those go up to Cloudinary. The list changes
+ * only once every page is up.
+ */
+function PdfPagesTool({ existing, onDone }: { existing: number; onDone: (pages: Img[]) => void }) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const stopRef = useRef<AbortController | null>(null);
+  const [status, setStatus] = useState<string>();
+  const [problem, setProblem] = useState<string>();
+  const busy = status !== undefined;
+
+  const convert = async (file: File) => {
+    if (existing > 0 && !confirm(`Replace the ${existing} page${existing === 1 ? "" : "s"} already here with the pages of “${file.name}”?`)) return;
+    setProblem(undefined);
+    setStatus("Reading the PDF…");
+    const stop = new AbortController();
+    stopRef.current = stop;
+    try {
+      const { renderPdfPages } = await import("./pdfToImages");
+      const pages: Img[] = [];
+      const pending: Promise<void>[] = [];
+      let done = 0;
+      await renderPdfPages(
+        file,
+        async (page, i, total) => {
+          setStatus(`Page ${i + 1} of ${total}: preparing…`);
+          // Upload while the next page renders, at most three at a time.
+          const up = uploadToCloudinary(page.blob, `page-${String(i + 1).padStart(3, "0")}.jpg`).then((json) => {
+            pages[i] = { url: json.secure_url, publicId: json.public_id, width: json.width, height: json.height, alt: `Page ${i + 1}` };
+            done++;
+            setStatus(`Uploaded ${done} of ${total} pages…`);
+          });
+          pending.push(up);
+          if (pending.length - done >= 3) await Promise.race(pending.filter((_, k) => !pages[k]));
+        },
+        stop.signal,
+      );
+      await Promise.all(pending);
+      onDone(pages);
+      setStatus(undefined);
+    } catch (err) {
+      setStatus(undefined);
+      setProblem(
+        err instanceof DOMException && err.name === "AbortError"
+          ? "Stopped. The pages were left as they were."
+          : `${err instanceof Error ? err.message : "The PDF could not be converted"}. The pages were left as they were.`,
+      );
+    } finally {
+      stopRef.current = null;
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  return (
+    <div className={styles.field}>
+      <input ref={fileRef} type="file" accept="application/pdf" hidden onChange={(e) => e.target.files?.[0] && convert(e.target.files[0])} />
+      <div className={styles.inline}>
+        <button type="button" className={styles.secondary} disabled={busy} onClick={() => fileRef.current?.click()}>
+          <Upload /> {existing > 0 ? "Replace with pages from a PDF…" : "Add pages from a PDF…"}
+        </button>
+        {busy && (
+          <button type="button" className={styles.quietButton} onClick={() => stopRef.current?.abort()}>
+            Stop
+          </button>
+        )}
+      </div>
+      {status && (
+        <p className={styles.hint} aria-live="polite">
+          {status} Keep this tab open.
+        </p>
+      )}
+      {!status && !problem && (
+        <p className={styles.hint}>Any size of PDF: the pages are made screen-sized in your browser, so the full file is never uploaded.</p>
+      )}
+      {problem && <p className={styles.fieldError}>{problem}</p>}
+    </div>
+  );
+}
+
 /* ---------- PDFs ---------- */
 
 type Pdf = { url: string; publicId?: string; pages: number; width: number; height: number };
@@ -637,17 +751,13 @@ function PdfField({ name, value, onChange, path, ctx }: FieldProps) {
     setProblem(undefined);
     try {
       if (file.type && file.type !== "application/pdf") throw new Error("Choose a PDF file.");
-      const sig = await getUploadSignature();
-      const form = new FormData();
-      form.append("file", file);
-      form.append("api_key", String(sig.apiKey));
-      form.append("timestamp", String(sig.timestamp));
-      form.append("signature", String(sig.signature));
-      form.append("folder", String(sig.folder));
+      const mb = file.size / 1024 / 1024;
+      if (mb > MAX_UPLOAD_MB)
+        throw new Error(
+          `This PDF is ${Math.round(mb)} MB; uploads can be up to ${MAX_UPLOAD_MB} MB. For reading, use “Add pages from a PDF” on Pages (any size). For downloads, export a smaller PDF (e.g. 150 dpi, RGB) and upload that here.`,
+        );
       // PDFs go up as images: Cloudinary then counts the pages and can show each one.
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`, { method: "POST", body: form });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json?.error?.message ?? "Upload failed");
+      const json = await uploadToCloudinary(file, file.name);
       if (json.format !== "pdf") throw new Error("That file is not a PDF.");
       onChange({ url: json.secure_url, publicId: json.public_id, pages: json.pages ?? 1, width: json.width, height: json.height });
     } catch (err) {

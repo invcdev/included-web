@@ -4,7 +4,7 @@ import type { ComicChapter } from "@/content/pages/resources";
 import { pdfPageUrl } from "./chapter";
 
 /**
- * A chapter's cover: its uploaded cover, else the first page of its PDF, else
+ * A chapter's cover: its uploaded cover, else its first page (an uploaded page or its PDF's), else
  * the first panel of a live chapter, else one of the four cover designs (the art strings come from
  * src/app/(site)/resources/fixed.ts).
  */
@@ -13,6 +13,7 @@ export function ComicCover({ chapter, art }: { chapter: ComicChapter; art: strin
   const pdf = chapter.pdf;
   const image =
     chapter.coverImage ??
+    chapter.pages[0] ??
     (pdf ? { url: pdfPageUrl(pdf, 1, 600), width: pdf.width, height: pdf.height } : undefined) ??
     (firstPanel?.kind === "panel" ? firstPanel.image : undefined);
   return (
@@ -32,4 +33,4 @@ export function ComicCover({ chapter, art }: { chapter: ComicChapter; art: strin
 }
 
 /** Whether the cover is a picture (an upload or a panel) rather than a design that needs its number on top. */
-export const hasPictureCover = (c: ComicChapter) => Boolean(c.coverImage || c.pdf || c.blocks.some((b) => b.kind === "panel"));
+export const hasPictureCover = (c: ComicChapter) => Boolean(c.coverImage || c.pages.length || c.pdf || c.blocks.some((b) => b.kind === "panel"));

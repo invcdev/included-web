@@ -90,12 +90,23 @@ export const comicChapterSchema = z.object({
   cast: z.string().optional().describe("The characters, e.g. Ada, Rhea & Kofi."),
   cover: z.number().int().min(1).max(4).describe("Which of the four cover designs it uses."),
   coverImage: imageSchema.optional().describe("A cover illustration to use instead of the design."),
+  // Defaults to none, so chapters saved before pages existed stay valid.
+  pages: z
+    .array(imageSchema)
+    .default([])
+    .meta({
+      fromPdf: true,
+      description:
+        "The comic's pages, in order. Use “Add pages from a PDF” with the full comic (any size): your browser turns each page into a screen-sized image and uploads only those.",
+    }),
   pdf: comicPdfSchema
     .optional()
-    .describe("The comic as a PDF. Each page becomes a page in the reader, and readers can download it."),
+    .describe(
+      "A web-sized PDF for the Download button (up to 10 MB on the current Cloudinary plan). If the chapter has no pages, the reader shows this PDF's pages instead.",
+    ),
   blocks: z
     .array(comicBlockSchema)
-    .describe("Panels, captions and infographic cards, top to bottom (after the PDF's pages, if there is one). With no PDF and no blocks, the chapter shows as coming soon."),
+    .describe("Panels, captions and infographic cards, shown after the pages. With no pages, PDF or blocks, the chapter shows as coming soon."),
   outro: z.object({
     label: z.string().describe("e.g. To be continued..."),
     heading: z.string(),
@@ -1087,6 +1098,7 @@ export const resourcesDefaults: Content = {
         title: "The First Cheque",
         sub: "How venture capital really works",
         cast: "Ada, Rhea & Kofi",
+        pages: [],
         blocks: [],
         cover: 1,
         long: "How venture capital really works, told as a comic with Ada, Rhea and Kofi. The first episode of the Included VC comic universe.",
@@ -1102,6 +1114,7 @@ export const resourcesDefaults: Content = {
         label: "Issue 01",
         title: "Sourcing",
         sub: "How Fellows find the founders nobody else has met yet",
+        pages: [],
         blocks: [],
         cover: 1,
         long: "How Fellows find the founders nobody else has met yet. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
@@ -1117,6 +1130,7 @@ export const resourcesDefaults: Content = {
         label: "Issue 02",
         title: "The memo",
         sub: "Writing an investment memo a partner will actually read",
+        pages: [],
         blocks: [],
         cover: 2,
         long: "Writing an investment memo a partner will actually read. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
@@ -1132,6 +1146,7 @@ export const resourcesDefaults: Content = {
         label: "Issue 03",
         title: "The IC",
         sub: "What happens in the room and how to hold your ground",
+        pages: [],
         blocks: [],
         cover: 3,
         long: "What happens in the room and how to hold your ground. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
@@ -1147,6 +1162,7 @@ export const resourcesDefaults: Content = {
         label: "Issue 04",
         title: "The first job",
         sub: "From Fellowship to fund: how alumni got hired",
+        pages: [],
         blocks: [],
         cover: 4,
         long: "From Fellowship to fund: how alumni got hired. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
