@@ -5,6 +5,116 @@ import { pageMetaSchema } from "./shared";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #5533eb");
 
+/* ---------- The comic universe ---------- */
+
+const bubbleSchema = z.object({
+  text: z.string(),
+  speaker: z.string().optional().describe("Shown small above the words, e.g. Ada."),
+  x: z.number().min(0).max(100).describe("Across the panel, in % from the left."),
+  y: z.number().min(0).max(100).describe("Down the panel, in % from the top."),
+  tail: z.enum(["left", "right", "none"]).describe("Which way the bubble's tail points."),
+});
+
+/** One block of a comic: an illustrated panel, a caption or an infographic card. */
+export const comicBlockSchema = z.discriminatedUnion("kind", [
+  z
+    .object({
+      kind: z.literal("panel").describe("Illustrated panel"),
+      image: imageSchema,
+      timestamp: z.string().optional().describe("A small pill over the panel, e.g. Lagos, 11:04 AM."),
+      bubbles: z.array(bubbleSchema).describe("Speech bubbles placed over the picture."),
+    })
+    .describe("A full-width illustration, with an optional timestamp pill and speech bubbles."),
+  z
+    .object({ kind: z.literal("caption").describe("Caption"), text: z.string() })
+    .describe("A narrative caption bar between panels."),
+  z
+    .object({
+      kind: z.literal("flow").describe("Flow diagram"),
+      title: z.string(),
+      steps: z.array(z.string()).min(2).max(6),
+      note: z.string().optional(),
+    })
+    .describe("Steps in a row, joined by arrows (e.g. how money moves from LPs to a fund to founders)."),
+  z
+    .object({
+      kind: z.literal("grid").describe("5 x 4 grid"),
+      title: z.string(),
+      highlighted: z.number().int().min(0).max(20).describe("How many of the 20 squares stand out."),
+      highlightLabel: z.string().describe("What a highlighted square means, e.g. Returns the fund."),
+      otherLabel: z.string().describe("What the other squares mean, e.g. Returns little or nothing."),
+      note: z.string().optional(),
+    })
+    .describe("Twenty squares, some highlighted: for ideas like 1 in 20."),
+  z
+    .object({
+      kind: z.literal("checklist").describe("Checklist"),
+      title: z.string(),
+      items: z.array(z.string()).min(1),
+    })
+    .describe("A titled list of ticks."),
+  z
+    .object({
+      kind: z.literal("equation").describe("Equation"),
+      title: z.string(),
+      terms: z.array(z.string()).min(2).describe("Each part in order. Use × + − ÷ = as their own items to show them as signs."),
+      note: z.string().optional(),
+    })
+    .describe("A formula of labelled terms, e.g. Ownership × Exit value = Return."),
+]);
+export type ComicBlock = z.infer<typeof comicBlockSchema>;
+
+/** A comic uploaded as a PDF (to Cloudinary, which turns each page into an image for the reader). */
+export const comicPdfSchema = z.object({
+  url: z
+    .string()
+    .regex(/^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/.+\.pdf$/i, "Upload the PDF with the button")
+    .describe("Set by the upload."),
+  publicId: z.string().optional(),
+  pages: z.number().int().min(1).max(300).describe("Set by the upload."),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+export type ComicPdf = z.infer<typeof comicPdfSchema>;
+
+export const comicChapterSchema = z.object({
+  id: z
+    .string()
+    .regex(/^[a-z0-9-]+$/, "Lower-case letters, numbers and dashes only")
+    .describe("Its address: /resources/comic-universe/<this>."),
+  label: z.string().describe("e.g. Episode 1 or Issue 01."),
+  title: z.string(),
+  sub: z.string(),
+  category: z.string().describe("The tag on its card, e.g. Deal flow."),
+  inDeck: z.boolean().describe("Show it among the cards in the comic universe section of the Resources page."),
+  cast: z.string().optional().describe("The characters, e.g. Ada, Rhea & Kofi."),
+  cover: z.number().int().min(1).max(4).describe("Which of the four cover designs it uses."),
+  coverImage: imageSchema.optional().describe("A cover illustration to use instead of the design."),
+  pdf: comicPdfSchema
+    .optional()
+    .describe("The comic as a PDF. Each page becomes a page in the reader, and readers can download it."),
+  blocks: z
+    .array(comicBlockSchema)
+    .describe("Panels, captions and infographic cards, top to bottom (after the PDF's pages, if there is one). With no PDF and no blocks, the chapter shows as coming soon."),
+  outro: z.object({
+    label: z.string().describe("e.g. To be continued..."),
+    heading: z.string(),
+    cta: linkSchema,
+  }),
+  long: z.string().describe("The synopsis on the coming-soon card."),
+  format: z.string(),
+  writtenBy: z.string(),
+  handedOut: z.string(),
+});
+export type ComicChapter = z.infer<typeof comicChapterSchema>;
+
+/** The banner at the end of every chapter, until it is given its own. */
+const OUTRO = {
+  label: "To be continued...",
+  heading: "Learn it live, with the people who do it.",
+  cta: { label: "Join Ascend", href: "/save-the-date" },
+};
+
 export const resourcesSchemas = {
   resourcesMeta: pageMetaSchema,
   resourcesShelf: z.object({
@@ -44,25 +154,23 @@ export const resourcesSchemas = {
       .min(1)
       .describe("In shelf order; the books split over two shelves."),
   }),
-  resourcesZines: z.object({
+  resourcesNav: z.object({
+    links: z
+      .array(linkSchema)
+      .describe("The bar of section links that sticks under the site header, e.g. Reading shelf -> #shelf."),
+    loader: z.string().describe("The line under the counter on the loading screen."),
+  }),
+  resourcesComic: z.object({
     eyebrow: z.string(),
-    heading: z.string(),
+    heading: z.string().describe("The comic universe heading on the Resources page."),
     lede: z.string(),
-    label: z.string(),
-    zines: z
-      .array(
-        z.object({
-          title: z.string(),
-          short: z.string(),
-          long: z.string(),
-          format: z.string(),
-          writtenBy: z.string(),
-          handedOut: z.string(),
-          link: linkSchema,
-        }),
-      )
+    tapAgain: z.string().describe("The small line on an opened card, e.g. Tap again to read."),
+    stripHeading: z.string().describe("The heading of the strip of covers at the end of each issue page."),
+    endNote: z.string().describe("Shown at the end of the last readable chapter."),
+    chapters: z
+      .array(comicChapterSchema)
       .min(1)
-      .describe("The covers' artwork cycles through four designs."),
+      .describe("The chapters, in reading order. Each has its own page at /resources/comic-universe/<slug>."),
   }),
   resourcesJournal: z.object({
     eyebrow: z.string(),
@@ -953,60 +1061,100 @@ export const resourcesDefaults: Content = {
       }
     ],
   },
-  resourcesZines: {
+  resourcesNav: {
+    links: [
+      { label: "Reading shelf", href: "#shelf" },
+      { label: "Comic universe", href: "#comic-universe" },
+      { label: "The Journal", href: "#journal" },
+      { label: "Impact stories", href: "#stories" },
+      { label: "Newsletter", href: "#newsletter" },
+    ],
+    loader: "Opening the doors",
+  },
+  resourcesComic: {
     eyebrow: "Field notes",
     heading: "Get a glimpse into *our comic universe.*",
     lede: "An illustrative series to simplify the world of investing and venture capital.",
-    label: "Included VC field notes",
-    zines: [
+    tapAgain: "Tap again to read",
+    stripHeading: "More from the comic universe",
+    endNote: "More of the comic universe is on its way. Issues 01 to 04 land through the Fellowship.",
+    chapters: [
       {
-        "title": "Sourcing",
-        "short": "How Fellows find the founders nobody else has met yet",
-        "long": "How Fellows find the founders nobody else has met yet. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
-        "format": "Illustrated guide, 24 pages",
-        "writtenBy": "Included VC team and alumni",
-        "handedOut": "Month 1 of the Fellowship",
-        "link": {
-          "label": "Read it",
-          "href": "#"
-        }
+        id: "ep-1",
+        category: "Venture capital",
+        inDeck: false,
+        label: "Episode 1",
+        title: "The First Cheque",
+        sub: "How venture capital really works",
+        cast: "Ada, Rhea & Kofi",
+        blocks: [],
+        cover: 1,
+        long: "How venture capital really works, told as a comic with Ada, Rhea and Kofi. The first episode of the Included VC comic universe.",
+        format: "Comic, 10 pages",
+        writtenBy: "Included VC team",
+        outro: OUTRO,
+        handedOut: "Free to read on this page",
       },
       {
-        "title": "The memo",
-        "short": "Writing an investment memo a partner will actually read",
-        "long": "Writing an investment memo a partner will actually read. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
-        "format": "Illustrated guide, 24 pages",
-        "writtenBy": "Included VC team and alumni",
-        "handedOut": "Month 2 of the Fellowship",
-        "link": {
-          "label": "Read it",
-          "href": "#"
-        }
+        id: "sourcing",
+        category: "Deal flow",
+        inDeck: true,
+        label: "Issue 01",
+        title: "Sourcing",
+        sub: "How Fellows find the founders nobody else has met yet",
+        blocks: [],
+        cover: 1,
+        long: "How Fellows find the founders nobody else has met yet. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
+        format: "Illustrated guide, 24 pages",
+        writtenBy: "Included VC team and alumni",
+        outro: OUTRO,
+        handedOut: "Month 1 of the Fellowship",
       },
       {
-        "title": "The IC",
-        "short": "What happens in the room and how to hold your ground",
-        "long": "What happens in the room and how to hold your ground. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
-        "format": "Illustrated guide, 24 pages",
-        "writtenBy": "Included VC team and alumni",
-        "handedOut": "Month 3 of the Fellowship",
-        "link": {
-          "label": "Read it",
-          "href": "#"
-        }
+        id: "the-memo",
+        category: "Analysis",
+        inDeck: true,
+        label: "Issue 02",
+        title: "The memo",
+        sub: "Writing an investment memo a partner will actually read",
+        blocks: [],
+        cover: 2,
+        long: "Writing an investment memo a partner will actually read. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
+        format: "Illustrated guide, 24 pages",
+        writtenBy: "Included VC team and alumni",
+        outro: OUTRO,
+        handedOut: "Month 2 of the Fellowship",
       },
       {
-        "title": "The first job",
-        "short": "From Fellowship to fund: how alumni got hired",
-        "long": "From Fellowship to fund: how alumni got hired. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
-        "format": "Illustrated guide, 24 pages",
-        "writtenBy": "Included VC team and alumni",
-        "handedOut": "Month 4 of the Fellowship",
-        "link": {
-          "label": "Read it",
-          "href": "#"
-        }
-      }
+        id: "the-ic",
+        category: "Decisions",
+        inDeck: true,
+        label: "Issue 03",
+        title: "The IC",
+        sub: "What happens in the room and how to hold your ground",
+        blocks: [],
+        cover: 3,
+        long: "What happens in the room and how to hold your ground. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
+        format: "Illustrated guide, 24 pages",
+        writtenBy: "Included VC team and alumni",
+        outro: OUTRO,
+        handedOut: "Month 3 of the Fellowship",
+      },
+      {
+        id: "the-first-job",
+        category: "Careers",
+        inDeck: true,
+        label: "Issue 04",
+        title: "The first job",
+        sub: "From Fellowship to fund: how alumni got hired",
+        blocks: [],
+        cover: 4,
+        long: "From Fellowship to fund: how alumni got hired. A short, illustrated guide written with alumni who have done it, with the mistakes we see most and the questions worth asking first.",
+        format: "Illustrated guide, 24 pages",
+        writtenBy: "Included VC team and alumni",
+        outro: OUTRO,
+        handedOut: "Month 4 of the Fellowship",
+      },
     ],
   },
   resourcesJournal: {
@@ -1115,7 +1263,8 @@ export const resourcesDefaults: Content = {
 export const resourcesSections = [
   { key: "resourcesMeta", label: "Search & sharing", description: "Page title and description." },
   { key: "resourcesShelf", label: "The reading shelf", description: "The books and their pages." },
-  { key: "resourcesZines", label: "Field notes", description: "The illustrated guides." },
+  { key: "resourcesNav", label: "Section links & loading screen", description: "The bar of section links under the header, and the line on the loading screen." },
+  { key: "resourcesComic", label: "Comic universe", description: "The cards on this page, and each chapter\u2019s own page: its panels, captions and infographics, outro and coming-soon details." },
   { key: "resourcesJournal", label: "The Journal", description: "Featured article and posts." },
   { key: "resourcesVideos", label: "Impact stories", description: "The videos." },
   { key: "resourcesNewsletter", label: "Newsletter", description: "The sign-up block." },
