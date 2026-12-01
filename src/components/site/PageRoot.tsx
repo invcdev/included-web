@@ -13,6 +13,7 @@ const SCRIPTS: Record<string, () => Promise<{ default: PageScript<never>[] }>> =
   about: () => import("./scripts/about"),
   alumni: () => import("./scripts/alumni"),
   faq: () => import("./scripts/faq"),
+  home: () => import("./scripts/home"),
   instructors: () => import("./scripts/instructors"),
   investor: () => import("./scripts/investor"),
   partners: () => import("./scripts/partners"),
