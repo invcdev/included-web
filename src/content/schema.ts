@@ -185,9 +185,9 @@ export const tuesdaysSchema = z.object({
   lede: z.string(),
   pillLabel: z.string(),
   note: z.string(),
-  sphereLabel: z.string(),
-  sphereTime: z.string(),
-  sphereNote: z.string(),
+  sphereLabel: z.string().describe("Above the time in the centre of the orbit, which shows the visitor's own time, e.g. Your time."),
+  sphereTime: z.string().describe("Shown in the centre only if the visitor's time can't be worked out, e.g. 16:00–18:30."),
+  sphereNote: z.string().describe("Under the time; the visitor's city is added in front, e.g. Lagos · every Tuesday."),
 });
 
 export const facultySchema = z.object({

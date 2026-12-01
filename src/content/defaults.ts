@@ -925,7 +925,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     lede: "This is your slot for fourteen Tuesdays. Put it in your calendar now. If it fits, so do you.",
     pillLabel: "Your Tuesday:",
     note: "Sessions are always at 16:00 UK time. The times here are for the first session, Tuesday 5 January. Outside the UK and Europe, your local time moves by an hour for a few sessions in March and April, when clocks change.",
-    sphereLabel: "UK time",
+    sphereLabel: "Your time",
     sphereTime: "16:00\u201318:30",
     sphereNote: "every Tuesday",
   },
