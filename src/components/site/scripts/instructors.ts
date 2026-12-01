@@ -33,7 +33,8 @@ function page(env: Env, data: any) {
       (p.organisation ? "<dt>Organisation</dt><dd>" + esc(p.organisation) + "</dd>" : "") +
       "<dt>Title</dt><dd>" + esc(p.title) + "</dd>" +
       (p.fields.length ? '<dt>Field</dt><dd class="tags">' + p.fields.map(function (x) { return '<span class="tag">' + esc(x) + "</span>"; }).join("") + "</dd>" : "") +
-      "</dl>";
+      "</dl>" +
+      (p.linkedin ? '<a class="lk" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>' : "");
   }
   function render() {
     var s = q.value.toLowerCase();

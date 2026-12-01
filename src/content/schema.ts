@@ -204,6 +204,11 @@ export const facultySchema = z.object({
         .array(z.string())
         .optional()
         .describe("Fields of expertise, e.g. Fintech, Deep Tech. Shown and filterable on the Instructors & Mentors page."),
+      linkedin: z
+        .string()
+        .regex(/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/\S+$/i, "Paste a LinkedIn address, e.g. https://www.linkedin.com/in/…")
+        .optional()
+        .describe("Their LinkedIn profile, e.g. https://www.linkedin.com/in/…. Linked from their card on the Instructors & Mentors page."),
     }),
   ),
 });
