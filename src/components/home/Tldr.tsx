@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { StarSky } from "./StarSky";
 import type { SiteContent } from "@/content/schema";
 import styles from "./Tldr.module.css";
+import { plain } from "../RichText";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -49,7 +50,7 @@ export function Tldr({ content: c }: { content: SiteContent["tldr"] }) {
       <div className={`container ${styles.inner}`}>
         <p className={styles.eyebrow}>{c.eyebrow}</p>
         <h2 id="tldr-heading" className={styles.heading}>
-          {c.heading}
+          {plain(c.heading)}
         </h2>
         <p className={styles.lede}>{c.lede}</p>
 

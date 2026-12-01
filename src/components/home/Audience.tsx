@@ -1,6 +1,7 @@
 import React from "react";
 import type { SiteContent } from "@/content/schema";
 import styles from "./Audience.module.css";
+import { plain } from "../RichText";
 
 export function Audience({ content: c }: { content: SiteContent["audience"] }) {
   return (
@@ -10,7 +11,7 @@ export function Audience({ content: c }: { content: SiteContent["audience"] }) {
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="audience-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

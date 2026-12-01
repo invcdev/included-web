@@ -2,6 +2,7 @@ import React from "react";
 import type { SiteContent } from "@/content/schema";
 import { Kicker } from "./Kicker";
 import styles from "./Join.module.css";
+import { plain } from "../RichText";
 
 export function Join({ content: c }: { content: SiteContent["join"] }) {
   return (
@@ -13,7 +14,7 @@ export function Join({ content: c }: { content: SiteContent["join"] }) {
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="join-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

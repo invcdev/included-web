@@ -20,7 +20,7 @@ const img = (url: string, width: number, height: number, alt = ""): ImageContent
 
 const ENROL = { label: "Take your seat", href: "/save-the-date" };
 const SEAT_NOTE = "About ten minutes, start to finish.";
-const FOURTEEN = ["Fourteen Tuesdays. Starts 5 January 2027."];
+const FOURTEEN = ["Fourteen Tuesdays. Starts late January 2027."];
 
 /* Week descriptions, from the supplied HTML. */
 const WEEK_DETAILS: Record<number, string> = {
@@ -30,10 +30,10 @@ const WEEK_DETAILS: Record<number, string> = {
   4: "Where great companies come from, how investors build a pipeline, and how to get on one.",
   5: "Reading a deck and a data room quickly. Business models, market shifts and what comes next.",
   6: "Does the business make money per customer? Learn to tell, fast, and what to do when it does not.",
-  7: "The numbers behind a deal, built by hand until they make sense rather than copied from a template.",
+  7: "How investors read the numbers behind a deal, and which assumptions matter most.",
   8: "Market, team, product, traction. Reference calls and the questions that get real answers.",
-  9: "Build a point of view the industry can argue with, then write the document that carries a deal.",
-  10: "A live investment committee exercise. You present a deal, you defend it, and you get challenged the way investors challenge each other.",
+  9: "How investors form a view on a company, and what goes into the memo that carries a deal.",
+  10: "A simulated investment committee. You argue a deal, and see how investors challenge each other.",
   11: "Pre and post money, ownership, dilution, option pools and how a round actually gets done.",
   12: "Term sheets, shareholder agreements and the fine print that quietly decides outcomes years later.",
   13: "How returns are realised, from IPO to acquisition, and what happens when things go wrong instead.",
@@ -101,17 +101,17 @@ const climbStages = [
 const outcomeCards = [
   {
     title: "Industry insight",
-    text: "How capital moves and who gets it. Working knowledge, not theory.",
+    text: "How capital moves and who gets it.",
     colour: "#5035E2",
   },
   {
     title: "Time with investors",
-    text: "Hours in the room with the people who teach you. A first conversation, not a cold email.",
+    text: "Hours with the people who teach you, live.",
     colour: "#53ABF2",
   },
   {
     title: "Work to show for it",
-    text: "An investment memo, a live investment committee under your belt, and a published Deep Dive with your name on it.",
+    text: "Simulated investment committees, conversations with founders, a product you build and a published Deep Dive.",
     colour: "#7AF3B8",
   },
   {
@@ -125,32 +125,32 @@ const monthMasterclass: MonthEvent = {
   day: "Tue",
   kind: "masterclass",
   title: "Masterclass",
-  meta: "16:00–18:30 UK time, everyone",
+  meta: "16:00–18:30 UK time, both tracks",
 };
 
 const monthAfrica: MonthEvent = { day: "Thu", kind: "africa", title: "Africa masterclass", meta: "90 min, Africa track" };
 
-const monthOffice: MonthEvent = { day: "Thu", kind: "office", title: "Office hours", meta: "Optional" };
+const monthOffice: MonthEvent = { day: "Tue or Thu", kind: "office", title: "Office hours", meta: "Optional" };
 
 const monthWeeks: { n: number; label: string; events: MonthEvent[] }[] = [
   {
     n: 1,
     label: "Week one",
-    events: [monthMasterclass, { day: "Wed", kind: "task", title: "Task set", meta: "Due in two weeks" }, monthAfrica, monthOffice],
+    events: [monthMasterclass, { day: "Wed", kind: "task", title: "Sprint starts", meta: "Due in two weeks" }, monthAfrica, monthOffice],
   },
   { n: 2, label: "Week two", events: [monthMasterclass, monthOffice] },
   {
     n: 3,
     label: "Week three",
-    events: [monthMasterclass, { day: "Wed", kind: "task", title: "Task due", meta: "Submit your work" }, monthAfrica],
+    events: [monthMasterclass, { day: "Wed", kind: "task", title: "Sprint due", meta: "Submit your work" }, monthAfrica],
   },
   {
     n: 4,
     label: "Week four",
     events: [
       monthMasterclass,
-      { day: "Wed", kind: "task", title: "Feedback", meta: "On your task" },
-      { day: "Wed", kind: "task", title: "Next task set" },
+      { day: "Wed", kind: "task", title: "Feedback", meta: "On your sprint" },
+      { day: "Wed", kind: "task", title: "Next sprint starts" },
       monthAfrica,
       monthOffice,
     ],
@@ -158,9 +158,9 @@ const monthWeeks: { n: number; label: string; events: MonthEvent[] }[] = [
 ];
 
 const monthStats = [
-  { value: "2.5 hrs", label: "live, every Tuesday" },
-  { value: "5–10 hrs", label: "a week in total, including the live session" },
-  { value: "+90 min", label: "on six Thursdays for the Africa track" },
+  { value: "2.5 hrs", label: "Live, every Tuesday", note: "One masterclass for both tracks" },
+  { value: "5–10 hrs", label: "A week in total", note: "Including the live session" },
+  { value: "+90 min", label: "On six Thursdays", note: "Africa track only" },
 ];
 
 const facultyPeople = [
@@ -235,18 +235,18 @@ const storyItems = [
     role: "Analyst, Pale Blue Dot, Fellow 2020",
   },
   {
-    kind: "card",
-    area: "c",
-    quote: "\u201cIncluded VC was a life-changing experience. The depth shared by practitioners from top-performing funds took it to the next level.\u201d",
-    name: "Lucas Kuziv",
-    role: "Investor, Beacon Capital, Fellow 2022",
-  },
-  {
     kind: "feature",
     area: "d",
     quote: "\u201cIncluded VC is the warp-speed ticket into the world of VC.\u201d",
     name: "Leen Segers",
     role: "Managing Director, ForsVC, Fellow 2023",
+  },
+  {
+    kind: "card",
+    area: "c",
+    quote: "\u201cIncluded VC was a life-changing experience. The depth shared by practitioners from top-performing funds took it to the next level.\u201d",
+    name: "Lucas Kuziv",
+    role: "Investor, Beacon Capital, Fellow 2022",
   },
   {
     kind: "wide",
@@ -265,32 +265,29 @@ const storyItems = [
 ];
 
 const storyStats = [
-  { value: [{ t: "7 years", i: true }], label: "of investment education, funded by partners", colour: "var(--brand)" },
-  { value: [{ t: "5" }], label: "Fellows now Partners. All five are women.", colour: "#4194A0" },
-  { value: [{ t: "500" }, { t: "+", i: true }], label: "pieces of research published by Fellows", colour: "#678826" },
-  { value: [{ t: "40" }, { t: "+", i: true }], label: "countries represented in a single cohort", colour: "var(--ink)" },
+  { value: "7 *years*", label: "of investment education" },
+  { value: "200*+*", label: "paid roles secured at investment organisations" },
+  { value: "500*+*", label: "pieces of deep research published by Fellows and alumni" },
+  { value: "40*+*", label: "countries represented in our cohorts" },
 ];
 
 const dealTerms = [
   {
     title: "Show up live",
-    text: "Sessions are live, and recordings are not sent out. Miss one and you can join the watch party two weeks later. Tuesdays are the one thing we ask you to protect.",
-    colour: "var(--brand)",
+    text: "Every session is live, so you can put your questions to the speaker directly. If you miss one, you get the notes and can join a watch party two weeks later. Recordings are not sent out.",
   },
   {
     title: "Do the work between sessions",
-    text: "You will write an investment memo, take it to a live investment committee and publish a Deep Dive. Five to ten hours a week, including the live time.",
-    colour: "#6BE7FB",
+    text: "You will take part in simulated investment committees, talk to founders, build a product and publish a Deep Dive. Plan for five to ten hours a week, including the live session.",
   },
   {
-    title: "Bring something to the cohort",
-    text: "Participation is expected. You will be asked for your view, and the people next to you will be better for hearing it.",
-    colour: "var(--lime)",
+    title: "Be part of the cohort",
+    text: "Be present: camera on, asking questions and sharing your view. Your cohort learns from you, and you learn from them.",
   },
 ];
 
 const ticketDetails = [
-  { label: "Starts", value: "Tue 5 Jan 2027" },
+  { label: "Starts", value: "Late Jan 2027" },
   { label: "Doors", value: "16:00\u201318:30 UK time" },
   { label: "Sessions", value: "14, live" },
   { label: "Venue", value: "Online" },
@@ -299,19 +296,19 @@ const ticketDetails = [
 const ticketFeatures = [
   {
     title: "14 live sessions",
-    text: "Taught live by practising investors, with you in the room.",
+    text: "Taught live by practising investors.",
   },
   {
     title: "Office hours",
     text: "Open Zoom sessions between classes. Bring half-formed questions.",
   },
   {
-    title: "A live investment committee",
-    text: "Present a deal to a live investment committee and defend it under questioning.",
+    title: "Simulated investment committees",
+    text: "Argue a deal the way investors do, and have your view challenged.",
   },
   {
     title: "Your Deep Dive",
-    text: "The long-form research Included VC is known for, published with your name on it.",
+    text: "The long-form research Included VC is known for. You write and publish your own.",
   },
   {
     title: "Slack community",
@@ -341,7 +338,7 @@ const cannotItems: [string, string][] = [
   ],
   [
     "Who you will meet.",
-    " Fourteen weeks in one room builds a network, and it belongs to the people who build it",
+    " Time together builds a network, and it belongs to the people who build it",
   ],
   [
     "What follows.",
@@ -380,7 +377,7 @@ const joinSteps = [
   {
     n: "01",
     title: "Answer a few questions",
-    text: "Why you want to join, what you want to be able to do by week fourteen, and which track fits. It isn\u2019t a test, and nobody is screened out.",
+    text: "Why you want to join, what you want to be able to do by week fourteen, and which track fits.",
   },
   {
     n: "02",
@@ -394,97 +391,16 @@ const joinSteps = [
   },
 ];
 
+/* The TLDR stars. Their icons and phone positions follow this order (src/components/site/scripts/home.ts). */
 const tldrFacts = [
-  {
-    k: "Programme",
-    v: "Ascend by Included VC",
-    b: "The Global Investment Academy: fourteen live weeks on how investment really works, taught by investors from the funds behind Included VC.",
-    at: [50, 46],
-  },
-  {
-    k: "Format",
-    v: "Fourteen live sessions",
-    b: "Two and a half hours every Tuesday with working investors, plus open office hours between sessions and work you do on your own. Sessions are live and recordings are not sent out, because the room is the point. If you miss one, there is a watch party two weeks later.",
-    at: [22, 20],
-  },
-  {
-    k: "Schedule",
-    v: "Every Tuesday, 16:00 to 18:30 UK time",
-    b: "One session a week, same slot, for fourteen consecutive Tuesdays. Times on this page convert to your own timezone automatically. The slot never moves, wherever you are.",
-    at: [78, 18],
-  },
-  {
-    k: "Starts",
-    v: "Tuesday 5 January 2027",
-    b: "Week one is also your onboarding: the dates for your calendar, how the fourteen weeks run, and your invitation to the Slack community, all in the first session.",
-    at: [12, 56],
-  },
-  {
-    k: "Ends",
-    v: "Tuesday 6 April 2027",
-    b: "The final session is Deep Dive presentations, where you show the research you have spent the programme building. Your certificate follows completion, and you stay in the community afterwards.",
-    at: [88, 52],
-  },
-  {
-    k: "Time",
-    v: "About 5 to 10 hours a week",
-    b: "The live session plus reading, a memo, diligence work and your Deep Dive. Many people will do this alongside work.",
-    at: [33, 78],
-  },
-  {
-    k: "Tracks",
-    v: "Global, or Africa with six extra sessions",
-    b: "One cohort, one programme, one room on Tuesdays. Choose Ascend Africa and you add six Thursday sessions on African investment markets with the funds shaping them.",
-    at: [68, 80],
-  },
-  {
-    k: "Fee",
-    v: "\u00a3197 + VAT",
-    b: "A one-off commitment fee, not tuition. Shown in your own currency before you pay. No tiers and no upsells: everyone has the same seat, on either track.",
-    at: [50, 10],
-  },
-  {
-    k: "Funded by",
-    v: "Our partners",
-    b: "The teaching, faculty, platform and community are paid for by the funds and institutions that have backed Included VC since 2019.",
-    at: [8, 36],
-  },
-  {
-    k: "Language",
-    v: "All sessions taught in English",
-    b: "Live sessions, office hours and written work are in English, with live captions. The cohort spans more than forty countries, so plain language is the house style.",
-    at: [92, 34],
-  },
-  {
-    k: "Certificate",
-    v: "Included VC Ascender",
-    b: "Complete the programme and your certificate names you an Included VC Ascender, Class of 2027.",
-    at: [24, 94],
-  },
-  {
-    k: "Enrolling",
-    v: "A short form, then your seat",
-    b: "The form helps you make a considered decision and tells us who is in the room. Nobody is screened out. Your place is confirmed the moment you pay. Enrolment closes Monday 4 January 2027.",
-    at: [76, 95],
-  },
-  {
-    k: "Community",
-    v: "Slack, plus live office hours",
-    b: "Your cohort gets a dedicated Slack, and you join the wider Included VC community, which stays with you after week fourteen.",
-    at: [40, 30],
-  },
-  {
-    k: "Payment",
-    v: "Card, Apple Pay, Google Pay, bank transfer",
-    b: "Pay in your own currency. Mobile money and local cards are available for Africa. The full amount is shown before you confirm, and an invoice is available for your employer.",
-    at: [62, 62],
-  },
-  {
-    k: "After you join",
-    v: "Confirmation, then week one",
-    b: "You get a confirmation email with the dates for your calendar and everything you need to join the first session on Tuesday 5 January. Nothing else is required of you before then.",
-    at: [50, 80],
-  },
+  { k: "Starts", v: "Late January 2027", b: "Onboarding happens in the first session.", at: [7, 52] },
+  { k: "Schedule", v: "Tuesdays, 16:00 to 18:30 UK time", b: "One live session a week, in the same slot, for 14 weeks.", at: [20, 16] },
+  { k: "Time", v: "5 to 10 hours a week", b: "The live session, plus the work between sessions.", at: [31, 70] },
+  { k: "Tracks", v: "Global or Africa", b: "One cohort on Tuesdays. Africa adds six Thursday sessions.", at: [42, 32] },
+  { k: "Funded by", v: "Our partners", b: "They fund the cost of Ascend. You pay a one-off commitment fee.", at: [55, 74] },
+  { k: "The work", v: "A product and a Deep Dive", b: "Plus simulated investment committees and conversations with founders.", at: [64, 22] },
+  { k: "Language", v: "English", b: "Every session has live captions.", at: [80, 60] },
+  { k: "Certificate", v: "Included VC Ascender", b: "Awarded when you complete the programme.", at: [92, 14] },
 ];
 
 const faqGroups: { title: string; items: [string, string][] }[] = [
@@ -493,23 +409,19 @@ const faqGroups: { title: string; items: [string, string][] }[] = [
     items: [
       [
         "Why is there a fee?",
-        "The learning is partner-funded. The commitment is yours. Our partners have covered the teaching, the faculty and the platform. What they can\u2019t fund is you turning up. So there is a one-off commitment fee. It isn\u2019t tuition. It is your side of the arrangement: a signal to yourself, and to everyone learning beside you, that your seat will be used. It also helps keep Included VC running for the people who come after you.",
+        "The fee isn\u2019t the cost of Ascend: our partners fund that. It\u2019s a commitment to yourself, to the people learning alongside you, and to actually showing up.",
       ],
       [
         "How much is it?",
-        "\u00a3197 + VAT, as one payment. You see the full amount in your own currency before you pay. It is the same for both tracks.",
+        "\u00a3197 + VAT, as one payment. With UK VAT at 20%, that is \u00a3236.40. You see the full amount in your own currency before you pay, and it is the same for both tracks.",
       ],
       [
         "How do I pay?",
         "By card, Apple Pay, Google Pay or bank transfer, in your own currency. Mobile money and local cards are available across Africa. You get a receipt, and a VAT invoice where required.",
       ],
       [
-        "Can my employer pay?",
-        "Often, yes. We can send an invoice in your name, plus a one-page summary of the programme for whoever signs it off. Ask us before you check out.",
-      ],
-      [
         "Is the fee refundable?",
-        "No. A commitment you can undo isn\u2019t one. Please check you can make the fourteen Tuesdays before you take your seat.",
+        "No. Please check you can make the Tuesday sessions before you take your seat.",
       ],
     ],
   },
@@ -518,31 +430,31 @@ const faqGroups: { title: string; items: [string, string][] }[] = [
     items: [
       [
         "What exactly is Ascend?",
-        "Ascend is Included VC\u2019s Global Investment Academy: fourteen live weeks on how investment really works, taught by investors from the funds that back Included VC. Between sessions you do the work: memos, diligence and your own Deep Dive.",
+        "Ascend is Included VC\u2019s Global Investment Academy: live weekly teaching on how investment really works, from investors at the funds that back Included VC. Between sessions you do the work: simulated investment committees, conversations with founders, a product you build and your own Deep Dive.",
       ],
       [
         "How do I enrol?",
-        "A short form asks why you want to join, what you want to be able to do by week fourteen, and which track fits. It isn\u2019t a test. Your place is confirmed when you pay.",
+        "A short form asks why you want to join, what you want to be able to do by week fourteen, and which track fits. Your place is confirmed when you pay.",
       ],
       [
-        "Is there a selection process?",
-        "No. There is no panel and no interview. Ascend is open to anyone aged 18 or over who can commit to the fourteen Tuesdays and the work between them.",
+        "Who can join?",
+        "Anyone aged 18 or over who can commit to the Tuesday sessions and the work between them.",
       ],
       [
         "When does it start and end?",
-        "The first session is Tuesday 5 January 2027, and onboarding happens in that session. It runs for fourteen consecutive Tuesdays, finishing on Tuesday 6 April 2027. Sessions run 16:00 to 18:30 UK time, shown in your own timezone further up this page.",
+        "The first session is in late January 2027, and onboarding happens in that session. It runs for fourteen weeks. Sessions run 16:00 to 18:30 UK time, shown in your own timezone further up this page.",
       ],
       [
         "When does enrolment close?",
-        "Monday 4 January 2027. The first session is the next day.",
+        "Shortly before the first session in late January 2027. The exact date will be confirmed here.",
       ],
       [
         "Which track should I choose?",
-        "If you live in Africa, invest in Africa, or want to, choose Ascend Africa. It is the same fourteen Tuesdays as Ascend Global, plus six Thursday sessions on African investment markets. Otherwise choose Ascend Global. Everyone is in the same room on Tuesdays.",
+        "If you live in Africa, invest in Africa, or want to, choose Ascend Africa. It has the same Tuesday sessions as Ascend Global, plus six Thursday sessions on African investment markets. Otherwise choose Ascend Global. Everyone learns together on Tuesdays.",
       ],
       [
         "I registered my interest earlier. What now?",
-        "This page is where you confirm your place. Use the same email you registered with and your details will already be there.",
+        "This page is where you confirm your place.",
       ],
       [
         "What happens after I join?",
@@ -558,21 +470,16 @@ const faqGroups: { title: string; items: [string, string][] }[] = [
         "About 5 to 10 hours a week: the live session, plus reading and the work between sessions. Many people will do this alongside work.",
       ],
       [
-        "The sessions are in my working day. What do I do?",
-        "Block Tuesdays now. If you need your employer\u2019s agreement, we can send a one-page summary that covers the time as well as the fee.",
-      ],
-      [
         "Do you send out recordings?",
-        "No, and that is deliberate. A recording is a promise to watch later, and later rarely comes. Ascend works because everyone is in the room at the same time, asking questions while the speaker is still there to answer them. If you miss a Tuesday, you get the session notes. Two weeks later there is a watch party, where the session is shown again at a set time with others from your cohort.",
+        "No. Ascend is taught live, so you can ask questions while the speaker is there to answer them. If you miss a Tuesday, you get the session notes. Two weeks later there is a watch party, where the session is shown again with others from your cohort.",
       ],
       [
-        "What if I miss a session?",
-        "You get the session notes, and two weeks later there is a watch party, where the session is shown again at a set time with others from your cohort. Office hours help you catch up too. Recordings are not sent out. Each week builds on the last, so the more Tuesdays you keep, the more you get out of it.",
+        "What language are the sessions in?",
+        "English, with live captions.",
       ],
-      ["What language are the sessions in?", "English, with live captions."],
       [
         "How is this different from watching talks online?",
-        "Talks give you the vocabulary. Ascend gives you a real deal to assess, a committee to defend it in front of, and a memo with your name on it.",
+        "Ascend is live, so you can question the people teaching. You also practise in simulated investment committees and publish a Deep Dive.",
       ],
     ],
   },
@@ -593,15 +500,15 @@ const faqGroups: { title: string; items: [string, string][] }[] = [
       ],
       [
         "What if I\u2019m out of my depth?",
-        "You won\u2019t be the only one. Every question is welcome, and the person next to you is probably wondering the same thing. Kindness is the first of our four values for a reason.",
+        "You won\u2019t be the only one. Every question is welcome, and the person next to you is probably wondering the same thing. Kindness is the first of our four values.",
       ],
       [
         "What will I get out of it?",
-        "You\u2019ll understand how capital is allocated, from sourcing to exits, and you\u2019ll have done the work to show for it: a memo, an investment committee and a published Deep Dive. What you do with that is up to you.",
+        "You\u2019ll understand how capital is allocated, from sourcing to exits, and you\u2019ll have done the work to show for it: simulated investment committees, a product and a published Deep Dive.",
       ],
       [
         "Will Ascend get me a job in venture capital?",
-        "We can\u2019t promise that, and nobody honestly can. You leave with the knowledge, an investment memo, an investment committee exercise and published research. What you do with them is up to you.",
+        "We can\u2019t promise that. You leave with the knowledge, a product you built and published research.",
       ],
     ],
   },
@@ -722,7 +629,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
   meta: {
     title: "Ascend by Included VC",
     description:
-      "Ascend by Included VC: a 14-week live investment academy taught by practising investors. Partner-funded. Starts Tuesday 5 January 2027.",
+      "Ascend by Included VC: a 14-week live investment academy taught by practising investors. Partner-funded. Starts late January 2027.",
   },
 
   header: {
@@ -762,8 +669,17 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
       },
     ],
     rotateSeconds: 60,
-    primaryCta: { label: "Apply now", href: "/save-the-date" },
+    primaryCta: ENROL,
     secondaryCta: { label: "View curriculum", href: "#curriculum" },
+    cue: "Scroll to step inside",
+    pauseLabel: "Pause motion",
+    playLabel: "Play motion",
+    facts: [
+      { value: "Late January 2027", label: "Start" },
+      { value: "Tuesdays, 16:00 to 18:30", label: "UK time" },
+      { value: "14 weeks", label: "Live online" },
+      { value: "\u00a3197 + VAT", label: "Commitment fee" },
+    ],
   },
 
   hero: {
@@ -785,7 +701,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
   },
 
   press: {
-    label: "As featured in",
+    label: "Included VC, featured in",
     outlets: [
       ["Forbes", "forbes", 216, 56],
       ["Sky News", "sky-news", 220, 57],
@@ -801,8 +717,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   network: {
     eyebrow: "The network",
-    heading: "The industry is paying for you to learn how it works.",
-    body: "Ascend\u2019s teaching, faculty and platform are funded by partners of Included VC. Why would they? Because Included VC exists to change who gets to invest, and they have backed that since 2019.",
+    heading: "The industry is paying for you *to learn how it works.*",
+    body: "Ascend is funded and taught by the partners below. Many have backed Included VC from the start. Your part is a one-off commitment fee.",
     groups: [
       { id: "global", eyebrow: "Global partners", heading: "The funds changing who gets to invest." },
       { id: "africa", eyebrow: "Africa partners", heading: "Building the continent\u2019s investment industry." },
@@ -825,7 +741,15 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     body: "For seven years, we could only say yes to a few.",
     kicker: "So this year, we\u2019re opening the doors.",
     primaryCta: ENROL,
-    secondaryCta: { label: "Read the full letter", href: "#founder-letter" },
+    secondaryCta: { label: "Read the full letter", href: "/about" },
+  },
+
+  mission: {
+    label: "Our mission",
+    heading: ["The people who decide", "what gets funded", "should represent", "*the world we live in.*"],
+    intro: "Included VC began in 2019 to open doors in the investment ecosystem to people who had been overlooked.",
+    question: "If entrepreneurs are outliers, why aren\u2019t investors?",
+    body: "Regardless of gender, race, neurodiversity, disability, age, what you studied, what your career is or where you come from. With Ascend, the door is open to everyone.",
   },
 
   introducing: {
@@ -841,6 +765,23 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     ),
     tracksLabel: "Two tracks",
     tracks: ["Global", "Africa"],
+    mark: img("/site/home/ascend-mark.svg", 260, 83, "Ascend by Included VC"),
+    definition:
+      "Our Global Investment Academy. It brings together existing and aspiring investors, founders, operators and people who are simply very curious about how the investment world works.",
+    definition2: "You shouldn\u2019t need the right job, network or introduction to understand how capital gets allocated.",
+    trackCards: [
+      {
+        label: "Track one",
+        title: "Ascend Global",
+        text: "The full programme: live Tuesday sessions with the whole cohort, wherever you are in the world.",
+      },
+      {
+        label: "Track two",
+        title: "Ascend Africa",
+        text: "Everything in Ascend Global, plus six Thursday sessions on African investment markets, taught by the funds shaping them.",
+      },
+    ],
+    trackNote: "Everyone learns together on Tuesdays. You choose your track when you enrol, and the fee is the same for both.",
   },
 
   seatCtas: {
@@ -850,8 +791,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
         name: "Sofia Haq",
         role: "Investment Associate, VamosVentures, Fellow 2021",
       },
-      heading: ["Most resolutions have no start time.", "This one does: Tuesday 5 January, 16:00."],
-      note: SEAT_NOTE,
+      heading: ["Ascend starts in late January 2027."],
+      note: "Enrolling takes about ten minutes.",
       button: ENROL,
     },
     afterTuesdays: {
@@ -860,8 +801,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
         name: "Margarita de la Pe\u00f1a Virg\u00f3s",
         role: "Investment Lead LatAm, Zacua Ventures, Fellow 2023",
       },
-      heading: FOURTEEN,
-      note: SEAT_NOTE,
+      heading: ["Live every Tuesday, from late January 2027."],
+      note: "",
       button: ENROL,
     },
     afterCountries: { heading: FOURTEEN, note: SEAT_NOTE, button: ENROL },
@@ -913,8 +854,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   month: {
     eyebrow: "The Included VC experience",
-    heading: "A month in Ascend.",
-    body: "We start every week with the live session. Everything else takes shape as the week progresses.",
+    heading: "A sample month *in Ascend.*",
+    body: "Every week starts with the Tuesday masterclass. The rest changes from week to week, so this is one example.",
     weeks: monthWeeks.map(({ label, events }) => ({ label, events })),
     stats: monthStats,
     footnote: "Illustrative month. The live timetable is shared in week one.",
@@ -934,7 +875,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
   faculty: {
     kicker: { step: "03 / 05", label: "Who is in the room" },
     eyebrow: "Faculty",
-    heading: "Taught by people who invest for a living.",
+    heading: "Taught by people who *invest for a living.*",
     button: { label: "Explore the network", href: "/instructors" },
     people: facultyPeople.map((f) => ({
       name: f.name,
@@ -945,10 +886,12 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   everyoneIncluded: {
     eyebrow: "Is this you?",
-    heading: "Everyone is included.",
+    heading: "Everyone is *included.*",
     body: "Included VC programmes have been home to people from every background and stage of life. One piece is missing.",
     people: jigsawPeople,
-    you: { title: "You", text: "The missing piece. Ready to Ascend" },
+    you: { title: "You", text: "The missing piece." },
+    hint: "Watch the last piece land, or drag it yourself.",
+    autoLabel: "Place it for me",
     note: "That is the room complete.",
     noteLink: { label: "Take your place", href: "#how-to-join" },
     quote: "And one person who sat under a tree, just to get enough signal to join the sessions.",
@@ -963,21 +906,19 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   stories: {
     eyebrow: "Hear from our community",
-    heading: "In their own words.",
-    body: "These are Included VC Fellows, on what it is like to learn with this network. Ascend\u2019s first cohort starts in January, so its stories are still to be written.",
+    heading: "In their *own words.*",
+    body: "These are Included VC Fellows, on what it is like to learn with this network. Ascend\u2019s first cohort starts in late January.",
     stories: storyItems.map(({ quote, name, role }) => ({ quote, name, role })),
-    stats: storyStats.map((s) => ({
-      value: s.value.map((v) => ("i" in v && v.i ? `*${v.t}*` : v.t)).join(""),
-      label: s.label,
-    })),
+    stats: storyStats,
     note: "Fellowship results. 85% of Fellowship alumni now work in investment. Ascend does not guarantee a job.",
-    link: { label: "Explore our alumni community", href: "#stories" },
+    ps: "By our own count, the Included VC Fellowship places more people into paid investment roles in a year than some of the world\u2019s largest universities. We have seen the data. We are too polite to name them.",
+    link: { label: "Explore our alumni community", href: "/alumni" },
   },
 
   alumni: {
     eyebrow: "Where our alumni work",
-    heading: "Where Included VC Fellows work now.",
-    body: "Firms that alumni of our Fellowship have joined. Ascend is new and does not guarantee a job.",
+    heading: "Where Included VC Fellows *work now.*",
+    body: "Our Fellows have become investors and scouts, invested alongside each other, shared deals and started funds. Five have become Partners, and all five are women. Some became founders and have raised tens of millions between them. These are firms they have joined.",
     firms: ALUMNI_LOGOS.map((l) => ({
       slug: l.slug,
       name: l.name,
@@ -987,8 +928,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   countries: {
     eyebrow: "Applications from across the world",
-    heading: "Ambition knows no borders.",
-    body: "People from more than 100 countries have applied to Included VC. Wherever you are, you belong in this room.",
+    heading: "Ambition knows *no borders.*",
+    body: "People from more than 100 countries have applied to Included VC. Wherever you are, you can join.",
     caption: "100+ countries, and counting",
     flags: FLAGS.map((f) => ({
       slug: f.slug,
@@ -999,26 +940,26 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   deal: {
     kicker: { step: "04 / 05", label: "The deal" },
-    heading: "No panel decides whether you get in.",
-    body: "Three things decide whether you should.",
-    terms: dealTerms.map(({ title, text }) => ({ title, text })),
+    heading: "What Ascend asks of you.",
+    body: "Three things, so you can decide whether this is right for you.",
+    terms: dealTerms,
   },
 
   ticket: {
     eyebrow: "What you get",
-    heading: "One seat. Fourteen live weeks.",
-    body: "Everyone has the same seat. Here is what comes with it.",
+    heading: "Your ticket *to Ascend.*",
+    body: "Here is what comes with it.",
     admit: "Admit one \u00b7 Founding cohort",
     price: "\u00a3197",
     priceSuffix: "+ VAT",
-    text: "**The learning is partner-funded. The commitment is yours.** Our partners have covered the teaching, the faculty and the platform. What they can\u2019t fund is you turning up. So there is a one-off commitment fee. It isn\u2019t tuition. It is your side of the arrangement: a signal to yourself, and to everyone learning beside you, that your seat will be used. It also helps keep Included VC running for the people who come after you.",
+    text: "The fee isn\u2019t the cost of Ascend: our partners fund that. It\u2019s a commitment to yourself, to the people learning alongside you, and to actually showing up.",
     details: ticketDetails,
     cta: ENROL,
-    note: "Non-refundable, because a commitment you can undo isn\u2019t one. Check your Tuesdays first.",
+    note: "The commitment fee is non-refundable. Please check you can make the Tuesday sessions first.",
     tracksLabel: "Two tracks",
     tracks: [
-      { name: "Global", ticketLabel: "Global track" },
-      { name: "Africa", ticketLabel: "Africa track" },
+      { name: "Global", ticketLabel: "Global track", sessions: "14, live" },
+      { name: "Africa", ticketLabel: "Africa track", sessions: "14 live, plus 6" },
     ],
     features: ticketFeatures,
   },
@@ -1050,30 +991,30 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   values: {
     eyebrow: "Our values",
-    heading: "How we treat each other.",
-    body: "Four values every Included VC cohort is held to.",
+    heading: "Our four values.",
+    body: "Every Included VC cohort is held to them.",
     values: valueItems,
     links: [
-      { label: "About Included VC", href: "https://included.vc/about" },
-      { label: "View resources", href: "https://included.vc/resources" },
+      { label: "About Included VC", href: "/about" },
+      { label: "View resources", href: "/resources" },
     ],
   },
 
   join: {
     kicker: { step: "05 / 05", label: "Join" },
     eyebrow: "How to join",
-    heading: "Three steps, about ten minutes.",
-    body: "No interview and no waiting for a decision. A short form, your commitment fee, and your seat is confirmed. Enrolment closes Monday 4 January 2027.",
+    heading: "Three steps, *about ten minutes.*",
+    body: "A short form, your commitment fee, and your seat is confirmed.",
     steps: joinSteps,
     final: {
-      title: "Tuesday 5 January 2027",
-      text: "First session, 16:00 UK time. Onboarding happens in the room, then fourteen weeks, live.",
+      title: "Late January 2027",
+      text: "First session, 16:00 UK time. Onboarding happens in that session.",
       cta: ENROL,
     },
     payments: ["Card", "Apple Pay", "Google Pay", "Bank transfer", "Mobile money and local cards for Africa"],
     question: {
       title: "Still have a question for us?",
-      text: "Come to office hours and ask a person from the team: which track fits, whether this is your year, or how to ask your employer to pay.",
+      text: "Come to office hours and ask a person from the team: which track fits, or whether this is your year.",
       cta: { label: "Join office hours", href: "#how-to-join" },
     },
   },
@@ -1081,20 +1022,20 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
   tldr: {
     eyebrow: "Everything at a glance",
     heading: "TLDR.",
-    lede: "Everything you need to know about Ascend in one place. Tap a star for the detail.",
+    lede: "Ascend in eight stars. Tap one for the detail.",
     facts: tldrFacts.map((f) => ({ k: f.k, v: f.v, b: f.b, at: [f.at[0], f.at[1]] as [number, number] })),
   },
 
   faq: {
     eyebrow: "Questions",
-    heading: "Everything people ask before they join.",
+    heading: "Everything people ask *before they join.*",
     groups: faqGroups.map((g) => ({ title: g.title, items: g.items.map(([q, a]) => ({ q, a })) })),
   },
 
   finalCta: {
     eyebrow: "Ascend by Included VC",
-    heading: "Start the year in the room.",
-    body: "The first Tuesday of 2027, 16:00 UK time. Fourteen live weeks follow. About ten minutes to enrol. Enrolment closes Monday 4 January.",
+    heading: "The door is open.",
+    body: "Ascend starts in late January 2027.",
     cta: ENROL,
   },
 

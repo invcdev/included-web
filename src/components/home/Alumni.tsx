@@ -4,6 +4,7 @@ import { ALUMNI_DOTS, ALUMNI_LOGOS } from "./alumniData";
 import { placeLogos, WIDE_GLOBE } from "./globeLayout";
 import { LogoGlobe } from "./LogoGlobe";
 import styles from "./Alumni.module.css";
+import { plain } from "../RichText";
 
 export function Alumni({ content: c }: { content: SiteContent["alumni"] }) {
   const placed = placeLogos(WIDE_GLOBE, ALUMNI_LOGOS, c.firms);
@@ -13,7 +14,7 @@ export function Alumni({ content: c }: { content: SiteContent["alumni"] }) {
         <div>
           <p className={styles.eyebrow}>{c.eyebrow}</p>
           <h2 id="alumni-heading" className={styles.heading}>
-            {c.heading}
+            {plain(c.heading)}
           </h2>
         </div>
         <p className={styles.body}>{c.body}</p>

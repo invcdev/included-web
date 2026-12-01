@@ -2,6 +2,7 @@ import React from "react";
 import type { SiteContent } from "@/content/schema";
 import { Kicker } from "./Kicker";
 import styles from "./Climb.module.css";
+import { plain } from "../RichText";
 
 export function Climb({ content: c }: { content: SiteContent["climb"] }) {
   return (
@@ -13,7 +14,7 @@ export function Climb({ content: c }: { content: SiteContent["climb"] }) {
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="climb-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

@@ -4,6 +4,7 @@ import { FLAG_DOTS, FLAG_SPHERE, FLAGS } from "./flagData";
 import { placeLogos } from "./globeLayout";
 import { LogoGlobe } from "./LogoGlobe";
 import styles from "./Countries.module.css";
+import { plain } from "../RichText";
 
 export function Countries({ content: c }: { content: SiteContent["countries"] }) {
   const placed = placeLogos(FLAG_SPHERE, FLAGS, c.flags);
@@ -20,7 +21,7 @@ export function Countries({ content: c }: { content: SiteContent["countries"] })
           <div className={`container ${styles.head}`}>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="countries-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
             <p className={styles.body}>{c.body}</p>
           </div>

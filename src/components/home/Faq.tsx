@@ -2,7 +2,7 @@
 
 import React, { useId, useState } from "react";
 import type { SiteContent } from "@/content/schema";
-import { RichText } from "../RichText";
+import { RichText, plain } from "../RichText";
 import styles from "./Faq.module.css";
 
 function Question({ q, a }: { q: string; a: string }) {
@@ -48,7 +48,7 @@ export function Faq({ content: c }: { content: SiteContent["faq"] }) {
       <div className="container">
         <p className={styles.eyebrow}>{c.eyebrow}</p>
         <h2 id="faq-heading" className={styles.heading}>
-          {c.heading}
+          {plain(c.heading)}
         </h2>
 
         <div className={styles.layout}>
