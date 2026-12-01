@@ -655,6 +655,7 @@ const footerColumns = [
     title: "Included VC",
     links: [
       { label: "About", href: "/about" },
+      { label: "Alumni & Community", href: "/alumni" },
       { label: "Instructors & Mentors", href: "/instructors" },
       { label: "Resources", href: "/resources" },
     ],
