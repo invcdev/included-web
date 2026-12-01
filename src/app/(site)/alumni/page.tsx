@@ -7,6 +7,8 @@ import { Orb } from "@/components/site/Orb";
 import { Blocks } from "@/components/site/Blocks";
 import { Txt, safeHref } from "@/components/site/Txt";
 import { pageMetadata } from "@/components/site/pageMetadata";
+import { AlumniPosts } from "./AlumniPosts";
+import { AlumniWatch } from "./AlumniWatch";
 import "./page.css";
 import "./extra.css";
 
@@ -237,7 +239,11 @@ export default async function AlumniPage() {
           <p className="lede al-dim-lede">
             <Txt text={blog.lede} />
           </p>
-          <div className="feat">
+          <a
+            className="feat"
+            href={safeHref(blog.featured.href ?? "#")}
+            {...(/^https?:\/\//.test(blog.featured.href ?? "") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
             <div className="t">
               <div>
                 <small>{blog.featured.kicker}</small>
@@ -249,25 +255,12 @@ export default async function AlumniPage() {
               <div className="meta">{blog.featured.meta}</div>
             </div>
             <div className="art a1" />
-          </div>
-          <div className="posts">
-            {blog.posts.map((p, i) => (
-              <a className="post" href={safeHref(p.href)} key={i}>
-                <div className={`art a${(i % 6) + 2}`} />
-                <div className="t">
-                  <small>{p.kicker}</small>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                  <div className="meta">{p.meta}</div>
-                </div>
-              </a>
-            ))}
-          </div>
-          <div className="more">
-            <a className="btn white" href={safeHref(blog.cta.href)}>
-              {blog.cta.label}
-            </a>
-          </div>
+          </a>
+          <AlumniPosts
+            posts={blog.posts.map((p) => ({ ...p, href: safeHref(p.href) }))}
+            cta={blog.cta.href && blog.cta.href !== "#" ? { label: blog.cta.label, href: safeHref(blog.cta.href) } : undefined}
+          />
+          <AlumniWatch heading={blog.videosHeading} videos={blog.videos.filter((v) => /^https:\/\//.test(v.url))} />
         </div>
       </section>
 

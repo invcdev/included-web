@@ -13,7 +13,7 @@ export async function generateMetadata() {
 }
 
 type Faculty = Awaited<ReturnType<typeof getSiteContent>>["faculty"];
-type Person = { name: string; title: string; organisation: string; fields: string[]; photo: string };
+type Person = { name: string; title: string; organisation: string; fields: string[]; photo: string; linkedin?: string };
 
 /**
  * Everyone on the faculty, as table rows: the landing page's Faculty, then the
@@ -35,6 +35,7 @@ function peopleFrom(faculty: Faculty, africa: Faculty): Person[] {
       organisation: at >= 0 ? p.role.slice(at + 1).trim() : "",
       fields: (p.fields ?? []).map((f) => f.trim()).filter(Boolean),
       photo: p.photo.url,
+      linkedin: p.linkedin,
     };
   });
 }
@@ -60,7 +61,8 @@ function cardHtml(p: Person) {
     (p.organisation ? `<dt>Organisation</dt><dd>${esc(p.organisation)}</dd>` : "") +
     `<dt>Title</dt><dd>${esc(p.title)}</dd>` +
     (p.fields.length ? `<dt>Field</dt><dd class="tags">${p.fields.map((f) => `<span class="tag">${esc(f)}</span>`).join("")}</dd>` : "") +
-    `</dl>`
+    `</dl>` +
+    (p.linkedin ? `<a class="lk" href="${esc(p.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>` : "")
   );
 }
 
