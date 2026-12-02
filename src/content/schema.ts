@@ -7,7 +7,7 @@
  *   - validate whatever comes back from the database before the page uses it,
  *   - drive the forms of the admin portal (one form per section).
  *
- * Text fields support a small inline format (see src/components/RichText.tsx):
+ * Text fields support a small inline format (see src/components/site/Txt.tsx):
  *   **bold**   *italic*   [link text](https://example.com)
  *
  * Fields marked "fixed length" back a design that only works with that many
