@@ -11,6 +11,7 @@ import { createEnv, type PageScript } from "./runtime";
  */
 const SCRIPTS: Record<string, () => Promise<{ default: PageScript<never>[] }>> = {
   about: () => import("./scripts/about"),
+  africa: () => import("./scripts/africa"),
   alumni: () => import("./scripts/alumni"),
   faq: () => import("./scripts/faq"),
   home: () => import("./scripts/home"),

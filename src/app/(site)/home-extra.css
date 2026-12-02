@@ -31,18 +31,44 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Faculty: the design shows two rows of six. Everyone is listed (the global faculty, then
-   Ascend Africa's), so on a desktop the two rows run sideways and turn slowly, as on a phone. */
-@media (min-width: 901px) {
-  .pg-home .fac .grid.grid {
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-template-rows: repeat(2, auto);
-    grid-auto-columns: calc((100% - 80px) / 6);
-    overflow-x: auto;
-    scrollbar-width: none;
+/* Faculty: everyone is shown, in a grid that wraps (Ascend lists the global faculty, then
+   Ascend Africa's). The design's two-row strip that scrolls sideways is turned off on every
+   screen size: six across on a desktop, four on a tablet, three on a phone. */
+html body .pg-home .fac .grid.grid {
+  /* !important: the design's phone rule forces these rows sideways with !important */
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-flow: row;
+  grid-template-rows: none;
+  overflow: visible;
+  gap: 16px;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+}
+html body .pg-home .fac .grid.grid > .p {
+  flex: none;
+  max-width: none;
+}
+@media (max-width: 1100px) {
+  html body .pg-home .fac .grid.grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
-  .pg-home .fac .grid.grid::-webkit-scrollbar {
-    display: none;
+}
+@media (max-width: 640px) {
+  html body .pg-home .fac .grid.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  html body .pg-home .fac .grid.grid > .p .t {
+    padding: 8px;
+  }
+  html body .pg-home .fac .grid.grid > .p .t b {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+  html body .pg-home .fac .grid.grid > .p .t span {
+    font-size: 10px;
+    line-height: 1.3;
   }
 }
