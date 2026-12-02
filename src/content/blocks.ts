@@ -20,9 +20,14 @@ export const imageSchema = z.object({
   url: z
     .string()
     .min(1, "Add an image")
-    .refine((u) => IMAGE_URL_PREFIXES.some((p) => u.startsWith(p)) && !u.startsWith("//"), {
-      message: "Upload the image, or use a /public path or a res.cloudinary.com URL",
-    }),
+    .refine(
+      (u) =>
+        IMAGE_URL_PREFIXES.some((p) => u.startsWith(p)) && !u.startsWith("//"),
+      {
+        message:
+          "Upload the image, or use a /public path or a res.cloudinary.com URL",
+      },
+    ),
   alt: z.string(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
@@ -49,7 +54,11 @@ export const testimonialSchema = z.object({
   name: z.string(),
   role: z.string(),
   /** Optional photo; the gradient circle is shown when empty. */
-  avatar: imageSchema.optional(),
+  avatar: imageSchema
+    .optional()
+    .describe(
+      "The person's photo, shown in the circle beside the quote. The gradient circle shows until one is added.",
+    ),
 });
 
 /** A heading/eyebrow/body trio used by most sections. */
@@ -68,8 +77,9 @@ export const globeLogoSchema = z.object({
 
 /** A list of globe logos. Slugs must be unique: each one is a cell in the grid. */
 export function logoList<T extends z.ZodType<{ slug: string }>>(item: T) {
-  return z.array(item).refine((list) => new Set(list.map((l) => l.slug)).size === list.length, {
-    message: "Each logo needs its own slug",
-  });
+  return z
+    .array(item)
+    .refine((list) => new Set(list.map((l) => l.slug)).size === list.length, {
+      message: "Each logo needs its own slug",
+    });
 }
-

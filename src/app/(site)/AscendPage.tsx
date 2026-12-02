@@ -66,6 +66,12 @@ function Head({
   );
 }
 
+/** The person's photo in the circle beside a quote (the gradient circle shows until one is added). */
+function Avatar({ t }: { t: Content["outcomes"]["testimonial"] }) {
+  if (!t.avatar?.url) return null;
+  return <img className="av" src={sized(t.avatar.url, 120)} alt={t.avatar.alt || t.name} loading="lazy" decoding="async" />;
+}
+
 /** A quote between sections. */
 function Breath({ t, brk }: { t?: Content["outcomes"]["testimonial"]; brk?: boolean }) {
   if (!t) return null;
@@ -74,7 +80,8 @@ function Breath({ t, brk }: { t?: Content["outcomes"]["testimonial"]; brk?: bool
       <div className="w">
         <figure className="qc">
           <blockquote>{t.quote}</blockquote>
-          <p>
+          <p className={t.avatar?.url ? "has-av" : undefined}>
+            <Avatar t={t} />
             <b>{t.name}</b>
             <span>{t.role}</span>
           </p>
@@ -559,7 +566,7 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                 <div className={`c${i === 0 || i === 2 ? " big" : ""}`} key={i}>
                   <p>{s.quote}</p>
                   <div className="who">
-                    <i />
+                    {s.avatar?.url ? <Avatar t={s} /> : <i />}
                     <div>
                       <b>{s.name}</b>
                       <span>{s.role}</span>
