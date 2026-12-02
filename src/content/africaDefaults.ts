@@ -39,6 +39,7 @@ export function africaDefaults(home: Home): Africa {
     },
     africaOpenDoor: {
       ...home.openDoor,
+      facts: gmt(home.openDoor.facts),
       brand: "ASCEND AFRICA",
       eyebrow: "Ascend Africa: the Global Investment Academy by Included VC",
       messages: [
@@ -76,8 +77,8 @@ export function africaDefaults(home: Home): Africa {
     },
     africaNetwork: {
       ...home.network,
-      heading: "The continent's investors are paying for you to learn how it works.",
-      body: "Ascend Africa’s teaching, faculty and platform are funded by African funds, development partners and institutions, alongside the global funds behind Included VC. They have backed this work on the continent since the first African cohort.",
+      heading: "The continent's investors are paying for you *to learn how it works.*",
+      body: "Ascend Africa is funded and taught by the partners below, among them the funds and institutions deploying capital across the continent. Your part is a one-off commitment fee.",
     },
     africaIntroducing: {
       ...home.introducing,
@@ -87,7 +88,23 @@ export function africaDefaults(home: Home): Africa {
         ...home.introducing.illustration,
         ...img("/site/africa/ascend-illustration-green.jpg", home.introducing.illustration.alt),
       },
-      body: "Ascend by Included VC is our live investment education programme and one of the ways into the Included VC universe. Included VC has launched on the continent, and Ascend Africa grows and scales the careers of people building and leading the investment industry in Africa, alongside the funds already shaping African capital. Our aim is career development for everyone who joins. Across fourteen weeks you learn how the investment industry in Africa works from investors doing the job now, and you leave able to read a deal, write a memo and hold your own in the rooms where capital gets allocated.",
+      mark: { ...home.introducing.mark!, url: "/site/africa/ascend-mark.svg" },
+      definition: "Ascend by Included VC is our live investment education programme and one of the ways into the Included VC universe. Included VC has launched on the continent, and Ascend Africa grows and scales the careers of people building and leading the investment industry in Africa, alongside the funds already shaping African capital.",
+      definition2:
+        "Our aim is career development for everyone who joins. Across fourteen weeks you learn how the investment industry in Africa works from investors doing the job now, and you leave able to read a deal, write a memo and hold your own in the rooms where capital gets allocated.",
+      trackCards: [
+        {
+          label: "This page",
+          title: "Ascend Africa",
+          text: "Everything in Ascend Global, plus six Thursday sessions on African investment markets, taught by the funds shaping them.",
+        },
+        {
+          label: "Also open to you",
+          title: "Ascend Global",
+          text: "The full programme on its own: live Tuesday sessions with the whole cohort, wherever you are in the world.",
+          link: { label: "See Ascend Global", href: "/" },
+        },
+      ],
       stats: gmt(home.introducing.stats).map((s) =>
         s.title === "tracks"
           ? { value: "6", title: "Africa sessions", text: "Thursdays, on African investment markets" }
@@ -95,6 +112,11 @@ export function africaDefaults(home: Home): Africa {
             ? { ...s, text: "The whole programme in the room on Tuesdays, the continent on Thursdays" }
             : s,
       ),
+    },
+    africaMission: {
+      ...home.mission,
+      heading: [...home.mission.heading.slice(0, -1), "*the continent they invest in.*"],
+      body: "Regardless of gender, race, neurodiversity, disability, age, what you studied, what your career is or where you come from. With Ascend Africa, the door is open right across the continent.",
     },
     africaClimb: {
       ...home.climb,
@@ -117,7 +139,7 @@ export function africaDefaults(home: Home): Africa {
     africaSessions: {
       kicker: { step: "Africa track", label: "Six more Thursdays" },
       eyebrow: "On top of the fourteen",
-      heading: "Six Thursday sessions, on African markets.",
+      heading: "Six Thursday sessions, *on African markets.*",
       body: "Taught by fund managers, angels, development finance institutions and operators working across the continent. Ninety minutes each, live, on six of the fourteen weeks.",
       sessions: [
         {
@@ -137,12 +159,12 @@ export function africaDefaults(home: Home): Africa {
     africaFaculty: {
       ...home.faculty,
       kicker: { step: "", label: "" },
-      heading: "Taught by the people investing across Africa.",
+      heading: "Taught by the people *investing across Africa.*",
       people: AFRICA_FACULTY.map(([name, role], i) => ({ name, role, photo: img(`/site/p${i % 8}.jpg`) })),
     },
     africaBuilt: {
       eyebrow: "Why this track exists",
-      heading: "Built for the market you are investing in.",
+      heading: "Built for the market *you are investing in.*",
       body: "Ascend teaches how venture works anywhere. The Africa track teaches how it works here.",
       cards: [
         {
@@ -166,29 +188,37 @@ export function africaDefaults(home: Home): Africa {
     africaCountries: {
       ...home.countries,
       eyebrow: "Applications from across the continent",
-      body: "Fifty-four countries, and the diaspora. Wherever on the continent you are working from, you belong in this room.",
-      caption: "54 countries, and the diaspora",
+      body: "Included VC has had applications from more than 100 countries. Ascend Africa is open across all 54 on this continent, and you join from wherever you are.",
+      caption: "54 countries, one continent",
       flags: africaFlags.map((f) => ({ slug: f.slug, name: f.name, logo: img(`/site/flags/${f.slug}.png`, f.name) })),
     },
     africaTicket: {
       ...gmt(home.ticket),
       details: gmt(home.ticket.details).map((d) => (d.label === "Sessions" ? { ...d, value: "14 live, plus 6" } : d)),
+      // Africa first on this page.
       tracks: [
-        { name: "Ascend", ticketLabel: "Global track" },
-        { name: "Ascend Africa", ticketLabel: "Africa track" },
+        { name: "Africa", ticketLabel: "Africa track", sessions: "14 live, plus 6" },
+        { name: "Global", ticketLabel: "Global track", sessions: "14, live" },
+      ],
+      features: [
+        home.ticket.features[0],
+        { title: "Six Thursday sessions on African markets", text: "Ninety minutes each, on six of the fourteen weeks." },
+        ...home.ticket.features.slice(1),
       ],
     },
-    africaJoin: {
-      ...gmt(home.join),
-      steps: home.join.steps.map((s, i) =>
-        i === 0
-          ? {
-              ...s,
-              text: "Why you want to join, what you want to be able to do by week fourteen, and where on the continent you are working from. It isn’t a test, and nobody is screened out.",
-            }
-          : s,
-      ) as Home["join"]["steps"],
+    africaJoin: gmt(home.join),
+    africaFinalCta: {
+      ...gmt(home.finalCta),
+      eyebrow: "Ascend Africa by Included VC",
+      body: "Ascend Africa starts in late January 2027.",
     },
-    africaFinalCta: gmt(home.finalCta),
+    africaTldr: {
+      ...gmt(home.tldr),
+      facts: gmt(home.tldr.facts).map((f) =>
+        f.k === "Tracks"
+          ? { ...f, k: "Track", v: "Ascend Africa", b: "One cohort on Tuesdays, plus six Thursday sessions on African markets." }
+          : f,
+      ),
+    },
   };
 }

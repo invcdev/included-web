@@ -136,9 +136,9 @@ export const introducingSchema = z.object({
   definition: z.string().optional().describe("Ascend page: the paragraph under the logo."),
   definition2: z.string().optional().describe("Ascend page: the shorter line under it."),
   trackCards: z
-    .array(z.object({ label: z.string(), title: z.string(), text: z.string() }))
+    .array(z.object({ label: z.string(), title: z.string(), text: z.string(), link: linkSchema.optional() }))
     .optional()
-    .describe("Ascend page: two cards, Global (globe drawing) then Africa (continent drawing)."),
+    .describe("Two cards. On Ascend: Global (globe drawing) then Africa (continent drawing); on Ascend Africa the other way round."),
   trackNote: z.string().optional().describe("Ascend page: the line under the two cards."),
 });
 
@@ -432,6 +432,8 @@ export const africaSchemas = {
   africaTuesdays: tuesdaysSchema,
   africaSessions: africaSessionsSchema,
   africaFaculty: facultySchema,
+  africaMission: missionSchema,
+  africaTldr: tldrSchema,
   africaBuilt: africaBuiltSchema,
   africaCountries: countriesSchema,
   africaTicket: ticketSchema,

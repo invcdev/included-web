@@ -31,8 +31,8 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Faculty: the design shows two rows of six. Everyone is listed (the global faculty, then
-   Ascend Africa's), so on a desktop the two rows run sideways and turn slowly, as on a phone. */
+/* Faculty: the design shows two rows of six. With more people than that (Ascend lists the global
+   faculty and Ascend Africa's), the two rows run sideways on a desktop and turn slowly, as on a phone. */
 @media (min-width: 901px) {
   .pg-home .fac .grid.grid {
     grid-auto-flow: column;
