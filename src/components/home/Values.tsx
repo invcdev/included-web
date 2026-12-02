@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import type { SiteContent } from "@/content/schema";
 import styles from "./Values.module.css";
+import { plain } from "../RichText";
 
 // Four-pointed star (centre 0,0; arms 155px).
 const STAR = "M0 -155 Q14 -14 155 0 Q14 14 0 155 Q-14 14 -155 0 Q-14 -14 0 -155 Z";
@@ -18,7 +19,7 @@ export function Values({ content: c }: { content: SiteContent["values"] }) {
         <div className={styles.main}>
           <p className={styles.eyebrow}>{c.eyebrow}</p>
           <h2 id="values-heading" className={styles.heading}>
-            {c.heading}
+            {plain(c.heading)}
           </h2>
           <p className={styles.body}>{c.body}</p>
 

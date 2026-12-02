@@ -1,0 +1,48 @@
+/* Additions to the design's styles for the landing page (home.css is generated from the design). */
+
+/* "Your Tuesdays" keeps its own component and styles. home.css never matches inside .pg-keep,
+   but the page wrapper's colours and type are inherited, so they are set back to the site's here. */
+.pg-home .pg-keep {
+  --cyan: #6feefc;
+  --lime: #c1fd50;
+  --ink: #131412;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* The door sits under the site header (72px; 64px on phones), not the design's own taller bar. */
+.pg-home #dhpin {
+  --navh: 72px;
+}
+@media (max-width: 640px) {
+  .pg-home #dhpin {
+    --navh: 64px;
+  }
+}
+
+/* Flags are images (emoji flags don't show on Windows). */
+.pg-home .fl .f img.fimg {
+  display: block;
+  width: 72%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Faculty: the design shows two rows of six. Everyone is listed (the global faculty, then
+   Ascend Africa's), so on a desktop the two rows run sideways and turn slowly, as on a phone. */
+@media (min-width: 901px) {
+  .pg-home .fac .grid.grid {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: calc((100% - 80px) / 6);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pg-home .fac .grid.grid::-webkit-scrollbar {
+    display: none;
+  }
+}

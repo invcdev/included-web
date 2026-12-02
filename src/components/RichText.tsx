@@ -35,3 +35,8 @@ export function RichText({ text, classNames: cn = {} }: Props) {
   if (last < text.length) out.push(text.slice(last));
   return <>{out}</>;
 }
+
+/** The text without its formatting marks, for places that show it as plain text. */
+export function plain(text: string) {
+  return text.replace(TOKEN, (_m, b?: string, i?: string, label?: string) => b ?? i ?? label ?? "");
+}

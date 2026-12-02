@@ -1,6 +1,7 @@
 import React from "react";
 import type { SiteContent } from "@/content/schema";
 import styles from "./Month.module.css";
+import { plain } from "../RichText";
 
 
 export function Month({ content: c }: { content: SiteContent["month"] }) {
@@ -11,7 +12,7 @@ export function Month({ content: c }: { content: SiteContent["month"] }) {
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="month-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

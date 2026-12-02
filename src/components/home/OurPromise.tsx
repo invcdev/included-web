@@ -1,6 +1,6 @@
 import React from "react";
 import type { SiteContent } from "@/content/schema";
-import { RichText } from "../RichText";
+import { RichText, plain } from "../RichText";
 import styles from "./OurPromise.module.css";
 
 export function OurPromise({ content: c }: { content: SiteContent["promise"] }) {
@@ -15,7 +15,7 @@ export function OurPromise({ content: c }: { content: SiteContent["promise"] }) 
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="promise-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

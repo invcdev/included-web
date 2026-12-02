@@ -1,6 +1,7 @@
 import React from "react";
 import type { SiteContent } from "@/content/schema";
 import styles from "./WhoItsFor.module.css";
+import { plain } from "../RichText";
 
 type Content = SiteContent["everyoneIncluded"];
 
@@ -199,7 +200,7 @@ export function WhoItsFor({ content: c }: { content: Content }) {
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="who-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

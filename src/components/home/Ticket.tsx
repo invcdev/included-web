@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import type { SiteContent } from "@/content/schema";
-import { RichText } from "../RichText";
+import { RichText, plain } from "../RichText";
 import styles from "./Ticket.module.css";
 
 // A fixed, decorative barcode: [x, width] of each bar, in a 400 x 42.5 box.
@@ -40,7 +40,7 @@ export function Ticket({ content: c, defaultTrack = 0 }: { content: SiteContent[
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="ticket-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

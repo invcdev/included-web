@@ -1,6 +1,6 @@
 import React from "react";
 import type { SiteContent } from "@/content/schema";
-import { RichText } from "../RichText";
+import { RichText, plain } from "../RichText";
 import styles from "./Employers.module.css";
 
 export function Employers({ content: c }: { content: SiteContent["employers"] }) {
@@ -11,7 +11,7 @@ export function Employers({ content: c }: { content: SiteContent["employers"] })
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="employers-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

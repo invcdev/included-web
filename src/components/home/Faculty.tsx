@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { SiteContent } from "@/content/schema";
 import { Kicker } from "./Kicker";
 import styles from "./Faculty.module.css";
+import { plain } from "../RichText";
 
 export function Faculty({ content: c }: { content: SiteContent["faculty"] }) {
   return (
@@ -14,7 +15,7 @@ export function Faculty({ content: c }: { content: SiteContent["faculty"] }) {
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="faculty-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <a href={c.button.href} className={styles.button}>

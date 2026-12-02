@@ -5,13 +5,14 @@ import { Testimonial } from "./Testimonial";
 // Top-edge colours are points on the brand spectrum, in card order.
 const ACCENTS = ["var(--sp1)", "var(--sp3)", "var(--sp5)", "var(--sp7)"];
 import styles from "./Outcomes.module.css";
+import { plain } from "../RichText";
 
 export function Outcomes({ content: c, accents = ACCENTS }: { content: SiteContent["outcomes"]; accents?: string[] }) {
   return (
     <section id="what-you-leave-with" className={styles.outcomes} aria-labelledby="outcomes-heading">
       <div className="container">
         <h2 id="outcomes-heading" className={styles.heading}>
-          {c.heading}
+          {plain(c.heading)}
         </h2>
         <ul className={styles.cards}>
           {c.cards.map((o, i) => (

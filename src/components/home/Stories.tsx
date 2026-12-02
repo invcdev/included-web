@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import type { SiteContent } from "@/content/schema";
-import { RichText } from "../RichText";
+import { RichText, plain } from "../RichText";
 import styles from "./Stories.module.css";
 
 // Grid placement and style for each of the six stories, in order.
@@ -55,7 +55,7 @@ export function Stories({ content: c }: { content: SiteContent["stories"] }) {
           <div>
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h2 id="stories-heading" className={styles.heading}>
-              {c.heading}
+              {plain(c.heading)}
             </h2>
           </div>
           <p className={styles.body}>{c.body}</p>

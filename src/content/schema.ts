@@ -51,7 +51,25 @@ export const openDoorSchema = z.object({
     .describe("The headline and intro take turns, fading from one to the next. The first is the one search engines read."),
   rotateSeconds: z.number().min(5).describe("How long each message stays before the next one fades in."),
   primaryCta: linkSchema,
-  secondaryCta: linkSchema,
+  secondaryCta: linkSchema.describe("Ascend Africa only: the link beside the button."),
+  cue: z.string().default("Scroll to step inside").describe("Ascend page: the prompt above the button while the door is closed."),
+  pauseLabel: z.string().default("Pause motion").describe("Ascend page: the button that stops the animation."),
+  playLabel: z.string().default("Play motion").describe("Ascend page: the same button once the animation is stopped."),
+  facts: z
+    .array(z.object({ value: z.string(), label: z.string() }))
+    .default([])
+    .describe("Ascend page: the facts in the strip under the opening, e.g. Late January 2027 / Start."),
+});
+
+/** Ascend page: the mission, on a night sky. */
+export const missionSchema = z.object({
+  label: z.string(),
+  heading: z
+    .array(z.string())
+    .describe("Each entry is one line of the heading. Put words in *stars* to show them in the colour gradient."),
+  intro: z.string(),
+  question: z.string().describe("The large question in the middle."),
+  body: z.string(),
 });
 
 export const heroSchema = z.object({
@@ -113,6 +131,15 @@ export const introducingSchema = z.object({
   tracksLabel: z.string(),
   /** Fixed length (2): purple dot, then lime dot. */
   tracks: z.array(z.string()).describe("Two tracks: the first gets the purple dot, the second the lime dot."),
+  /* Ascend page */
+  mark: imageSchema.optional().describe("Ascend page: the Ascend logo shown under Introducing."),
+  definition: z.string().optional().describe("Ascend page: the paragraph under the logo."),
+  definition2: z.string().optional().describe("Ascend page: the shorter line under it."),
+  trackCards: z
+    .array(z.object({ label: z.string(), title: z.string(), text: z.string() }))
+    .optional()
+    .describe("Ascend page: two cards, Global (globe drawing) then Africa (continent drawing)."),
+  trackNote: z.string().optional().describe("Ascend page: the line under the two cards."),
 });
 
 export const seatCtaSchema = z.object({
@@ -174,7 +201,9 @@ export const monthSchema = z.object({
       ),
     }),
   ),
-  stats: z.array(statSchema),
+  stats: z
+    .array(statSchema.extend({ note: z.string().optional().describe("Ascend page: the smaller line under the label.") }))
+    .describe('Shown in rings on the Ascend page: the value\'s last word is the unit, e.g. "2.5 hrs".'),
   footnote: z.string(),
 });
 
@@ -221,6 +250,8 @@ export const everyoneIncludedSchema = z.object({
     .length(14)
     .describe('The 14 jigsaw pieces, left to right, top to bottom. "You" sits in the middle.'),
   you: z.object({ title: z.string(), text: z.string() }),
+  hint: z.string().default("Watch the last piece land, or drag it yourself.").describe("Ascend page: under the jigsaw before it is complete."),
+  autoLabel: z.string().default("Place it for me").describe("Ascend page: the button that places the last piece."),
   note: z.string(),
   noteLink: linkSchema,
   quote: z.string(),
@@ -241,6 +272,7 @@ export const storiesSchema = z.object({
   /** Values support *italic* for the slanted parts ("*7 years*", "500*+*"). */
   stats: z.array(statSchema).describe('Wrap the slanted part of a value in *stars*, e.g. "500*+*".'),
   note: z.string(),
+  ps: z.string().optional().describe("Ascend page: the P.S. under the stats."),
   link: linkSchema,
 });
 
@@ -281,7 +313,13 @@ export const ticketSchema = z.object({
   tracksLabel: z.string(),
   /** Fixed length (2): Global then Africa. `ticketLabel` replaces the track on the ticket. */
   tracks: z
-    .array(z.object({ name: z.string(), ticketLabel: z.string() }))
+    .array(
+      z.object({
+        name: z.string(),
+        ticketLabel: z.string(),
+        sessions: z.string().optional().describe("Ascend page: what the ticket's Sessions shows for this track, e.g. 14 live, plus 6."),
+      }),
+    )
     .describe("Two tracks. The ticket label is what the ticket shows when that track is picked."),
   features: z.array(z.object({ title: z.string(), text: z.string() })),
 });
@@ -411,6 +449,7 @@ export const siteContentSchema = z.object({
   press: pressSchema,
   network: networkSchema,
   founderLetter: founderLetterSchema,
+  mission: missionSchema,
   introducing: introducingSchema,
   seatCtas: z.object({
     afterIntroducing: seatCtaSchema,
