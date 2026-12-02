@@ -12,12 +12,16 @@ const gmt = <T,>(v: T): T => JSON.parse(JSON.stringify(v).replaceAll("UK time", 
 
 /**
  * Ascend's faculty: the global faculty, then the Ascend Africa faculty
- * (from the Ascend Africa tab), skipping anyone already listed.
+ * (from the Ascend Africa tab), skipping anyone already listed. Names are shown
+ * in capitals to match the global cards.
  */
 function allFaculty(c: Content) {
   const key = (n: string) => n.trim().toLowerCase().replace(/\s+/g, " ");
   const seen = new Set(c.faculty.people.map((p) => key(p.name)));
-  return [...c.faculty.people, ...c.africaFaculty.people.filter((p) => !seen.has(key(p.name)))];
+  const africa = c.africaFaculty.people
+    .filter((p) => !seen.has(key(p.name)))
+    .map((p) => ({ ...p, name: p.name.toUpperCase() }));
+  return [...c.faculty.people, ...africa];
 }
 
 /** A Cloudinary image at the width it is shown (at most), in the best format the browser takes. */

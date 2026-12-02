@@ -6,7 +6,8 @@ import type { Env } from "../runtime";
  * The Ascend Africa page (green). The design's scripts, run against the page wrapper.
  * Changes from the original: the door rotates through the headlines from the
  * admin, and the values, TLDR stars, ticket tracks and jigsaw message come
- * from the admin (escaped before they reach any markup). The "Your Tuesdays"
+ * from the admin (escaped before they reach any markup), and the faculty is a
+ * full grid rather than a strip that turns on phones. The "Your Tuesdays"
  * panel keeps its own component, so its script is not here.
  */
 export function page(env: Env, data: any) {
@@ -669,35 +670,6 @@ all.forEach(function(d){
 });
 sync();
 if(mq.addEventListener) mq.addEventListener('change',sync); else mq.addListener(sync);
-})();
-
-/* ---- faculty row (turns on every screen size here: everyone is listed) ---- */
-(function(){
-/* the faculty row turns itself on a phone, and stops the moment it is touched */
-var row=document.querySelector('.fac .grid'); if(!row) return;
-var mq={matches:true}, STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var raf=0, paused=false, seen=false, dir=1;
-['pointerdown','touchstart','wheel'].forEach(function(ev){
-  row.addEventListener(ev,function(){paused=true;},{passive:true});
-});
-/* on a desktop it also waits while the pointer is over it */
-var hover=false;row.addEventListener('mouseenter',function(){hover=true});row.addEventListener('mouseleave',function(){hover=false});
-function step(){
-  if(!mq.matches||STILL||!seen){raf=0;return;}
-  if(!paused&&!hover){
-    var max=row.scrollWidth-row.clientWidth;
-    if(max>2){
-      row.scrollLeft+=0.45*dir;
-      if(row.scrollLeft>=max-1) dir=-1;
-      if(row.scrollLeft<=0) dir=1;
-    }
-  }
-  raf=requestAnimationFrame(step);
-}
-if('IntersectionObserver' in window){
-  new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(step);},
-    {rootMargin:'80px'}).observe(row);
-} else {seen=true;raf=requestAnimationFrame(step);}
 })();
 }
 
