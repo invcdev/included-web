@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- images may be Cloudinary or /public; sizes come from the content */
-import { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { PageRoot } from "@/components/site/PageRoot";
 import { SiteClosing } from "@/components/site/SiteClosing";
 import { SitePopup } from "@/components/site/SitePopup";
@@ -11,13 +11,13 @@ import "./page.css";
 import "./extra.css";
 
 export async function generateMetadata() {
-  return pageMetadata((await getSiteContent()).aboutMeta, "/about");
+  return pageMetadata((await requirePageOn("about")).aboutMeta, "/about");
 }
 
 const TIP_POS = ["n", "e", "s", "w"];
 
 export default async function AboutPage() {
-  const c = await getSiteContent();
+  const c = await requirePageOn("about");
   const {
     aboutHero: h,
     aboutBand: band,

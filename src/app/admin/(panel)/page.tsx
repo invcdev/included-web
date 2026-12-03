@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { getContentStore, type SectionInfo } from "@/content/store";
 import { SECTIONS } from "@/content/sections";
 import { PAGES } from "@/content/pages";
+import { getSiteContent } from "@/content";
 import { ChevronRight } from "@/components/admin/icons";
 import styles from "../admin.module.css";
 
@@ -39,6 +40,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     dbError = true;
   }
   const edited = sections.filter((s) => info[s.key]).length;
+  // Pages switched off under "Pages on the site".
+  const hidden = (await getSiteContent()).pageVisibility.hidden as string[];
 
   return (
     <>
@@ -61,10 +64,18 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             >
               {p.label}
               {n > 0 && <span className={styles.pageTabCount}>{n} edited</span>}
+              {hidden.includes(p.slug) && <span className={styles.pageTabOff}>Off</span>}
             </Link>
           );
         })}
       </nav>
+
+      {hidden.includes(page.slug) && (
+        <p className={styles.notice}>
+          This page is switched off: visitors see &ldquo;page not found&rdquo;. You can still edit it, and switch it back on
+          under <Link href="/admin/pages">Pages on the site</Link>.
+        </p>
+      )}
 
       {dbError && <p className={styles.notice}>The database didn&rsquo;t respond, so edit dates aren&rsquo;t shown.</p>}
 

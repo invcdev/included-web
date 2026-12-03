@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- images may be Cloudinary or /public; sizes come from the content */
-import { getSiteContent } from "@/content";
+import type { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { PageRoot } from "@/components/site/PageRoot";
 import { SiteClosing } from "@/components/site/SiteClosing";
 import { SitePopup } from "@/components/site/SitePopup";
@@ -12,7 +13,7 @@ import "./page.css";
 import "./extra.css";
 
 export async function generateMetadata() {
-  return pageMetadata((await getSiteContent()).programmeMeta, "/programme");
+  return pageMetadata((await requirePageOn("programme")).programmeMeta, "/programme");
 }
 
 type Steps = Awaited<ReturnType<typeof getSiteContent>>["programmeStructure"];
@@ -99,7 +100,7 @@ function StepSection({ id, theme, content: s }: { id: string; theme: string; con
 }
 
 export default async function ProgrammePage() {
-  const c = await getSiteContent();
+  const c = await requirePageOn("programme");
   const {
     programmeHead: h,
     programmeWhat: what,

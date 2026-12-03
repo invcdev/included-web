@@ -1,4 +1,4 @@
-import { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { PageRoot } from "@/components/site/PageRoot";
 import { SiteClosing } from "@/components/site/SiteClosing";
 import { SitePopup } from "@/components/site/SitePopup";
@@ -10,11 +10,11 @@ import "./page.css";
 import "./extra.css";
 
 export async function generateMetadata() {
-  return pageMetadata((await getSiteContent()).faqPageMeta, "/faq");
+  return pageMetadata((await requirePageOn("faq")).faqPageMeta, "/faq");
 }
 
 export default async function FaqPage() {
-  const c = await getSiteContent();
+  const c = await requirePageOn("faq");
   const { faqPageHero: h, faqPageList: list, faqPageOfficeHours: oh, faqPageEnd: end } = c;
   return (
     <PageRoot page="faq">

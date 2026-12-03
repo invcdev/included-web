@@ -3,6 +3,7 @@ import type { getSiteContent } from "@/content";
 import { PageRoot } from "@/components/site/PageRoot";
 import { Txt, safeHref } from "@/components/site/Txt";
 import { TuesdaySlot, AFRICA_CITIES } from "@/components/home/TuesdaySlot";
+import { linksToOffPage, offPaths } from "@/content/visibility";
 import { MONTH_KIND, SESSION_COLORS, WEEK_ICONS, palette } from "./homeFixed";
 
 type Content = Awaited<ReturnType<typeof getSiteContent>>;
@@ -141,6 +142,10 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
   const room = c.everyoneIncluded;
   const ticket = A ? c.africaTicket : c.ticket;
   const pal = palette(A);
+  // Links to pages switched off in the admin are left out.
+  const off = offPaths(c);
+  const on = (href: string) => !linksToOffPage(href, off);
+  const valueLinks = c.values.links.filter((l) => on(l.href));
   const sessions = ticket.details.find((d) => d.label === "Sessions")?.value ?? "";
   const values = c.values.values;
   const data = {
@@ -281,9 +286,11 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                   <a className="btn" href={safeHref(c.founderLetter.primaryCta.href)}>
                     {c.founderLetter.primaryCta.label}
                   </a>
-                  <a className="btn lineb" href={safeHref(c.founderLetter.secondaryCta.href)}>
-                    {c.founderLetter.secondaryCta.label}
-                  </a>
+                  {on(c.founderLetter.secondaryCta.href) && (
+                    <a className="btn lineb" href={safeHref(c.founderLetter.secondaryCta.href)}>
+                      {c.founderLetter.secondaryCta.label}
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -314,7 +321,7 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                         <small>{t.label}</small>
                         <h3>{t.title}</h3>
                         <p>{t.text}</p>
-                        {t.link && (
+                        {t.link && on(t.link.href) && (
                           <a className="tplink" href={safeHref(t.link.href)}>
                             {t.link.label}
                           </a>
@@ -468,9 +475,11 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
         <section className="sec fac" id="faculty">
           <div className="w">
             <Head heading={faculty.heading}>
-              <a className="btn ghost" href={safeHref(faculty.button.href)}>
-                {faculty.button.label}
-              </a>
+              {on(faculty.button.href) && (
+                <a className="btn ghost" href={safeHref(faculty.button.href)}>
+                  {faculty.button.label}
+                </a>
+              )}
             </Head>
             <div className="grid">
               {people.map((p, i) => (
@@ -591,11 +600,13 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
               </p>
             )}
             <p style={{ marginTop: 22, fontSize: 13.5, color: "var(--mute)" }}>{c.stories.note}</p>
-            <div style={{ marginTop: 24 }}>
-              <a className="link" href={safeHref(c.stories.link.href)}>
-                {c.stories.link.label}
-              </a>
-            </div>
+            {on(c.stories.link.href) && (
+              <div style={{ marginTop: 24 }}>
+                <a className="link" href={safeHref(c.stories.link.href)}>
+                  {c.stories.link.label}
+                </a>
+              </div>
+            )}
           </div>
         </section>
 
@@ -807,12 +818,12 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                   </div>
                 )}
                 <div className="vlinks">
-                  {c.values.links[0] && (
-                    <a className="link lt" href={safeHref(c.values.links[0].href)}>
-                      {c.values.links[0].label}
+                  {valueLinks[0] && (
+                    <a className="link lt" href={safeHref(valueLinks[0].href)}>
+                      {valueLinks[0].label}
                     </a>
                   )}
-                  {c.values.links.slice(1).map((l, i) => (
+                  {valueLinks.slice(1).map((l, i) => (
                     <a className="btn lineb" href={safeHref(l.href)} key={i}>
                       {l.label}
                     </a>

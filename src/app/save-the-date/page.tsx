@@ -1,7 +1,7 @@
 import type { Viewport } from "next";
 import Link from "next/link";
 import { Poppins, Inter } from "next/font/google";
-import { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { Txt } from "@/components/site/Txt";
 import { pageMetadata } from "@/components/site/pageMetadata";
 import { eventDetails } from "./event";
@@ -20,11 +20,11 @@ const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable
 export const viewport: Viewport = { themeColor: "#07080d" };
 
 export async function generateMetadata() {
-  return pageMetadata((await getSiteContent()).saveTheDateMeta, "/save-the-date");
+  return pageMetadata((await requirePageOn("save-the-date")).saveTheDateMeta, "/save-the-date");
 }
 
 export default async function SaveTheDatePage() {
-  const { saveTheDate: c } = await getSiteContent();
+  const { saveTheDate: c } = await requirePageOn("save-the-date");
   const ev = eventDetails(c.event);
   return (
     <div className={`${styles.page} ${display.variable} ${body.variable}`}>

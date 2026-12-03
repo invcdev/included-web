@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { pageMetadata } from "@/components/site/pageMetadata";
 import { ComicReader } from "@/components/comic/ComicReader";
 import { ComicStrip } from "@/components/comic/ComicStrip";
@@ -22,7 +23,8 @@ export async function generateStaticParams() {
 
 async function find(params: Promise<{ slug: string }>) {
   const { slug } = await params;
-  const content = await getSiteContent();
+  // The chapters are part of Resources: switched off with it.
+  const content = await requirePageOn("resources");
   const chapters = content.resourcesComic.chapters;
   const index = chapters.findIndex((c) => c.id === slug);
   return { content, chapters, index, chapter: chapters[index] };
