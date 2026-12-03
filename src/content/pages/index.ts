@@ -16,23 +16,11 @@ import { aboutDefaults, aboutSchemas, aboutSections } from "./about";
 import { alumniDefaults, alumniSchemas, alumniSections } from "./alumni";
 import { resourcesDefaults, resourcesSchemas, resourcesSections } from "./resources";
 import { saveTheDateDefaults, saveTheDateSchemas, saveTheDateSections } from "./saveTheDate";
+import { visibilityDefaults, visibilitySchemas } from "./visibility";
 
-export const PAGES = [
-  { slug: "home", label: "Ascend", path: "/" },
-  { slug: "ascend-africa", label: "Ascend Africa", path: "/ascend-africa" },
-  { slug: "programme", label: "The programme", path: "/programme" },
-  { slug: "investor", label: "Investor Fellowship", path: "/investor" },
-  { slug: "about", label: "About", path: "/about" },
-  { slug: "alumni", label: "Alumni & Community", path: "/alumni" },
-  { slug: "instructors", label: "Instructors & Mentors", path: "/instructors" },
-  { slug: "resources", label: "Resources", path: "/resources" },
-  { slug: "faq", label: "FAQs", path: "/faq" },
-  { slug: "partners", label: "Partners", path: "/partners" },
-  { slug: "save-the-date", label: "Save the date", path: "/save-the-date" },
-  { slug: "shared", label: "On every page", path: null },
-] as const;
+export { PAGES, type PageSlug } from "./list";
+import type { PageSlug } from "./list";
 
-export type PageSlug = (typeof PAGES)[number]["slug"];
 
 export const pageSchemas = {
   ...sharedSchemas,
@@ -45,6 +33,7 @@ export const pageSchemas = {
   ...alumniSchemas,
   ...resourcesSchemas,
   ...saveTheDateSchemas,
+  ...visibilitySchemas,
 };
 
 export const pageDefaults = {
@@ -58,6 +47,7 @@ export const pageDefaults = {
   ...alumniDefaults,
   ...resourcesDefaults,
   ...saveTheDateDefaults,
+  ...visibilityDefaults,
 };
 
 type Entry = { key: keyof typeof pageSchemas; label: string; description: string };

@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- images may be Cloudinary or /public; sizes come from the content */
-import { getSiteContent } from "@/content";
+import type { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { PageRoot } from "@/components/site/PageRoot";
 import { SiteClosing } from "@/components/site/SiteClosing";
 import { SitePopup } from "@/components/site/SitePopup";
@@ -9,7 +10,7 @@ import "./page.css";
 import "./extra.css";
 
 export async function generateMetadata() {
-  return pageMetadata((await getSiteContent()).instructorsMeta, "/instructors");
+  return pageMetadata((await requirePageOn("instructors")).instructorsMeta, "/instructors");
 }
 
 type Faculty = Awaited<ReturnType<typeof getSiteContent>>["faculty"];
@@ -67,7 +68,7 @@ function cardHtml(p: Person) {
 }
 
 export default async function InstructorsPage() {
-  const c = await getSiteContent();
+  const c = await requirePageOn("instructors");
   const { instructorsHero: h, instructorsIntro: intro, instructorsNetwork: net } = c;
   const people = peopleFrom(c.faculty, c.africaFaculty);
   // The Field filter offers every field given to someone, in the order they first appear.

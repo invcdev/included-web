@@ -11,6 +11,7 @@ import { z } from "zod";
 import { CONTENT_TAG, defaultContent, sectionSchemas, type SectionKey } from "@/content";
 import { saveSectionContent, type SaveResult } from "@/content/save";
 import { getContentStore } from "@/content/store";
+import { pageVisibilitySchema, SWITCHABLE, type SwitchableSlug } from "@/content/pages/visibility";
 import { isCloudinaryConfigured, signUpload } from "@/lib/cloudinary";
 import { hashPassword, PASSWORD_MIN_LENGTH, verifyPassword } from "@/lib/auth/password";
 import {
@@ -66,6 +67,38 @@ export async function resetSectionAction(key: string) {
   await getContentStore().resetSection(k, admin.email);
   updateTag(CONTENT_TAG);
   return defaultContent[k];
+}
+
+/* ---------- Pages on the site ---------- */
+
+const switchableSlug = z.enum(SWITCHABLE as [SwitchableSlug, ...SwitchableSlug[]]);
+
+export type PageSwitchResult = { ok: true; hidden: SwitchableSlug[] } | { ok: false; error: string };
+
+/**
+ * Switch one page on or off (never the landing page, which isn't switchable).
+ * Saved as the "pageVisibility" section, so it keeps its history like any edit.
+ */
+export async function setPageOnAction(slug: string, on: boolean): Promise<PageSwitchResult> {
+  const admin = await requireAdmin();
+  const page = switchableSlug.safeParse(slug);
+  if (!page.success || typeof on !== "boolean") return { ok: false, error: "Unknown page." };
+  try {
+    // Start from what is saved now (not a cached copy), so another admin's change isn't undone.
+    const stored = await getContentStore().load();
+    const current = pageVisibilitySchema.safeParse(stored?.pageVisibility ?? {});
+    const hidden = new Set(current.success ? current.data.hidden : []);
+    if (on) hidden.delete(page.data);
+    else hidden.add(page.data);
+    const value = { hidden: SWITCHABLE.filter((s) => hidden.has(s)) };
+    const result = await saveSectionContent("pageVisibility", value, admin.email);
+    if (!result.ok) return { ok: false, error: "Could not save the change." };
+    updateTag(CONTENT_TAG);
+    return { ok: true, hidden: value.hidden };
+  } catch (err) {
+    console.error("[admin] page switch failed", err);
+    return { ok: false, error: "Could not save. Check the database connection and try again." };
+  }
 }
 
 /** Signature for one direct upload from the browser to Cloudinary. */

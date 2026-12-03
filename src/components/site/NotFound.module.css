@@ -1,0 +1,68 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 1200px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 96px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* The site's spectrum, as the one bit of colour. */
+.code {
+  margin: 0 0 18px;
+  background: var(--spectrum, linear-gradient(90deg, #5035e2, #6ce7fb, #c2fd51));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.heading {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.text {
+  max-width: 46ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  margin-top: 32px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--brand);
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 64px 16px;
+  }
+}

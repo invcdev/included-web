@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- covers may come from Open Library, Cloudinary or /public */
 import { Fragment } from "react";
-import { getSiteContent } from "@/content";
+import type { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { PageRoot } from "@/components/site/PageRoot";
 import { SiteClosing } from "@/components/site/SiteClosing";
 import { SitePopup } from "@/components/site/SitePopup";
@@ -15,7 +16,7 @@ import "./page.css";
 import "./extra.css";
 
 export async function generateMetadata() {
-  return pageMetadata((await getSiteContent()).resourcesMeta, "/resources");
+  return pageMetadata((await requirePageOn("resources")).resourcesMeta, "/resources");
 }
 
 type Book = Awaited<
@@ -236,7 +237,7 @@ function BookPage({
 }
 
 export default async function ResourcesPage() {
-  const c = await getSiteContent();
+  const c = await requirePageOn("resources");
   const {
     resourcesShelf: shelf,
     resourcesComic: comic,

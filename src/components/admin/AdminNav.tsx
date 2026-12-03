@@ -8,6 +8,7 @@ import { External } from "./icons";
 
 const LINKS = [
   { href: "/admin", label: "Page content" },
+  { href: "/admin/pages", label: "Pages on the site" },
   { href: "/admin/users", label: "Admins" },
   { href: "/admin/account", label: "Your account" },
 ];

@@ -1,4 +1,4 @@
-import { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { PageRoot } from "@/components/site/PageRoot";
 import { SiteClosing } from "@/components/site/SiteClosing";
 import { SitePopup } from "@/components/site/SitePopup";
@@ -10,11 +10,11 @@ import "./page.css";
 import "./extra.css";
 
 export async function generateMetadata() {
-  return pageMetadata((await getSiteContent()).partnersMeta, "/partners");
+  return pageMetadata((await requirePageOn("partners")).partnersMeta, "/partners");
 }
 
 export default async function PartnersPage() {
-  const c = await getSiteContent();
+  const c = await requirePageOn("partners");
   const { partnersHead: h, partnersSponsor: sp } = c;
   return (
     <PageRoot page="partners">

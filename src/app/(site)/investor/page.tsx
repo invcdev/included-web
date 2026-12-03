@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- images may be Cloudinary or /public; sizes come from the content */
-import { getSiteContent } from "@/content";
+import { requirePageOn } from "@/content/visibility";
 import { PageRoot } from "@/components/site/PageRoot";
 import { SiteClosing } from "@/components/site/SiteClosing";
 import { SitePopup } from "@/components/site/SitePopup";
@@ -9,11 +9,11 @@ import "./page.css";
 import "./extra.css";
 
 export async function generateMetadata() {
-  return pageMetadata((await getSiteContent()).investorMeta, "/investor");
+  return pageMetadata((await requirePageOn("investor")).investorMeta, "/investor");
 }
 
 export default async function InvestorPage() {
-  const c = await getSiteContent();
+  const c = await requirePageOn("investor");
   const { investorHead: h, investorWho: who, investorNetwork: net, investorEcosystem: eco } = c;
   return (
     <PageRoot page="investor">
