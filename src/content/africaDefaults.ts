@@ -207,11 +207,8 @@ export function africaDefaults(home: Home): Africa {
       ],
     },
     africaJoin: gmt(home.join),
-    africaFinalCta: {
-      ...gmt(home.finalCta),
-      eyebrow: "Ascend Africa by Included VC",
-      body: "Ascend Africa starts in late January 2027.",
-    },
+    // As before the redesign: the landing page's closing band, in GMT.
+    africaFinalCta: gmt(home.finalCta),
     africaTldr: {
       ...gmt(home.tldr),
       facts: gmt(home.tldr.facts).map((f) =>

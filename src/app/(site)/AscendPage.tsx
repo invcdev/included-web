@@ -3,6 +3,7 @@ import type { getSiteContent } from "@/content";
 import { PageRoot } from "@/components/site/PageRoot";
 import { Txt, safeHref } from "@/components/site/Txt";
 import { TuesdaySlot, AFRICA_CITIES } from "@/components/home/TuesdaySlot";
+import { FinalCta } from "@/components/home/FinalCta";
 import { linksToOffPage, offPaths } from "@/content/visibility";
 import { MONTH_KIND, SESSION_COLORS, WEEK_ICONS, palette } from "./homeFixed";
 
@@ -970,19 +971,12 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
           </div>
         </section>
 
-        {/* ---------- The door is open ---------- */}
-        <section className="end" id="final" data-stars="1.1">
-          <div className="w">
-            <div className="eb">{finalCta.eyebrow}</div>
-            <h2>
-              <H text={finalCta.heading} />
-            </h2>
-            <p>{finalCta.body}</p>
-            <a className="btn lt" href={safeHref(finalCta.cta.href)}>
-              {finalCta.cta.label}
-            </a>
-          </div>
-        </section>
+        {/* ---------- Closing band: kept from before the redesign (its own component and
+             styles, out of reach of the design's stylesheet like Your Tuesdays). Green on
+             Ascend Africa through the site's Africa theme. ---------- */}
+        <div className="pg-keep">
+          <FinalCta content={finalCta} />
+        </div>
     </PageRoot>
   );
 }
