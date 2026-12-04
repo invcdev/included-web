@@ -1034,8 +1034,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   finalCta: {
     eyebrow: "Ascend by Included VC",
-    heading: "The door is open.",
-    body: "Ascend starts in late January 2027.",
+    heading: "Start the year in the room.",
+    body: "Late January 2027, 16:00 UK time. Fourteen live weeks follow. About ten minutes to enrol. Enrolment closes shortly before the first session.",
     cta: ENROL,
   },
 
