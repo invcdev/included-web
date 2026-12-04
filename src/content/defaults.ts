@@ -741,7 +741,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     body: "For seven years, we could only say yes to a few.",
     kicker: "So this year, we\u2019re opening the doors.",
     primaryCta: ENROL,
-    secondaryCta: { label: "Read the full letter", href: "/about" },
+    secondaryCta: { label: "Read the full letter", href: "/letter" },
   },
 
   mission: {

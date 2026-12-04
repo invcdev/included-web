@@ -759,13 +759,13 @@ export const alumniDefaults: Content = {
     eyebrow: "From the alumni",
     heading: "Immerse yourself into the world *of our alumni.*",
     lede: "Their contributions to their respective industries and organisations, in their own words. New pieces land month on month.",
+    // The founder's letter (/letter). TechDesk Africa, featured before, is in the list below.
     featured: {
-      kicker: "Featured · TechDesk Africa",
-      title:
-        "Included VC launches Africa Investor Fellowship to strengthen investment ecosystem",
-      text: "Coverage of the launch of the Included VC Africa Investor Fellowship.",
-      meta: "TechDesk Africa · 30 April 2026",
-      href: "https://techdesk.africa/2026/04/30/included-vc-launches-africa-investor-fellowship-to-strengthen-investment-ecosystem/",
+      kicker: "Featured · A letter from the founder",
+      title: "Introducing Ascend by Included VC",
+      text: "One of the hardest things about building an organisation around representation is knowing there are always more brilliant people outside the room than you can fit inside it.",
+      meta: "Nikita Thakrar, Founder and CEO, Included VC",
+      href: "/letter",
     },
     posts: [
       {
@@ -803,6 +803,12 @@ export const alumniDefaults: Content = {
         title: "Future VC and Included VC",
         meta: "Sifted",
         href: "https://sifted.eu/articles/vc-internship-programme-futurevc-includedvc",
+      },
+      {
+        kicker: "Media coverage",
+        title: "Included VC launches Africa Investor Fellowship to strengthen investment ecosystem",
+        meta: "TechDesk Africa",
+        href: "https://techdesk.africa/2026/04/30/included-vc-launches-africa-investor-fellowship-to-strengthen-investment-ecosystem/",
       },
       {
         kicker: "Partner announcement",
