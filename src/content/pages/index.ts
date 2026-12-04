@@ -17,6 +17,7 @@ import { alumniDefaults, alumniSchemas, alumniSections } from "./alumni";
 import { resourcesDefaults, resourcesSchemas, resourcesSections } from "./resources";
 import { saveTheDateDefaults, saveTheDateSchemas, saveTheDateSections } from "./saveTheDate";
 import { visibilityDefaults, visibilitySchemas } from "./visibility";
+import { letterDefaults, letterSchemas, letterSections } from "./letter";
 
 export { PAGES, type PageSlug } from "./list";
 import type { PageSlug } from "./list";
@@ -34,6 +35,7 @@ export const pageSchemas = {
   ...resourcesSchemas,
   ...saveTheDateSchemas,
   ...visibilitySchemas,
+  ...letterSchemas,
 };
 
 export const pageDefaults = {
@@ -48,6 +50,7 @@ export const pageDefaults = {
   ...resourcesDefaults,
   ...saveTheDateDefaults,
   ...visibilityDefaults,
+  ...letterDefaults,
 };
 
 type Entry = { key: keyof typeof pageSchemas; label: string; description: string };
@@ -59,4 +62,4 @@ export const pageSections = [
   ...on("alumni", alumniSections),
   ...on("instructors", instructorsSections),
   ...on("resources", resourcesSections), ...on("partners", partnersSections),
-  ...on("save-the-date", saveTheDateSections), ...on("shared", sharedSections)];
+  ...on("save-the-date", saveTheDateSections), ...on("letter", letterSections), ...on("shared", sharedSections)];

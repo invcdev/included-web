@@ -5,6 +5,7 @@ export const PAGES = [
   { slug: "programme", label: "The programme", path: "/programme" },
   { slug: "investor", label: "Investor Fellowship", path: "/investor" },
   { slug: "about", label: "About", path: "/about" },
+  { slug: "letter", label: "Founder’s letter", path: "/letter" },
   { slug: "alumni", label: "Alumni & Community", path: "/alumni" },
   { slug: "instructors", label: "Instructors & Mentors", path: "/instructors" },
   { slug: "resources", label: "Resources", path: "/resources" },
