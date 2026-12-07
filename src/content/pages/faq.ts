@@ -133,7 +133,7 @@ export const faqPageDefaults: Content = {
           },
           {
             "q": "When does it start and end?",
-            "a": "It starts on 4 January 2027 and runs for fourteen consecutive weeks, finishing in early April 2027. Sessions run 16:00 to 18:00 London time, which is shown in your own timezone further up this page."
+            "a": "It starts in late January 2027 and runs for fourteen weeks. Sessions run 16:00 to 18:30 UK time, which is shown in your own timezone further up this page."
           },
           {
             "q": "Is there a Fellowship intake this year?",
@@ -302,7 +302,7 @@ export const faqPageDefaults: Content = {
   },
   faqPageEnd: {
     heading: "We cannot wait to see *you ascend.*",
-    body: "Fourteen live weeks. One intake, starting 4 January 2027.",
+    body: "Fourteen live weeks. One intake, starting in late January 2027.",
     cta: { label: "Ready to ascend", href: APPLY_URL },
     small: "Shown in your local time · Partners fund the majority of the cost · Ascend by Included VC",
     strip: "Included VC Limited · Be kind · Don’t compete · Pay it forward · Sparkle",

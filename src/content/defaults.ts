@@ -43,11 +43,11 @@ const WEEK_DETAILS: Record<number, string> = {
 /* ---- Lists moved verbatim from the components ---- */
 
 const heroGlance = [
-  { label: "Starts", value: "Tuesday 5 January 2027, the first Tuesday of the year" },
+  { label: "Starts", value: "Late January 2027" },
   { label: "Live", value: "14 Tuesdays, 16:00–18:30 UK time" },
   { label: "Format", value: "Online and live, no recordings sent out" },
   { label: "Tracks", value: "Global or Africa" },
-  { label: "Enrolment closes", value: "Monday 4 January 2027" },
+  { label: "Enrolment closes", value: "Shortly before the first session" },
 ];
 
 const heroStats = [
@@ -866,7 +866,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     headingPrefix: "Your Tuesdays:",
     lede: "This is your slot for fourteen Tuesdays. Put it in your calendar now. If it fits, so do you.",
     pillLabel: "Your Tuesday:",
-    note: "Sessions are always at 16:00 UK time. The times here are for the first session, Tuesday 5 January. Outside the UK and Europe, your local time moves by an hour for a few sessions in March and April, when clocks change.",
+    note: "Sessions are always at 16:00 UK time. The times here are for the first session, in late January. Outside the UK and Europe, your local time moves by an hour for a few sessions in March and April, when clocks change.",
     sphereLabel: "Your time",
     sphereTime: "16:00\u201318:30",
     sphereNote: "every Tuesday",

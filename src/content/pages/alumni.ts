@@ -527,22 +527,25 @@ export const alumniDefaults: Content = {
     fellows: [
       {
         name: "Soo Min Hong",
-        role: "Analyst @ Pale Blue Dot",
+        role:
+          "Analyst @ Pale Blue Dot",
         year: "2020",
         photo: img("/site/p0.jpg"),
         quote:
-          "I got my first job in VC thanks to Included VC. The moment the team heard I'd gotten into Included VC, something shifted.",
+          "I got my first job in VC thanks to Included VC - quite honestly simply because of its brand name.",
         spotlight:
-          "I got my first job in VC thanks to Included VC. The moment the team heard I'd gotten into Included VC, something shifted.",
+          "I got my first job in VC thanks to Included VC - quite honestly simply because of its brand name.",
         story:
-          "Included VC goes beyond classic diversity initiatives. There's the practical component, but also so much heart and community, which is what's mainly behind its insane success.\n\nI got my first job in VC thanks to Included VC, quite honestly simply because of its brand name. The moment the team heard I'd gotten into Included VC, something shifted. And here I am now 6+ months in a VC role. It's crazy!\n\nAt first I did wonder if it was just the brand name, but attending the Fellowship, meeting other Fellows I realise it's because the quality of people involved is unbeaten. Folks are being vetted before they get recruited into VC, which makes so much sense.\n\nIt changed my life!",
+          "Included VC goes beyond classic diversity initiatives. There's the practical component, but also so much heart and community - which is what's mainly behind its insane success.\n\nI got my first job in VC thanks to Included VC - quite honestly simply because of its brand name. The moment the team heard I'd gotten into Included VC, something shifted. And here I am now 6+ months in a VC role. It's crazy!\n\nAt first I did wonder if it was just the brand name, but attending the Fellowship, meeting other Fellows I realise it's because the quality of people involved is unbeaten. Folks are being vetted before they get recruited into VC, which makes so much sense.\n\nIt changed my life!",
       },
       {
         name: "Sofia Haq",
-        role: "Investment Associate @ VamosVentures",
+        role:
+          "Investment Associate @ VamosVentures",
         year: "2021",
         photo: img("/site/p1.jpg"),
-        quote: "Included VC is by far the best thing I've ever been a part of.",
+        quote:
+          "Included VC is by far the best thing I've ever been a part of.",
         spotlight:
           "Included VC is by far the best thing I've ever been a part of.",
         story:
@@ -554,23 +557,24 @@ export const alumniDefaults: Content = {
         year: "2021",
         photo: img("/site/p2.jpg"),
         quote:
-          "I'd recommend INVC to any aspiring VC over a masters degree from the fanciest biz school.",
+          "I'd recommend INVC to any aspiring VC - (brace yourself for a controversial opinion) - over a masters degree from the fanciest biz school.",
         spotlight:
-          "I'd recommend INVC to any aspiring VC over a masters degree from the fanciest biz school.",
+          "I'd recommend INVC to any aspiring VC - (brace yourself for a controversial opinion) - over a masters degree from the fanciest biz school.",
         story:
-          "I'd recommend INVC to any aspiring VC (brace yourself for a controversial opinion) over a masters degree from the fanciest biz school.\n\nYou're gaining unparalleled, no frills, insider knowledge and skills straight from the source.\n\nYou're gaining mentors that take a passionate and personal interest in your success.\n\nYou're gaining a global family who will back you for LIFE.",
+          "I'd recommend INVC to any aspiring VC - (brace yourself for a controversial opinion) - over a masters degree from the fanciest biz school.\n\nYou're gaining unparalleled, no frills, insider knowledge and skills straight from the source.\n\nYou're gaining mentors that take a passionate and personal interest in your success.\n\nYou're gaining a global family who will back you for LIFE.",
       },
       {
         name: "Lucas Kuziv",
-        role: "Investor, Beacon Capital",
+        role:
+          "Investor - Beacon Capital",
         year: "2022",
         photo: img("/site/p3.jpg"),
         quote:
-          "Included VC was a life-changing experience. The depth shared by practitioners from top-performing funds took it to the next level.",
+          "Included VC was a life-changing experience: although I had some knowledge of the VC industry, the depth and details shared by practitioners from the top-performing VC funds took it to the next level!",
         spotlight:
-          "Included VC was a life-changing experience. The depth shared by practitioners from top-performing funds took it to the next level.",
+          "Included VC was a life-changing experience: although I had some knowledge of the VC industry, the depth and details shared by practitioners from the top-performing VC funds took it to the next level!",
         story:
-          "Included VC was a life-changing experience: although I had some knowledge of the VC industry, the depth and details shared by practitioners from the top-performing VC funds took it to the next level!\n\nAnother unique aspect of INVC is the community and sense of belonging. I was challenged, I had to get out of my comfort zone, get disciplined and explore topics unknown to me previously.\n\nNiki has been a great mentor and fostered the INVC community and made the fellows feel welcomed and appreciated. They have created something magical indeed!\n\nFinally, the lifelong friendships I've made are very rare and I know that I have a trusted circle of like-minded friends that are always there to help and support me!",
+          "Included VC was a life-changing experience: although I had some knowledge of the VC industry, the depth and details shared by practitioners from the top-performing VC funds took it to the next level!\n\nAnother unique aspect of INVC is the community and sense of belonging - I was challenged, I had to get out of my comfort zone, get disciplined and explore topics unknown to me previously.\n\nNiki has been a great mentor and fostered the INVC community and made the fellows feel welcomed and appreciated. They have created something magical indeed!\n\nFinally, the lifelong friendships I've made are very rare and I know that I have a trusted circle of like-minded friends that are always there to help and support me!",
       },
       {
         name: "Sijue Zhao",
@@ -582,27 +586,31 @@ export const alumniDefaults: Content = {
         spotlight:
           "I graduated with a wealth of unspoken insights that can be found nowhere outside of this Fellowship.",
         story:
-          "In the beginning, I thought I got into a Fellowship that could teach me more about venture investing. And indeed, I graduated with a wealth of unspoken insights that can be found nowhere outside of this Fellowship.\n\nBut more importantly and unexpectedly, Included VC taught me a few life lessons that will undoubtedly positively impact my life, namely, showing genuine gratitude, always being kind, and going above and beyond.\n\nAt the same time, the Included VC magic brought together 50+ unbelievably bright, warm, and kind individuals who will continue to bring light and smiles to people around them.\n\nI feel proud to call them my friends. These people, including myself, may not have had the chance to amplify our positive influence, but Included VC gave us the stage in VC and magnified the possibility. And I firmly believe that countless other lives will also indirectly improve because of this.",
+          "In the beginning, I thought I got into a Fellowship that could teach me more about venture investing. And indeed, I graduated with a wealth of unspoken insights that can be found nowhere outside of this Fellowship.\n\nBut more importantly and unexpectedly, Included VC taught me a few life lessons that will undoubtedly positively impact my life - namely, showing genuine gratitude, always being kind, and going above and beyond.\n\nAt the same time, the Included VC magic brought together 50+ unbelievably bright, warm, and kind individuals who will continue to bring light and smiles to people around them.\n\nI feel proud to call them my friends. These people, including myself, may not have had the chance to amplify our positive influence, but Included VC gave us the stage in VC and magnified the possibility. And I firmly believe that countless other lives will also be indirectly improved because of this.",
       },
       {
         name: "Margarita de la Peña Virgós",
-        role: "Investment Lead, LatAm @ Zacua Ventures",
+        role:
+          "Investment Lead - LatAm @ Zacua Ventures",
         year: "2023",
         photo: img("/site/p5.jpg"),
         quote:
-          "Can I redo the Fellowship? That was my first question after the summit.",
+          "Can I redo the Fellowship? That was my first question after the summit ;)",
         spotlight:
-          "Can I redo the Fellowship? That was my first question after the summit.",
+          "Can I redo the Fellowship? That was my first question after the summit ;)",
         story:
           "Can I redo the Fellowship?\n\nThat was my first question after the summit ;)\n\nIt has been such a positive and extraordinary experience that I would start over again. From law to VC was not easy, but I made it! Included VC gave me the tools to believe I could and will always be grateful.",
       },
       {
         name: "Leen Segers",
-        role: "Managing Director, ForsVC",
+        role:
+          "Managing Director ForsVC",
         year: "2023",
         photo: img("/site/p6.jpg"),
-        quote: "Included VC is the warp-speed ticket into the world of VC.",
-        spotlight: "Included VC is the warp-speed ticket into the world of VC.",
+        quote:
+          "Included VC is the warp-speed ticket into the world of VC, delivering an unparalleled blend of theory and hands-on experience.",
+        spotlight:
+          "Included VC is the warp-speed ticket into the world of VC, delivering an unparalleled blend of theory and hands-on experience.",
         story:
           "Included VC is the warp-speed ticket into the world of VC, delivering an unparalleled blend of theory and hands-on experience. The Fellowship's focal point is a rapid acceleration of practical knowledge, featuring masterclasses led by some of the most respected venture capitalists.\n\nEach session is a sheer delight, and the collective enthusiasm within the group adds an extra layer of energy to the learning experience.\n\nIt's a transformative journey, akin to a once-in-a-lifetime return to the school benches, propelling growth and insight at an astonishing pace.",
       },
@@ -612,15 +620,16 @@ export const alumniDefaults: Content = {
         year: "2024",
         photo: img("/site/p7.jpg"),
         quote:
-          "The Included VC community is one-of-a-kind, irreplaceable and unique. I would like to repeat it all over again.",
+          "The Included VC community is one-of-a-kind, irreplaceable and unique.",
         spotlight:
-          "The Included VC community is one-of-a-kind, irreplaceable and unique. I would like to repeat it all over again.",
+          "The Included VC community is one-of-a-kind, irreplaceable and unique.",
         story:
-          "The Included VC community is one-of-a-kind, irreplaceable and unique. Where else could you discuss the startup ecosystem in Tanzania, discover novel biotech companies in Italy or read about investable beauty brands, all in one week?\n\nThese past 7 months of masterclasses, workshops, many 1-1s, discussions with Partners and simulations of Investment Committees were so precious.\n\nI would like to repeat it all over again.\n\nIncluded VC gives you tools, knowledge, advice, network and most of all the push and motivation for success. It is a privilege being part of it.",
+          "The Included VC community is one-of-a-kind, irreplaceable and unique. Where else could you discuss the startup ecosystem in Tanzania, discover novel biotech companies in Italy or read about investable beauty brands... all in one week?\n\nThese past 7 months of masterclasses, workshops, many 1-1s, discussions with Partners and simulations of Investment Committees were so precious.\n\nI would like to repeat it all over again.\n\nIncluded VC gives you tools, knowledge, advice, network and most of all the push and motivation for success. It is a privilege being part of it.",
       },
       {
         name: "Amisha Kalra",
-        role: "Advent International",
+        role:
+          "Advent International",
         year: "2024",
         photo: img("/site/p0.jpg"),
         quote:
@@ -636,11 +645,11 @@ export const alumniDefaults: Content = {
         year: "2025",
         photo: img("/site/p1.jpg"),
         quote:
-          "What truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.",
+          "More than the knowledge and practical experience I acquired, what truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.",
         spotlight:
-          "What truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.",
+          "More than the knowledge and practical experience I acquired, what truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.",
         story:
-          "As a Nepalese and also a person with only a science background and academic experience, I initially believed breaking into VC was a formidable challenge.\n\nHowever, my perspective underwent a complete transformation through my involvement in Included VC. More than the knowledge and practical experience I acquired, what truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.\n\nI take pride in having been a Fellow and having the opportunity to connect with exceptional leaders and mentors such as Nikita and the Venture Partners. This Fellowship has not only broadened my horizons but has also become a source of pride and accomplishment in my professional journey.",
+          "As a Nepalese and also a person with only a science background and academic experience, I initially believed breaking into VC was a formidable challenge.\n\nHowever, my perspective underwent a complete transformation through my involvement in Included VC. More than the knowledge and practical experience I acquired, what truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.\n\nI take pride in having been a Fellow & having the opportunity to connect with exceptional leaders and mentors such as Nikita & the Venture Partners. This Fellowship has not only broadened my horizons but has also become a source of pride and accomplishment in my professional journey.",
       },
       {
         name: "Letícia Aburad",
@@ -648,11 +657,11 @@ export const alumniDefaults: Content = {
         year: "2025",
         photo: img("/site/p2.jpg"),
         quote:
-          "What I found exceeded my wildest expectations. It's been a life-changing opportunity.",
+          "When I first joined, I wasn't entirely sure what to expect, but what I found exceeded my wildest expectations.",
         spotlight:
-          "What I found exceeded my wildest expectations. It's been a life-changing opportunity.",
+          "When I first joined, I wasn't entirely sure what to expect, but what I found exceeded my wildest expectations.",
         story:
-          "When I first joined, I wasn't entirely sure what to expect, but what I found exceeded my wildest expectations. Included VC has introduced me to a world of incredible VC professionals who have been not only supportive but also instrumental in providing invaluable insights.\n\nWhat truly sets Included VC apart is the motivation it instills. It's not just about becoming a master in VC. It's about creating a vibrant and inclusive community where our unique backgrounds and cultures are celebrated. It's about becoming adept at navigating a complex industry and feeling proud of our differences.\n\nThe educational aspect of the Fellowship is top-notch. The knowledge shared by exceptional individuals has been enlightening, and the network I've cultivated is indispensable in an industry where connections are paramount. The team at Included VC goes above and beyond to ensure our success, not just during the Fellowship but also in our future endeavours.\n\nI am immensely grateful to the incredible team at Included VC, especially Niki and our Partner Funds for making all of this possible. The lasting friendships I've formed with fellow participants will undoubtedly form the core of my VC network for years to come.\n\nIt's been a life-changing opportunity to be a part of this dynamic community and for championing the mission to make the venture world more equitable.\n\nTogether, let's continue to change the face of VC!",
+          "When I first joined, I wasn't entirely sure what to expect, but what I found exceeded my wildest expectations. Included VC has introduced me to a world of incredible VC professionals who have been not only supportive but also instrumental in providing invaluable insights.\n\nWhat truly sets Included VC apart is the motivation it instills - it's not just about becoming a master in VC. It's about creating a vibrant and inclusive community where our unique backgrounds and cultures are celebrated. It's about becoming adept at navigating a complex industry and feeling proud of our differences.\n\nThe educational aspect of the Fellowship is top-notch. The knowledge shared by exceptional individuals has been enlightening, and the network I've cultivated is indispensable in an industry where connections are paramount. The team at Included VC goes above and beyond to ensure our success, not just during the Fellowship but also in our future endeavours.\n\nI am immensely grateful to the incredible team at Included VC, especially Niki and our Partner Funds for making all of this possible. The lasting friendships I've formed with fellow participants will undoubtedly form the core of my VC network for years to come.\n\nIt's been a life-changing opportunity to be a part of this dynamic community and for championing the mission to make the venture world more equitable.\n\nTogether, let's continue to change the face of VC!",
       },
       {
         name: "Aditi Mishra",
@@ -664,7 +673,7 @@ export const alumniDefaults: Content = {
         spotlight:
           "Included VC didn't just open doors; it unveiled entire galaxies.",
         story:
-          "It's with a heart brimming with gratitude and eyes gleaming with memories that I attempt to encapsulate the profound impact Included VC has had on both my professional path and personal growth.\n\nThe warmth and sincerity emanating from the Included VC community (Alumni as well as my cohort) created an environment where I felt not just accepted, but truly understood. It's this intangible sense of camaraderie that transformed the fellowship into a sanctuary where dreams were nurtured and vulnerabilities embraced.\n\nIt wasn't just about absorbing knowledge; it was about immersing oneself in the ebb and flow of the venture capital world. The real-world ICs pushed me to step beyond the academic world and helped me understand how investment decisions are actually made. Learning from such accomplished investors not only elevated my understanding but also provided a nuanced perspective that textbooks could never capture.\n\nAnd oh, the network! Included VC didn't just open doors; it unveiled entire galaxies. The connections I forged, be it with industry titans, visionary entrepreneurs, or fellow fellows, were more than mere LinkedIn additions. They were bonds forged in the crucible of shared dreams and aspirations, creating a tapestry of relationships that feels as enduring as it is enriching.\n\nThank you, Included VC, for not just investing in my professional journey but for touching the very core of my being. It's more than a Fellowship; it's been a symphony of growth, friendship, and self-discovery that will resonate within me for a lifetime.",
+          "It's with a heart brimming with gratitude and eyes gleaming with memories that I attempt to encapsulate the profound impact Included VC has had on both my professional path and personal growth.\n\nThe warmth and sincerity emanating from the Included VC community (Alumni as well as my cohort) created an environment where I felt not just accepted, but truly understood. It's this intangible sense of camaraderie that transformed the fellowship into a sanctuary where dreams were nurtured and vulnerabilities embraced.\n\nIt wasn't just about absorbing knowledge; it was about immersing oneself in the ebb and flow of the venture capital world. The real-world ICs pushed me to step beyond the academic world and helped me understand how investment decisions are actually made plus learning from such accomplished investors not only elevated my understanding but also provided a nuanced perspective that textbooks could never capture.\n\nAnd oh, the network! Included VC didn't just open doors; it unveiled entire galaxies. The connections I forged—be it with industry titans, visionary entrepreneurs, or fellow fellows—were more than mere LinkedIn additions. They were bonds forged in the crucible of shared dreams and aspirations, creating a tapestry of relationships that feels as enduring as it is enriching.\n\nThank you, Included VC, for not just investing in my professional journey but for touching the very core of my being. It's more than a Fellowship; it's been a symphony of growth, friendship, and self-discovery that will resonate within me for a lifetime.",
       },
     ],
     photos: [
