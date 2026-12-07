@@ -20,6 +20,8 @@ const HOME: { key: SectionKey; label: string; description: string }[] = [
   { key: "faculty", label: "Faculty", description: "Names, roles, photos and fields. Also the people on the Instructors & Mentors page. The landing page lists the Ascend Africa faculty after these." },
   { key: "everyoneIncluded", label: "Everyone is included", description: "The jigsaw pieces and quote." },
   { key: "audience", label: "Who it is for (no longer shown)", description: "Not on either page since the redesign." },
+  { key: "alumniGlobe", label: "Alumni globe", description: "Heading, intro and figures beside the globe. The cities are under Alumni & Community → Alumni globe cities." },
+  { key: "notableAlumni", label: "Notable alumni", description: "Heading and intro of the carousel. The people are the Alumni page's Fellows (In their own words): photo, year, quote, name and role." },
   { key: "stories", label: "In their own words", description: "Six stories and the Fellowship stats." },
   { key: "alumni", label: "Where alumni work", description: "Alumni globe: firms and their logos." },
   { key: "countries", label: "Countries", description: "Flag sphere: heading, caption and flags." },

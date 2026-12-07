@@ -908,6 +908,25 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     groups: audienceGroups,
   },
 
+  alumniGlobe: {
+    eyebrow: "Where our alumni are",
+    heading: "The Included VC mafia is in every corner of the world.",
+    lede: "Our Fellows and alumni are building across more than 40 countries.",
+    stats: [
+      { value: "40+", label: "Countries" },
+      { value: "6", label: "Continents" },
+      { value: "55k+", label: "Community" },
+      { value: "85%", label: "In investment" },
+    ],
+    hint: "Drag to spin \u00b7 hover a city",
+  },
+
+  notableAlumni: {
+    eyebrow: "Notable alumni",
+    heading: "Names you will meet in the community.",
+    lede: "A few of the people who came through Included VC, where they landed and what they took from it.",
+  },
+
   stories: {
     eyebrow: "Hear from our community",
     heading: "In their *own words.*",
@@ -916,14 +935,13 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     stats: storyStats,
     note: "Fellowship results. 85% of Fellowship alumni now work in investment. Ascend does not guarantee a job.",
     more: "Read the full story",
-    ps: "By our own count, the Included VC Fellowship places more people into paid investment roles in a year than some of the world\u2019s largest universities. We have seen the data. We are too polite to name them.",
     link: { label: "Explore our alumni community", href: "/alumni" },
   },
 
   alumni: {
     eyebrow: "Where our alumni work",
     heading: "Where Included VC Fellows *work now.*",
-    body: "Our Fellows have become investors and scouts, invested alongside each other, shared deals and started funds. Five have become Partners, and all five are women. Some became founders and have raised tens of millions between them. These are firms they have joined.",
+    body: "Our Fellows share deals, back each other and start funds. Five are now Partners, all of them women. Others founded companies that have raised tens of millions. These are the firms they work in.",
     firms: ALUMNI_LOGOS.map((l) => ({
       slug: l.slug,
       name: l.name,

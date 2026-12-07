@@ -272,6 +272,22 @@ export const storiesSchema = z.object({
   link: linkSchema,
 });
 
+/** Ascend page: the alumni globe (its cities are the Alumni page's, under "Where our alumni are"). */
+export const alumniGlobeSchema = z.object({
+  eyebrow: z.string(),
+  heading: z.string().describe("Put the part to emphasise in *stars*."),
+  lede: z.string(),
+  stats: z.array(statSchema),
+  hint: z.string().describe("Under the globe, e.g. Drag to spin · hover a city."),
+});
+
+/** Ascend page: a carousel of the Alumni page's Fellows (their photo, year, quote, name and role). */
+export const notableAlumniSchema = z.object({
+  eyebrow: z.string(),
+  heading: z.string().describe("Put the part to emphasise in *stars*."),
+  lede: z.string(),
+});
+
 export const alumniSchema = z.object({
   ...intro,
   firms: logoList(globeLogoSchema).describe(
@@ -461,6 +477,8 @@ export const siteContentSchema = z.object({
   faculty: facultySchema,
   everyoneIncluded: everyoneIncludedSchema,
   audience: audienceSchema,
+  alumniGlobe: alumniGlobeSchema,
+  notableAlumni: notableAlumniSchema,
   stories: storiesSchema,
   alumni: alumniSchema,
   countries: countriesSchema,
