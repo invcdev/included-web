@@ -48,3 +48,74 @@ html body .pg-alumni .al-watch .al-watch-h{color:#fff;font-size:clamp(22px,2.4vw
   .pg-alumni .al-blog .al-actions{flex-direction:column;align-items:stretch;max-width:360px;margin-left:auto;margin-right:auto}
   .pg-alumni .al-blog .al-actions .btn{justify-content:center}
 }
+
+/* The Fellows' photos are small (200 x 200), so they are never stretched across a panel: each shows
+   crisp as a round portrait at about its own size, over a blurred copy of itself that fills the space.
+   In the wall's large tiles the photo side is a fixed 300px, leaving the quote the rest (the page
+   script also steps a long quote's text down until it fits). */
+.pg-alumni .al-bento .b.feat {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+.pg-alumni .al-bento .b.feat .pic,
+.pg-alumni .al-spot .card .photo {
+  overflow: hidden;
+  background: #0a1230;
+}
+.pg-alumni .al-bento .b.feat .pic img.ph-bg,
+.pg-alumni .al-spot .card .photo img.ph-bg {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  max-width: none;
+  filter: blur(22px) brightness(0.8) saturate(1.1);
+}
+.pg-alumni .al-bento .b.feat .pic img.ph-face,
+.pg-alumni .al-spot .card .photo img.ph-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.28),
+    0 18px 40px rgba(0, 0, 0, 0.35);
+}
+/* In the spotlight the quote and name boxes overlap the photo's lower part, so the portrait sits higher. */
+.pg-alumni .al-spot .card .photo img.ph-face {
+  top: 40%;
+  width: 220px;
+  height: 220px;
+}
+@media (max-width: 960px) {
+  .pg-alumni .al-bento .b.feat {
+    grid-template-columns: 1fr;
+  }
+  .pg-alumni .al-bento .b.feat .pic {
+    min-height: 240px;
+  }
+  .pg-alumni .al-bento .b.feat .pic img.ph-face,
+  .pg-alumni .al-spot .card .photo img.ph-face {
+    top: 50%;
+    width: 160px;
+    height: 160px;
+  }
+}
+/* Spotlight on phones: the photo is a 280px band at the top of the card. A later rule in the
+   original styles took away the room left for it, so the quote covered the photo; restored here. */
+@media (max-width: 960px) {
+  .pg-alumni .al-spot .card#spotcard {
+    padding: 280px 0 0;
+  }
+}
+/* On narrow phones the spotlight's two labels collide; the pill stays. */
+@media (max-width: 480px) {
+  .pg-alumni .al-spot .card .pill2 {
+    display: none;
+  }
+}
