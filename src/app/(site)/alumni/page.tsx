@@ -117,7 +117,11 @@ export default async function AlumniPage() {
         <div className="wrap">
           <div className="eyebrow">{spot.eyebrow}</div>
           <div className="card" id="spotcard">
-            <img className="photo" id="sph" src={f.fellows[0].photo.url} alt="" />
+            {/* The Fellows' photos are small (200px): shown crisp as a round portrait, over a blurred copy that fills the space. */}
+            <div className="photo">
+              <img className="ph-bg" id="sph" src={f.fellows[0].photo.url} alt="" />
+              <img className="ph-face" id="sphf" src={f.fellows[0].photo.url} alt="" />
+            </div>
             <div className="tint" />
             <span className="pill">{spot.pill}</span>
             <span className="pill2">{spot.pill2}</span>
