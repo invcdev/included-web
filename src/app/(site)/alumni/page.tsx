@@ -8,9 +8,10 @@ import { Blocks } from "@/components/site/Blocks";
 import { Txt, safeHref } from "@/components/site/Txt";
 import { pageMetadata } from "@/components/site/pageMetadata";
 import { AlumniPosts } from "./AlumniPosts";
-import { AlumniWatch } from "./AlumniWatch";
+import { ImpactWatch } from "./AlumniWatch";
 import "./page.css";
 import "./extra.css";
+import { AlumniVoiceCards } from "./AlumniVoiceCards";
 
 export async function generateMetadata() {
   return pageMetadata((await requirePageOn("alumni")).alumniMeta, "/alumni");
@@ -41,10 +42,9 @@ const initials = (name: string) =>
 
 export default async function AlumniPage() {
   const c = await requirePageOn("alumni");
-  const { alumniHero: h, alumniMap: map, alumniSpotlight: spot, alumniFellows: f, alumniStories: st, alumniBlog: blog, alumniLive: live } = c;
+  const { alumniHero: h, alumniSpotlight: spot, alumniFellows: f, alumniStories: st, alumniBlog: blog, alumniLive: live } = c;
   const id = (i: number) => `q${i + 1}`;
   const data = {
-    hubs: map.hubs.map((x) => [x.city, x.lat, x.lng, x.country]),
     spotlight: f.fellows.map((x) => ({ q: x.spotlight, n: x.name, r: x.role, y: x.year, img: x.photo.url })),
     wall: [
       ...f.fellows.flatMap((x, i) => [
@@ -72,44 +72,6 @@ export default async function AlumniPage() {
           <p>
             <Txt text={h.lede} />
           </p>
-        </div>
-      </section>
-
-      <section className="al-map" id="map">
-        <div className="wrap">
-          <div className="grid">
-            <div>
-              <div className="eyebrow al-dim">{map.eyebrow}</div>
-              <h2>
-                <Txt text={map.heading} />
-              </h2>
-              <p className="lede al-dim-lede">
-                <Txt text={map.lede} />
-              </p>
-              <div className="stat">
-                {map.stats.map((s, i) => (
-                  <div key={i}>
-                    <b>{s.value}</b>
-                    <span>{s.label}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="hubs">
-                {map.hubs.map((x, i) => (
-                  <button type="button" data-h={i} key={i}>
-                    {x.city}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div>
-              <div className="stage">
-                <canvas id="globe2" />
-                <div className="tip" id="gtip" />
-              </div>
-              <div className="hint">{map.hint}</div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -149,6 +111,11 @@ export default async function AlumniPage() {
             <Txt text={f.lede} />
           </p>
           <div className="grid" id="bgrid" />
+          {/* On phones: the Fellows as two columns of quote cards instead of the rotating wall */}
+          <AlumniVoiceCards
+            moreLabel={c.stories.more}
+            cards={f.fellows.map((x, i) => ({ quote: `\u201c${x.quote}\u201d`, name: x.name, role: x.role, photo: x.photo.url, storyId: id(i) }))}
+          />
           <div className="more">
             <button className="btn" id="bmore">
               {f.more}
@@ -222,6 +189,8 @@ export default async function AlumniPage() {
                 </div>
               );
             })}
+            {/* More videos and podcasts (YouTube plays here; other links open in a new tab) */}
+            <ImpactWatch videos={st.watch.filter((v) => /^https:\/\//.test(v.url))} />
           </div>
           <div className="arrows">
             <button type="button" data-scroll="-1" aria-label="Scroll videos left">
@@ -264,7 +233,6 @@ export default async function AlumniPage() {
             posts={blog.posts.map((p) => ({ ...p, href: safeHref(p.href) }))}
             cta={blog.cta.href && blog.cta.href !== "#" ? { label: blog.cta.label, href: safeHref(blog.cta.href) } : undefined}
           />
-          <AlumniWatch heading={blog.videosHeading} videos={blog.videos.filter((v) => /^https:\/\//.test(v.url))} />
         </div>
       </section>
 

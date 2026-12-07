@@ -5,6 +5,7 @@ import { Txt, safeHref } from "@/components/site/Txt";
 import { TuesdaySlot, AFRICA_CITIES } from "@/components/home/TuesdaySlot";
 import { FinalCta } from "@/components/home/FinalCta";
 import { StoryCards, type StoryCard } from "./StoryCards";
+import { NotableAlumni, type NotableCard } from "./NotableAlumni";
 import { linksToOffPage, offPaths } from "@/content/visibility";
 import { MONTH_KIND, SESSION_COLORS, WEEK_ICONS, palette } from "./homeFixed";
 
@@ -145,6 +146,15 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
   const room = c.everyoneIncluded;
   const ticket = A ? c.africaTicket : c.ticket;
   const pal = palette(A);
+  // The alumni globe and Notable alumni (Ascend only) use the Alumni page's cities and Fellows.
+  const globeData = { hubs: c.alumniMap.hubs.map((h) => [h.city, h.lat, h.lng, h.country]) };
+  const notableCards: NotableCard[] = c.alumniFellows.fellows.map((f) => ({
+    name: f.name,
+    role: f.role,
+    year: f.year,
+    quote: `\u201c${f.quote}\u201d`,
+    photo: sized(f.photo.url, 400),
+  }));
   // "In their own words": each card opens the person's full story from the Alumni page's Fellows.
   const fellowKey = (n: string) => n.normalize("NFC").trim().toLowerCase();
   const fellows = new Map(c.alumniFellows.fellows.map((f) => [fellowKey(f.name), f]));
@@ -568,6 +578,57 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
             </div>
           </div>
         </section>
+
+        {!A && (
+          <>
+            {/* ---------- The alumni globe (its script is the Alumni page's globe) ---------- */}
+            <section className="al-map" id="alumni-map">
+              <PageRoot page="alumniGlobe" data={globeData}>
+                <div className="w">
+                  <div className="almap-grid">
+                    <div>
+                      <div className="eb almap-eb">{c.alumniGlobe.eyebrow}</div>
+                      <h2>
+                        <H text={c.alumniGlobe.heading} />
+                      </h2>
+                      <p className="almap-lede">{c.alumniGlobe.lede}</p>
+                      <div className="almap-stats">
+                        {c.alumniGlobe.stats.map((st, i) => (
+                          <div key={i}>
+                            <b>{st.value}</b>
+                            <span>{st.label}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="hubs">
+                        {c.alumniMap.hubs.map((h, i) => (
+                          <button type="button" data-h={i} key={i}>
+                            {h.city}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="almap-stage">
+                        <canvas id="globe2" aria-label="A globe of where Included VC alumni are" role="img" />
+                        <div className="tip" id="gtip" />
+                      </div>
+                      <div className="almap-hint">{c.alumniGlobe.hint}</div>
+                    </div>
+                  </div>
+                </div>
+              </PageRoot>
+            </section>
+
+            {/* ---------- Notable alumni ---------- */}
+            <section className="sec notable" id="notable-alumni">
+              <div className="w">
+                <Head eyebrow={c.notableAlumni.eyebrow} heading={c.notableAlumni.heading} lede={c.notableAlumni.lede} />
+                <NotableAlumni cards={notableCards} />
+              </div>
+            </section>
+          </>
+        )}
 
         {/* ---------- In their own words ---------- */}
         <section className="sec cream voice" id="stories">
