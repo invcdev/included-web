@@ -134,7 +134,7 @@ export function africaDefaults(home: Home): Africa {
     africaTuesdays: {
       ...gmt(home.tuesdays),
       lede: "Sessions run at 16:00 GMT, which lands inside the working evening almost everywhere on the continent. This is your slot for fourteen Tuesdays.",
-      note: "Sessions are always at 16:00 GMT. The times here are for the first session, Tuesday 5 January. The clock the sessions are set by moves to summer time in late March, so your local time shifts by an hour for the last few Tuesdays.",
+      note: "Sessions are always at 16:00 GMT. The times here are for the first session, in late January. The clock the sessions are set by moves to summer time in late March, so your local time shifts by an hour for the last few Tuesdays.",
     },
     africaSessions: {
       kicker: { step: "Africa track", label: "Six more Thursdays" },
