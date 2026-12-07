@@ -530,7 +530,7 @@ export const alumniDefaults: Content = {
         role:
           "Analyst @ Pale Blue Dot",
         year: "2020",
-        photo: img("/site/p0.jpg"),
+        photo: img("/site/fellows/soo-min-hong.jpg", "Soo Min Hong"),
         quote:
           "I got my first job in VC thanks to Included VC - quite honestly simply because of its brand name.",
         spotlight:
@@ -543,7 +543,7 @@ export const alumniDefaults: Content = {
         role:
           "Investment Associate @ VamosVentures",
         year: "2021",
-        photo: img("/site/p1.jpg"),
+        photo: img("/site/fellows/sofia-haq.jpg", "Sofia Haq"),
         quote:
           "Included VC is by far the best thing I've ever been a part of.",
         spotlight:
@@ -555,7 +555,7 @@ export const alumniDefaults: Content = {
         name: "Ashna Oukabay",
         role: "Included VC Alumni",
         year: "2021",
-        photo: img("/site/p2.jpg"),
+        photo: img("/site/fellows/ashna-oukabay.jpg", "Ashna Oukabay"),
         quote:
           "I'd recommend INVC to any aspiring VC - (brace yourself for a controversial opinion) - over a masters degree from the fanciest biz school.",
         spotlight:
@@ -568,7 +568,7 @@ export const alumniDefaults: Content = {
         role:
           "Investor - Beacon Capital",
         year: "2022",
-        photo: img("/site/p3.jpg"),
+        photo: img("/site/fellows/lucas-kuziv.jpg", "Lucas Kuziv"),
         quote:
           "Included VC was a life-changing experience: although I had some knowledge of the VC industry, the depth and details shared by practitioners from the top-performing VC funds took it to the next level!",
         spotlight:
@@ -580,7 +580,7 @@ export const alumniDefaults: Content = {
         name: "Sijue Zhao",
         role: "Included VC Alumni",
         year: "2022",
-        photo: img("/site/p4.jpg"),
+        photo: img("/site/fellows/sijue-zhao.jpg", "Sijue Zhao"),
         quote:
           "I graduated with a wealth of unspoken insights that can be found nowhere outside of this Fellowship.",
         spotlight:
@@ -593,7 +593,7 @@ export const alumniDefaults: Content = {
         role:
           "Investment Lead - LatAm @ Zacua Ventures",
         year: "2023",
-        photo: img("/site/p5.jpg"),
+        photo: img("/site/fellows/margarita-de-la-pena-virgos.jpg", "Margarita de la Peña Virgós"),
         quote:
           "Can I redo the Fellowship? That was my first question after the summit ;)",
         spotlight:
@@ -606,7 +606,7 @@ export const alumniDefaults: Content = {
         role:
           "Managing Director ForsVC",
         year: "2023",
-        photo: img("/site/p6.jpg"),
+        photo: img("/site/fellows/leen-segers.jpg", "Leen Segers"),
         quote:
           "Included VC is the warp-speed ticket into the world of VC, delivering an unparalleled blend of theory and hands-on experience.",
         spotlight:
@@ -618,7 +618,7 @@ export const alumniDefaults: Content = {
         name: "Jelisaveta Ilić",
         role: "Included VC Alumni",
         year: "2024",
-        photo: img("/site/p7.jpg"),
+        photo: img("/site/fellows/jelisaveta-ilic.jpg", "Jelisaveta Ilić"),
         quote:
           "The Included VC community is one-of-a-kind, irreplaceable and unique.",
         spotlight:
@@ -631,7 +631,7 @@ export const alumniDefaults: Content = {
         role:
           "Advent International",
         year: "2024",
-        photo: img("/site/p0.jpg"),
+        photo: img("/site/fellows/amisha-kalra.jpg", "Amisha Kalra"),
         quote:
           "Included VC gave me all the benefits of being a 'nepo baby' without having been born into privilege.",
         spotlight:
@@ -643,7 +643,7 @@ export const alumniDefaults: Content = {
         name: "Sudarshan GC",
         role: "Included VC Alumni",
         year: "2025",
-        photo: img("/site/p1.jpg"),
+        photo: img("/site/fellows/sudarshan-gc.jpg", "Sudarshan GC"),
         quote:
           "More than the knowledge and practical experience I acquired, what truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.",
         spotlight:
@@ -655,7 +655,7 @@ export const alumniDefaults: Content = {
         name: "Letícia Aburad",
         role: "Included VC Alumni",
         year: "2025",
-        photo: img("/site/p2.jpg"),
+        photo: img("/site/fellows/leticia-aburad.jpg", "Letícia Aburad"),
         quote:
           "When I first joined, I wasn't entirely sure what to expect, but what I found exceeded my wildest expectations.",
         spotlight:
@@ -667,7 +667,7 @@ export const alumniDefaults: Content = {
         name: "Aditi Mishra",
         role: "Included VC Alumni",
         year: "2025",
-        photo: img("/site/p3.jpg"),
+        photo: img("/site/fellows/aditi-mishra.jpg", "Aditi Mishra"),
         quote:
           "Included VC didn't just open doors; it unveiled entire galaxies.",
         spotlight:
