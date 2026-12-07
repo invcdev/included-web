@@ -53,6 +53,8 @@ export const testimonialSchema = z.object({
   quote: z.string(),
   name: z.string(),
   role: z.string(),
+  /** Optional second line under the role, e.g. "Alumni". */
+  note: z.string().optional().describe("A second line under the role, e.g. Alumni. Leave empty for none."),
   /** Optional photo; the gradient circle is shown when empty. */
   avatar: imageSchema
     .optional()

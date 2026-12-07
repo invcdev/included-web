@@ -87,6 +87,7 @@ function Breath({ t, brk }: { t?: Content["outcomes"]["testimonial"]; brk?: bool
             <Avatar t={t} />
             <b>{t.name}</b>
             <span>{t.role}</span>
+            {t.note && <span>{t.note}</span>}
           </p>
         </figure>
       </div>
@@ -153,6 +154,7 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
       quote: s.quote,
       name: s.name,
       role: s.role,
+      note: s.note,
       avatar: s.avatar?.url ? sized(s.avatar.url, 120) : undefined,
       big: i === 0 || i === 2,
       story: f?.story
@@ -168,7 +170,7 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
   const sessions = ticket.details.find((d) => d.label === "Sessions")?.value ?? "";
   const values = c.values.values;
   const data = {
-    door: { rotate: door.rotateSeconds, pause: door.pauseLabel, play: door.playLabel },
+    door: { rotate: door.rotateSeconds },
     values: values.map((v) => [v.title, v.text]),
     tldr: tldr.facts.map((f) => [f.k, f.v, f.b, f.at[0], f.at[1]]),
     tracks: ticket.tracks.map((t) => ({ lab: t.ticketLabel, ses: t.sessions ?? sessions })),
@@ -187,48 +189,30 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                 <div className="dh-brand">
                   {door.brand} <span>{door.brandSub}</span>
                 </div>
-                <button className="dh-pause" id="dhpause" type="button" aria-pressed="false">
-                  {door.pauseLabel}
-                </button>
               </div>
-              <div className="dh-beats" id="dhbeats">
-                {door.messages.map((m, i) => {
-                  const Tag = i === 0 ? "h1" : "p";
-                  return (
-                    <div className={`dh-beat${i === 0 ? " on" : ""}`} key={i} aria-hidden={i === 0 ? undefined : true}>
-                      <Tag className="dh-h" id={i === 0 ? "dh-heading" : undefined}>
-                        <Txt text={m.heading} />
-                      </Tag>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="dh-cue" id="dhcue" aria-hidden="true">
-                {door.cue}
-              </div>
-              <div className="dh-go">
-                <a className="dh-btn" href={safeHref(door.primaryCta.href)}>
-                  {door.primaryCta.label}
-                </a>
+              {/* The headline, with the button right under it */}
+              <div className="dh-main">
+                <div className="dh-beats" id="dhbeats">
+                  {door.messages.map((m, i) => {
+                    const Tag = i === 0 ? "h1" : "p";
+                    return (
+                      <div className={`dh-beat${i === 0 ? " on" : ""}`} key={i} aria-hidden={i === 0 ? undefined : true}>
+                        <Tag className="dh-h" id={i === 0 ? "dh-heading" : undefined}>
+                          <Txt text={m.heading} />
+                        </Tag>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="dh-go">
+                  <a className="dh-btn" href={safeHref(door.primaryCta.href)}>
+                    {door.primaryCta.label}
+                  </a>
+                </div>
               </div>
             </div>
           </section>
         </div>
-
-        {door.facts.length > 0 && (
-          <section className="hfacts" aria-label="Ascend at a glance">
-            <div className="w">
-              <ul>
-                {door.facts.map((f, i) => (
-                  <li key={i}>
-                    <b>{f.value}</b>
-                    <span>{f.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
 
         {/* ---------- Featured in ---------- */}
         <section className="sec feat" id="featured">
@@ -653,7 +637,7 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                     </div>
                   ))}
                 </div>
-                <div className="cnt">{countries.caption}</div>
+                {countries.caption && <div className="cnt">{countries.caption}</div>}
               </div>
             </div>
           </div>
@@ -790,9 +774,6 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                 </ul>
               </div>
             </div>
-            <p className="sign">
-              {c.promise.quote} <span>{c.promise.attribution}</span>
-            </p>
           </div>
         </section>
 

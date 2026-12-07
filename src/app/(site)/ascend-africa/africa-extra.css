@@ -194,3 +194,63 @@ html body .pg-africa .fac .grid.grid > .p {
     transform: none;
   }
 }
+
+/* The opening: the "Take your seat" button sits right under the headline, larger than the design's. */
+.pg-africa .dh-wrap .dh-main {
+  margin-block: auto;
+  max-width: 640px;
+}
+.pg-africa .dh-wrap .dh-main .dh-beats {
+  margin-block: 0;
+}
+.pg-africa .dh-wrap .dh-main .dh-go {
+  margin-top: 36px;
+}
+.pg-africa .dh-wrap .dh-go .dh-btn {
+  height: 64px;
+  padding: 0 40px;
+  font-size: 19px;
+}
+@media (max-width: 760px) {
+  .pg-africa .dh-wrap .dh-main {
+    margin-block: 18px auto;
+  }
+  .pg-africa .dh-wrap .dh-main .dh-go {
+    margin-top: 24px;
+  }
+  .pg-africa .dh-wrap .dh-go .dh-btn {
+    height: 58px;
+    font-size: 18px;
+  }
+}
+
+/* "Included VC, featured in": larger than the design's other small labels. */
+.pg-africa #featured .eb {
+  font-size: 22px;
+}
+@media (max-width: 760px) {
+  .pg-africa #featured .eb {
+    font-size: 16px;
+  }
+}
+
+/* Our mission: less space above and below than the design (which had up to 190px). */
+.pg-africa #mission {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+.pg-africa #mission h2 {
+  font-size: clamp(34px, 5.8vw, 84px);
+}
+
+/* The person's company, then "Alumni" under it: each on its own line. */
+.pg-africa .voice .who div > span,
+.pg-africa .voice .story-dialog .story-who span {
+  display: block;
+}
+.pg-africa .breath.breath p::before,
+.pg-africa .breath.breath p .av {
+  grid-row: 1 / span 3;
+}
+.pg-africa .breath p span {
+  grid-column: 2;
+}

@@ -52,13 +52,6 @@ export const openDoorSchema = z.object({
   rotateSeconds: z.number().min(5).describe("How long each message stays before the next one fades in."),
   primaryCta: linkSchema,
   secondaryCta: linkSchema.describe("Ascend Africa only: the link beside the button."),
-  cue: z.string().default("Scroll to step inside").describe("Ascend page: the prompt above the button while the door is closed."),
-  pauseLabel: z.string().default("Pause motion").describe("Ascend page: the button that stops the animation."),
-  playLabel: z.string().default("Play motion").describe("Ascend page: the same button once the animation is stopped."),
-  facts: z
-    .array(z.object({ value: z.string(), label: z.string() }))
-    .default([])
-    .describe("Ascend page: the facts in the strip under the opening, e.g. Late January 2027 / Start."),
 });
 
 /** Ascend page: the mission, on a night sky. */
@@ -208,12 +201,11 @@ export const monthSchema = z.object({
 });
 
 export const tuesdaysSchema = z.object({
-  eyebrow: z.string(),
-  /** Followed by the visitor's local time, e.g. "Your Tuesdays: 5 PM to 7:30 PM." */
-  headingPrefix: z.string().describe('Shown before the visitor\'s local time, e.g. "Your Tuesdays:" 5 PM to 7:30 PM.'),
-  lede: z.string(),
-  pillLabel: z.string(),
-  note: z.string(),
+  /** Followed by the visitor's local time, e.g. "Your Tuesdays: 5 PM to 7:30 PM." Read out by screen readers only. */
+  headingPrefix: z
+    .string()
+    .describe('The section\'s heading for screen readers, before the visitor\'s local time, e.g. "Your Tuesdays:" 5 PM to 7:30 PM.'),
+  pillLabel: z.string().describe("In the pill under the orbit, before the visitor's local time, e.g. Your Tuesday:"),
   sphereLabel: z.string().describe("Above the time in the centre of the orbit, which shows the visitor's own time, e.g. Your time."),
   sphereTime: z.string().describe("Shown in the centre only if the visitor's time can't be worked out, e.g. 16:00–18:30."),
   sphereNote: z.string().describe("Under the time; the visitor's city is added in front, e.g. Lagos · every Tuesday."),
@@ -289,7 +281,7 @@ export const alumniSchema = z.object({
 
 export const countriesSchema = z.object({
   ...intro,
-  caption: z.string(),
+  caption: z.string().describe("The line under the flags. Leave empty for none."),
   flags: logoList(globeLogoSchema).describe(
     "Each slug must be unique. Known slugs keep their place on the sphere; new ones get a spot automatically.",
   ),
@@ -335,8 +327,6 @@ export const promiseSchema = z.object({
   promises: z.array(z.string()).describe("Bold the lead phrase with **stars**."),
   cannotTitle: z.string(),
   cannot: z.array(z.string()).describe("Bold the lead phrase with **stars**."),
-  quote: z.string(),
-  attribution: z.string(),
 });
 
 export const employersSchema = z.object({

@@ -7,6 +7,8 @@ export type StoryCard = {
   quote: string;
   name: string;
   role: string;
+  /** A second line under the role, e.g. Alumni. */
+  note?: string;
   /** The photo in the circle; the gradient circle shows without one. */
   avatar?: string;
   big: boolean;
@@ -62,6 +64,7 @@ export function StoryCards({ items, moreLabel }: { items: StoryCard[]; moreLabel
             <div>
               <b>{s.name}</b>
               <span>{s.role}</span>
+              {s.note && <span>{s.note}</span>}
             </div>
           </div>
         </div>
@@ -88,6 +91,7 @@ export function StoryCards({ items, moreLabel }: { items: StoryCard[]; moreLabel
               <div>
                 <b id="story-dialog-name">{shown.name}</b>
                 <span>{shown.role}</span>
+                {shown.note && <span>{shown.note}</span>}
               </div>
             </div>
             {shown.story!.map((p, k) => (

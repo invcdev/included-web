@@ -226,7 +226,8 @@ const storyItems = [
     quote: "\u201cIncluded VC gave me all the benefits of being a \u2018nepo baby\u2019 without having been born into privilege.\u201d",
     name: "Amisha Kalra",
     avatar: img("/site/fellows/amisha-kalra.jpg", 200, 200, "Amisha Kalra"),
-    role: "Advent International, Fellow 2024",
+    role: "Advent International",
+    note: "Alumni",
   },
   {
     kind: "card",
@@ -234,7 +235,8 @@ const storyItems = [
     quote: "\u201cI got my first job in VC thanks to Included VC. The moment the team heard I\u2019d gotten into Included VC, something shifted.\u201d",
     name: "Soo Min Hong",
     avatar: img("/site/fellows/soo-min-hong.jpg", 200, 200, "Soo Min Hong"),
-    role: "Analyst, Pale Blue Dot, Fellow 2020",
+    role: "Pale Blue Dot",
+    note: "Alumni",
   },
   {
     kind: "feature",
@@ -242,7 +244,8 @@ const storyItems = [
     quote: "\u201cIncluded VC is the warp-speed ticket into the world of VC.\u201d",
     name: "Leen Segers",
     avatar: img("/site/fellows/leen-segers.jpg", 200, 200, "Leen Segers"),
-    role: "Managing Director, ForsVC, Fellow 2023",
+    role: "ForsVC",
+    note: "Alumni",
   },
   {
     kind: "card",
@@ -250,7 +253,8 @@ const storyItems = [
     quote: "\u201cIncluded VC was a life-changing experience. The depth shared by practitioners from top-performing funds took it to the next level.\u201d",
     name: "Lucas Kuziv",
     avatar: img("/site/fellows/lucas-kuziv.jpg", 200, 200, "Lucas Kuziv"),
-    role: "Investor, Beacon Capital, Fellow 2022",
+    role: "Beacon Capital",
+    note: "Alumni",
   },
   {
     kind: "wide",
@@ -258,7 +262,7 @@ const storyItems = [
     quote: "\u201cI graduated with a wealth of unspoken insights that can be found nowhere outside of this Fellowship.\u201d",
     name: "Sijue Zhao",
     avatar: img("/site/fellows/sijue-zhao.jpg", 200, 200, "Sijue Zhao"),
-    role: "Included VC Fellow 2022",
+    role: "Alumni",
   },
   {
     kind: "card",
@@ -266,7 +270,7 @@ const storyItems = [
     quote: "\u201cWhat truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.\u201d",
     name: "Sudarshan GC",
     avatar: img("/site/fellows/sudarshan-gc.jpg", 200, 200, "Sudarshan GC"),
-    role: "Included VC Fellow 2025",
+    role: "Alumni",
   },
 ];
 
@@ -677,15 +681,6 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     rotateSeconds: 60,
     primaryCta: ENROL,
     secondaryCta: { label: "View curriculum", href: "#curriculum" },
-    cue: "Scroll to step inside",
-    pauseLabel: "Pause motion",
-    playLabel: "Play motion",
-    facts: [
-      { value: "Late January 2027", label: "Start" },
-      { value: "Tuesdays, 16:00 to 18:30", label: "UK time" },
-      { value: "14 weeks", label: "Live online" },
-      { value: "\u00a3197 + VAT", label: "Commitment fee" },
-    ],
   },
 
   hero: {
@@ -795,7 +790,9 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
       testimonial: {
         quote: "\u201cIncluded VC is by far the best thing I\u2019ve ever been a part of.\u201d",
         name: "Sofia Haq",
-        role: "Investment Associate, VamosVentures, Fellow 2021",
+        role: "VamosVentures",
+        note: "Alumni",
+        avatar: img("/site/fellows/sofia-haq.jpg", 200, 200, "Sofia Haq"),
       },
       heading: ["Ascend starts in late January 2027."],
       note: "Enrolling takes about ten minutes.",
@@ -805,7 +802,9 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
       testimonial: {
         quote: "\u201cCan I redo the Fellowship? That was my first question after the summit.\u201d",
         name: "Margarita de la Pe\u00f1a Virg\u00f3s",
-        role: "Investment Lead LatAm, Zacua Ventures, Fellow 2023",
+        role: "Zacua Ventures",
+        note: "Alumni",
+        avatar: img("/site/fellows/margarita-de-la-pena-virgos.jpg", 200, 200, "Margarita de la Peña Virgós"),
       },
       heading: ["Live every Tuesday, from late January 2027."],
       note: "",
@@ -816,7 +815,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
       testimonial: {
         quote: "\u201cIncluded VC didn\u2019t just open doors; it unveiled entire galaxies.\u201d",
         name: "Aditi Mishra",
-        role: "Included VC Fellow 2025",
+        role: "Alumni",
+        avatar: img("/site/fellows/aditi-mishra.jpg", 200, 200, "Aditi Mishra"),
       },
       heading: FOURTEEN,
       note: SEAT_NOTE,
@@ -854,7 +854,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     testimonial: {
       quote: "\u201cI\u2019d recommend INVC to any aspiring VC over a masters degree from the fanciest biz school.\u201d",
       name: "Ashna Oukabay",
-      role: "Included VC Fellow 2021",
+      role: "Alumni",
+      avatar: img("/site/fellows/ashna-oukabay.jpg", 200, 200, "Ashna Oukabay"),
     },
   },
 
@@ -868,11 +869,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
   },
 
   tuesdays: {
-    eyebrow: "Live every Tuesday \u00b7 16:00\u201318:30 UK time",
     headingPrefix: "Your Tuesdays:",
-    lede: "This is your slot for fourteen Tuesdays. Put it in your calendar now. If it fits, so do you.",
     pillLabel: "Your Tuesday:",
-    note: "Sessions are always at 16:00 UK time. The times here are for the first session, in late January. Outside the UK and Europe, your local time moves by an hour for a few sessions in March and April, when clocks change.",
     sphereLabel: "Your time",
     sphereTime: "16:00\u201318:30",
     sphereNote: "every Tuesday",
@@ -914,7 +912,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     eyebrow: "Hear from our community",
     heading: "In their *own words.*",
     body: "These are Included VC Fellows, on what it is like to learn with this network. Ascend\u2019s first cohort starts in late January.",
-    stories: storyItems.map(({ quote, name, role, avatar }) => ({ quote, name, role, avatar })),
+    stories: storyItems.map(({ quote, name, role, note, avatar }) => ({ quote, name, role, note, avatar })),
     stats: storyStats,
     note: "Fellowship results. 85% of Fellowship alumni now work in investment. Ascend does not guarantee a job.",
     more: "Read the full story",
@@ -937,7 +935,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     eyebrow: "Applications from across the world",
     heading: "Ambition knows *no borders.*",
     body: "People from more than 100 countries have applied to Included VC. Wherever you are, you can join.",
-    caption: "100+ countries, and counting",
+    caption: "",
     flags: FLAGS.map((f) => ({
       slug: f.slug,
       name: f.name,
@@ -979,8 +977,6 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     promises: promiseItems.map(([b, rest]) => `**${b}**${rest}`),
     cannotTitle: "What we cannot promise",
     cannot: cannotItems.map(([b, rest]) => `**${b}**${rest}`),
-    quote: "\u201cWe know what we\u2019re putting into it. What people do with that is up to them.\u201d",
-    attribution: "Nikita Thakrar, Founder",
   },
 
   employers: {
