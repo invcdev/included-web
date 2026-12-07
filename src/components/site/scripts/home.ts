@@ -58,9 +58,10 @@ function setBeat(nb){beat=nb;[].forEach.call(beats,function(b,k){b.classList.tog
 function frame(ms){
   now=ms/1000;var dt=Math.min(.05,now-prev||.016);prev=now;if(!seen&&!STILL){requestAnimationFrame(frame);return}if(!paused)tA+=dt;var t=tA;
   var f=focus(),cx=f.x,dh=f.s*1.9,dw=f.s*.82,yb=f.y+dh*.5,ey=yb-dh*.52;
-  /* the door loops at rest, then opens fully as you scroll */
+  /* the door plays on a loop by itself, like a video (it used to open as you scrolled):
+     ajar for 2.5s, opens over 5s, the unicorn holds for 4.5s, then it eases shut and starts again */
   if(STILL){o=1;m=1;if(beat!==ROT%beats.length)setBeat(ROT%beats.length)}else{
-    var pr=pin.getBoundingClientRect(),sp=clamp((NT-pr.top)/Math.max(1,pin.offsetHeight-H),0,1);
+    var lp=t%15,sp=lp<2.5?0:lp<7.5?ease((lp-2.5)/5):lp<12?1:0;
     if(sp<.04){/* at rest the door opens, pauses, closes and opens again */
       var lc=t%7.6,tg=lc<4.2?mix(.1,.5,ease(lc/4.2)):lc<5.9?.5:lc<7.2?mix(.5,.1,ease((lc-5.9)/1.3)):.1;o+=clamp(tg-o,-dt*1.1,dt*1.1)}
     else o=Math.max(o,.1+.9*clamp(sp/.48,0,1));mT=clamp((sp-.56)/.3,0,1);m+=clamp(mT-m,-dt/1.2,dt/1.2);
