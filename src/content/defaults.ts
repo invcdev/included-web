@@ -225,6 +225,7 @@ const storyItems = [
     area: "a",
     quote: "\u201cIncluded VC gave me all the benefits of being a \u2018nepo baby\u2019 without having been born into privilege.\u201d",
     name: "Amisha Kalra",
+    avatar: img("/site/fellows/amisha-kalra.jpg", 200, 200, "Amisha Kalra"),
     role: "Advent International, Fellow 2024",
   },
   {
@@ -232,6 +233,7 @@ const storyItems = [
     area: "b",
     quote: "\u201cI got my first job in VC thanks to Included VC. The moment the team heard I\u2019d gotten into Included VC, something shifted.\u201d",
     name: "Soo Min Hong",
+    avatar: img("/site/fellows/soo-min-hong.jpg", 200, 200, "Soo Min Hong"),
     role: "Analyst, Pale Blue Dot, Fellow 2020",
   },
   {
@@ -239,6 +241,7 @@ const storyItems = [
     area: "d",
     quote: "\u201cIncluded VC is the warp-speed ticket into the world of VC.\u201d",
     name: "Leen Segers",
+    avatar: img("/site/fellows/leen-segers.jpg", 200, 200, "Leen Segers"),
     role: "Managing Director, ForsVC, Fellow 2023",
   },
   {
@@ -246,6 +249,7 @@ const storyItems = [
     area: "c",
     quote: "\u201cIncluded VC was a life-changing experience. The depth shared by practitioners from top-performing funds took it to the next level.\u201d",
     name: "Lucas Kuziv",
+    avatar: img("/site/fellows/lucas-kuziv.jpg", 200, 200, "Lucas Kuziv"),
     role: "Investor, Beacon Capital, Fellow 2022",
   },
   {
@@ -253,6 +257,7 @@ const storyItems = [
     area: "e",
     quote: "\u201cI graduated with a wealth of unspoken insights that can be found nowhere outside of this Fellowship.\u201d",
     name: "Sijue Zhao",
+    avatar: img("/site/fellows/sijue-zhao.jpg", 200, 200, "Sijue Zhao"),
     role: "Included VC Fellow 2022",
   },
   {
@@ -260,6 +265,7 @@ const storyItems = [
     area: "f",
     quote: "\u201cWhat truly resonates with me is the newfound confidence and the invaluable, diverse network that has become a lifelong asset.\u201d",
     name: "Sudarshan GC",
+    avatar: img("/site/fellows/sudarshan-gc.jpg", 200, 200, "Sudarshan GC"),
     role: "Included VC Fellow 2025",
   },
 ];
@@ -908,9 +914,10 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
     eyebrow: "Hear from our community",
     heading: "In their *own words.*",
     body: "These are Included VC Fellows, on what it is like to learn with this network. Ascend\u2019s first cohort starts in late January.",
-    stories: storyItems.map(({ quote, name, role }) => ({ quote, name, role })),
+    stories: storyItems.map(({ quote, name, role, avatar }) => ({ quote, name, role, avatar })),
     stats: storyStats,
     note: "Fellowship results. 85% of Fellowship alumni now work in investment. Ascend does not guarantee a job.",
+    more: "Read the full story",
     ps: "By our own count, the Included VC Fellowship places more people into paid investment roles in a year than some of the world\u2019s largest universities. We have seen the data. We are too polite to name them.",
     link: { label: "Explore our alumni community", href: "/alumni" },
   },

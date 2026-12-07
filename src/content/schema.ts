@@ -273,6 +273,10 @@ export const storiesSchema = z.object({
   stats: z.array(statSchema).describe('Wrap the slanted part of a value in *stars*, e.g. "500*+*".'),
   note: z.string(),
   ps: z.string().optional().describe("Ascend page: the P.S. under the stats."),
+  more: z
+    .string()
+    .default("Read the full story")
+    .describe("The link on each card that opens the person's full story (taken from the Alumni page's Fellows, matched by name)."),
   link: linkSchema,
 });
 
