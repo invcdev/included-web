@@ -6,11 +6,11 @@
 .panel {
   position: relative;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 440px minmax(0, 1fr);
-  column-gap: 63px;
-  min-height: 576px;
-  padding: 0 52px;
+  /* One centred column: the orbit, then the visitor's time. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 52px 52px;
   border-radius: 24px;
   background: var(--navy);
 }
@@ -27,44 +27,16 @@
 
 /* ---------- Copy ---------- */
 
-.copy {
-  position: relative;
-  align-self: start;
-  padding: 47.5px 0 48px;
-}
 
-.eyebrow {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-  letter-spacing: -0.01em;
-  color: var(--cyan);
-}
 
-.heading {
-  margin-top: 10.5px;
-  font-family: var(--font-display);
-  font-size: 52px;
-  font-weight: 700;
-  line-height: 52.5px;
-  letter-spacing: -0.025em;
-  color: #fff;
-}
 
-.lede {
-  margin-top: 13px;
-  font-size: 20px;
-  line-height: 31px;
-  color: #6a6b76;
-}
 
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 41.5px;
-  margin-top: 27px;
+  margin-top: 20px;
   padding: 0 16.5px 0 15px;
   border: 1px solid #386e7b;
   border-radius: 999px;
@@ -94,19 +66,13 @@
   color: #bbc0c8;
 }
 
-.note {
-  margin-top: 15px;
-  font-size: 13.5px;
-  line-height: 21.5px;
-  color: #9fa5c0;
-}
 
 /* ---------- Visual stage (545 x 440 at full size; scales with its width) ---------- */
 
 .stage {
   position: relative;
-  align-self: center;
   width: 100%;
+  max-width: 600px;
   aspect-ratio: 545 / 440;
   container-type: inline-size;
 }
@@ -331,30 +297,9 @@
 
 /* ---------- Smaller screens ---------- */
 
-@media (max-width: 1100px) {
-  .panel {
-    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-    column-gap: 40px;
-    padding: 0 40px;
-  }
-  .heading {
-    font-size: clamp(40px, 4.6vw, 52px);
-    line-height: 1.02;
-  }
-}
-
 @media (max-width: 900px) {
   .panel {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    padding: 0 32px 40px;
-  }
-  .copy {
-    padding-bottom: 32px;
-  }
-  .stage {
-    max-width: 545px;
-    justify-self: center;
+    padding: 32px 32px 40px;
   }
 }
 
@@ -363,18 +308,8 @@
     padding: 24px 0 64px;
   }
   .panel {
-    padding: 0 20px 28px;
+    padding: 24px 20px 28px;
     border-radius: 20px;
-  }
-  .copy {
-    padding-top: 36px;
-  }
-  .heading {
-    font-size: clamp(32px, 9vw, 40px);
-  }
-  .lede {
-    font-size: 18px;
-    line-height: 28px;
   }
   .stage {
     --t: 1.35;

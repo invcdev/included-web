@@ -39,7 +39,6 @@ export function africaDefaults(home: Home): Africa {
     },
     africaOpenDoor: {
       ...home.openDoor,
-      facts: gmt(home.openDoor.facts),
       brand: "ASCEND AFRICA",
       eyebrow: "Ascend Africa: the Global Investment Academy by Included VC",
       messages: [
@@ -131,11 +130,7 @@ export function africaDefaults(home: Home): Africa {
       },
     },
     africaMonth: gmt(home.month),
-    africaTuesdays: {
-      ...gmt(home.tuesdays),
-      lede: "Sessions run at 16:00 GMT, which lands inside the working evening almost everywhere on the continent. This is your slot for fourteen Tuesdays.",
-      note: "Sessions are always at 16:00 GMT. The times here are for the first session, in late January. The clock the sessions are set by moves to summer time in late March, so your local time shifts by an hour for the last few Tuesdays.",
-    },
+    africaTuesdays: gmt(home.tuesdays),
     africaSessions: {
       kicker: { step: "Africa track", label: "Six more Thursdays" },
       eyebrow: "On top of the fourteen",

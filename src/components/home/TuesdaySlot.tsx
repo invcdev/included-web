@@ -415,22 +415,10 @@ export function TuesdaySlot({
         <div ref={panelRef} className={styles.panel}>
           <div className={styles.glow} aria-hidden="true" />
 
-          <div className={styles.copy}>
-            <p className={styles.eyebrow}>{c.eyebrow}</p>
-            <h2 id="tuesdays-heading" className={styles.heading}>
-              {c.headingPrefix} {yourStart} to {yourEnd}.
-            </h2>
-            <p className={styles.lede}>{c.lede}</p>
-            <p className={styles.pill}>
-              <span className={styles.pillDot} aria-hidden="true" />
-              <span>{c.pillLabel}</span>
-              <strong className={styles.pillTime}>
-                {yourStart} to {yourEnd}
-              </strong>
-              <span className={styles.pillZone}>{tz}</span>
-            </p>
-            <p className={styles.note}>{c.note}</p>
-          </div>
+          {/* The animation alone, centred, with the visitor's time under it. The heading is for screen readers. */}
+          <h2 id="tuesdays-heading" className="sr-only">
+            {c.headingPrefix} {yourStart} to {yourEnd}.
+          </h2>
 
           <div ref={stageRef} className={styles.stage}>
             {/* Orbit state */}
@@ -516,6 +504,15 @@ export function TuesdaySlot({
               })}
             </ul>
           </div>
+
+          <p className={styles.pill}>
+            <span className={styles.pillDot} aria-hidden="true" />
+            <span>{c.pillLabel}</span>
+            <strong className={styles.pillTime}>
+              {yourStart} to {yourEnd}
+            </strong>
+            <span className={styles.pillZone}>{tz}</span>
+          </p>
         </div>
       </div>
     </section>
