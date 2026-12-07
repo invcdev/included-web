@@ -196,6 +196,15 @@ img {
   border-width: 0;
 }
 
+/* The scroll scenes' scripts give each logo chip and flag a z-index of 100-200 to layer them
+   in depth. Once a scene is no longer sticky (the pages unpin some), nothing contains those
+   values and the pieces paint over the site header (z-index 50) as the scene scrolls under it.
+   isolation keeps the layering inside the scene. */
+main .orb .pin,
+main .fl .stage {
+  isolation: isolate;
+}
+
 @media (max-width: 640px) {
   :root {
     --gutter: 20px;
