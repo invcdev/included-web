@@ -254,3 +254,12 @@ html body .pg-africa .fac .grid.grid > .p {
 .pg-africa .breath p span {
   grid-column: 2;
 }
+
+/* The opening plays on its own loop (see the page script), so it is no longer pinned while you scroll. */
+.pg-africa #dhpin {
+  height: auto;
+}
+.pg-africa #dhpin .dh {
+  position: relative;
+  top: auto;
+}
