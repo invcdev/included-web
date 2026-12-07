@@ -184,7 +184,7 @@ export function africaDefaults(home: Home): Africa {
       ...home.countries,
       eyebrow: "Applications from across the continent",
       body: "Included VC has had applications from more than 100 countries. Ascend Africa is open across all 54 on this continent, and you join from wherever you are.",
-      caption: "54 countries, one continent",
+      caption: "",
       flags: africaFlags.map((f) => ({ slug: f.slug, name: f.name, logo: img(`/site/flags/${f.slug}.png`, f.name) })),
     },
     africaTicket: {
