@@ -4,6 +4,7 @@ import { PageRoot } from "@/components/site/PageRoot";
 import { Txt, safeHref } from "@/components/site/Txt";
 import { TuesdaySlot, AFRICA_CITIES } from "@/components/home/TuesdaySlot";
 import { FinalCta } from "@/components/home/FinalCta";
+import { StoryCards, type StoryCard } from "./StoryCards";
 import { linksToOffPage, offPaths } from "@/content/visibility";
 import { MONTH_KIND, SESSION_COLORS, WEEK_ICONS, palette } from "./homeFixed";
 
@@ -143,6 +144,23 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
   const room = c.everyoneIncluded;
   const ticket = A ? c.africaTicket : c.ticket;
   const pal = palette(A);
+  // "In their own words": each card opens the person's full story from the Alumni page's Fellows.
+  const fellowKey = (n: string) => n.normalize("NFC").trim().toLowerCase();
+  const fellows = new Map(c.alumniFellows.fellows.map((f) => [fellowKey(f.name), f]));
+  const storyCards: StoryCard[] = c.stories.stories.map((s, i) => {
+    const f = fellows.get(fellowKey(s.name));
+    return {
+      quote: s.quote,
+      name: s.name,
+      role: s.role,
+      avatar: s.avatar?.url ? sized(s.avatar.url, 120) : undefined,
+      big: i === 0 || i === 2,
+      story: f?.story
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean),
+    };
+  });
   // Links to pages switched off in the admin are left out.
   const off = offPaths(c);
   const on = (href: string) => !linksToOffPage(href, off);
@@ -571,20 +589,7 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
         <section className="sec cream voice" id="stories">
           <div className="w">
             <Head heading={c.stories.heading} lede={c.stories.body} />
-            <div className="grid">
-              {c.stories.stories.map((s, i) => (
-                <div className={`c${i === 0 || i === 2 ? " big" : ""}`} key={i}>
-                  <p>{s.quote}</p>
-                  <div className="who">
-                    {s.avatar?.url ? <Avatar t={s} /> : <i />}
-                    <div>
-                      <b>{s.name}</b>
-                      <span>{s.role}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <StoryCards items={storyCards} moreLabel={c.stories.more} />
             <div className="stats">
               {c.stories.stats.map((s, i) => (
                 <div key={i}>
