@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- YouTube's own thumbnails */
-import React, { useState } from "react";
+import { useState } from "react";
 
 type Video = { title: string; by: string; url: string };
 
@@ -19,43 +19,53 @@ function linkLabel(url: string) {
 }
 
 /**
- * More videos and podcasts in Impact stories, after the Vimeo stories, as cards
- * of the same row. A YouTube video plays in place when its card is clicked
- * (YouTube is only contacted then); other links open in a new tab.
+ * The picture area of one video or podcast card. A YouTube video plays in place
+ * when clicked (YouTube is only contacted then); other links open in a new tab.
  */
-export function ImpactWatch({ videos }: { videos: Video[] }) {
-  const [playing, setPlaying] = useState<number | null>(null);
+export function WatchFrame({ title, url, art }: { title: string; url: string; art: number }) {
+  const [playing, setPlaying] = useState(false);
+  const id = youtubeId(url);
+  if (id && playing)
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+    );
+  if (id)
+    return (
+      <button type="button" className="play" onClick={() => setPlaying(true)} aria-label={`Play: ${title}`}>
+        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+        <span className="icon" aria-hidden="true" />
+      </button>
+    );
   return (
-    <>
-      {videos.map((v, i) => {
-        const id = youtubeId(v.url);
-        return (
-          <div className="v w" key={i}>
+    <a className="ext" href={url} target="_blank" rel="noopener noreferrer">
+      <span className={`art a${art}`} aria-hidden="true" />
+      <span className="lbl">{linkLabel(url)}</span>
+    </a>
+  );
+}
+
+/** Videos and podcasts from the alumni and partners, under the articles. */
+export function AlumniWatch({ heading, videos }: { heading: string; videos: Video[] }) {
+  if (!videos.length) return null;
+  return (
+    <div className="al-watch">
+      <h3 className="al-watch-h">{heading}</h3>
+      <ul className="al-watch-grid">
+        {videos.map((v, i) => (
+          <li key={i} className="al-watch-card">
             <div className="frame">
-              {id && playing === i ? (
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
-                  title={v.title}
-                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                />
-              ) : id ? (
-                <button type="button" className="play" onClick={() => setPlaying(i)} aria-label={`Play: ${v.title}`}>
-                  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
-                  <span className="icon" aria-hidden="true" />
-                </button>
-              ) : (
-                <a className="ext" href={v.url} target="_blank" rel="noopener noreferrer">
-                  <span className={`art a${(i % 6) + 2}`} aria-hidden="true" />
-                  <span className="lbl">{linkLabel(v.url)}</span>
-                </a>
-              )}
+              <WatchFrame title={v.title} url={v.url} art={(i % 6) + 2} />
             </div>
             <b>{v.title}</b>
             <span>{v.by}</span>
-          </div>
-        );
-      })}
-    </>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -86,21 +86,16 @@ export const alumniSchemas = {
         vimeoId: z
           .string()
           .describe(
-            "The number at the end of the Vimeo link. Empty shows “Video coming soon”.",
+            "The number at the end of the Vimeo link. Empty shows “Video coming soon”, unless there is a link below.",
+          ),
+        link: z
+          .string()
+          .optional()
+          .describe(
+            "For a video that isn't on Vimeo: a YouTube link plays on the page; any other link (e.g. LinkedIn) opens in a new tab.",
           ),
       }),
     ),
-    watch: z
-      .array(
-        z.object({
-          title: z.string(),
-          by: z.string().describe("Who or where, e.g. LBS Ride it Out Podcast."),
-          url: z
-            .string()
-            .describe("A YouTube link plays on the page; any other link (podcasts, LinkedIn) opens in a new tab."),
-        }),
-      )
-      .describe("More videos and podcasts, after the Vimeo stories."),
   }),
   alumniBlog: z.object({
     eyebrow: z.string(),
@@ -136,6 +131,22 @@ export const alumniSchemas = {
     cta: linkSchema.describe(
       "A button under the articles, e.g. to the Included VC Medium publication.",
     ),
+    videosHeading: z.string(),
+    videos: z
+      .array(
+        z.object({
+          title: z.string(),
+          by: z
+            .string()
+            .describe("Who or where, e.g. LBS Ride it Out Podcast."),
+          url: z
+            .string()
+            .describe(
+              "A YouTube link plays on the page; any other link (podcasts, LinkedIn) opens in a new tab.",
+            ),
+        }),
+      )
+      .describe("Videos and podcasts, shown under the articles."),
   }),
   alumniLive: z.object({
     eyebrow: z.string(),
@@ -737,57 +748,43 @@ export const alumniDefaults: Content = {
         subtitle: "Included VC",
         vimeoId: "443372334",
       },
-    ],
-    watch: [
-      {
-        title: "Diversity in Venture Capital? Hasan Sukkar on Included VC",
-        by: "LBS Ride it Out Podcast",
-        url: "https://www.youtube.com/watch?v=N-r4toQStWs",
-      },
-      {
-        title: "Life After Raising Investment",
-        by: "YouTube",
-        url: "https://www.youtube.com/watch?v=O5qxLIEt-aE",
-      },
       {
         title: "A post by Malvika Rathod",
-        by: "Malvika Rathod (LinkedIn)",
-        url: "https://www.linkedin.com/posts/malvika-rathod-3046b4123_in-my-last-post-i-shared-my-excitement-about-activity-7281250979914670081-UBWQ",
-      },
-      {
-        title: "How to teach investing with Included VC, Chapter One and Angel Investing School",
-        by: "Station F podcast (Acast)",
-        url: "https://shows.acast.com/stationf-podcast/episodes/how-to-teach-investing-with-included-vc-chapter-one-vc-and-a",
-      },
-      {
-        title: "Fixing venture capital’s diversity problem",
-        by: "Up Next podcast",
-        url: "https://www.upnextpodcast.com/episodes/143",
-      },
-      {
-        title: "The role VC fellowship plays for underrepresented VCs",
-        by: "YouTube",
-        url: "https://www.youtube.com/watch?v=efVSsjZEgvc",
-      },
-      {
-        title: "Diversity, front of mind",
-        by: "YouTube",
-        url: "https://www.youtube.com/watch?v=2PwEwQ9sB_s",
+        subtitle: "Malvika Rathod (LinkedIn)",
+        vimeoId: "",
+        link: "https://www.linkedin.com/posts/malvika-rathod-3046b4123_in-my-last-post-i-shared-my-excitement-about-activity-7281250979914670081-UBWQ",
       },
       {
         title: "Anu Panesar, Included VC, 2022",
-        by: "YouTube",
-        url: "https://www.youtube.com/watch?v=uSKuxwZwhVw",
+        subtitle: "YouTube",
+        vimeoId: "",
+        link: "https://www.youtube.com/watch?v=uSKuxwZwhVw",
       },
       {
         title: "Included VC Live promo",
-        by: "YouTube",
-        url: "https://www.youtube.com/watch?v=ROAwwCDwQdI",
+        subtitle: "YouTube",
+        vimeoId: "",
+        link: "https://www.youtube.com/watch?v=ROAwwCDwQdI",
       },
       {
-        title: "From beginner to VC pro",
-        by: "YouTube",
-        url: "https://www.youtube.com/watch?v=lhf38qZyQK8",
+        title: "Fellow story 01",
+        subtitle: "Name · Role · Organisation",
+        vimeoId: "",
+      },
+      {
+        title: "Fellow story 02",
+        subtitle: "Name · Role · Organisation",
+        vimeoId: "",
+      },
+      {
+        title: "Fellow story 03",
+        subtitle: "Name · Role · Organisation",
+        vimeoId: "",
+      },
+      {
+        title: "Fellow story 04",
+        subtitle: "Name · Role · Organisation",
+        vimeoId: "",
       },
     ],
   },
@@ -986,6 +983,44 @@ export const alumniDefaults: Content = {
       },
     ],
     cta: { label: "More on Medium", href: "https://medium.com/included-vc" },
+    videosHeading: "Watch & listen",
+    videos: [
+      {
+        title: "Diversity in Venture Capital? Hasan Sukkar on Included VC",
+        by: "LBS Ride it Out Podcast",
+        url: "https://www.youtube.com/watch?v=N-r4toQStWs",
+      },
+      {
+        title: "Life After Raising Investment",
+        by: "YouTube",
+        url: "https://www.youtube.com/watch?v=O5qxLIEt-aE",
+      },
+      {
+        title: "How to teach investing with Included VC, Chapter One and Angel Investing School",
+        by: "Station F podcast (Acast)",
+        url: "https://shows.acast.com/stationf-podcast/episodes/how-to-teach-investing-with-included-vc-chapter-one-vc-and-a",
+      },
+      {
+        title: "Fixing venture capital’s diversity problem",
+        by: "Up Next podcast",
+        url: "https://www.upnextpodcast.com/episodes/143",
+      },
+      {
+        title: "The role VC fellowship plays for underrepresented VCs",
+        by: "YouTube",
+        url: "https://www.youtube.com/watch?v=efVSsjZEgvc",
+      },
+      {
+        title: "Diversity, front of mind",
+        by: "YouTube",
+        url: "https://www.youtube.com/watch?v=2PwEwQ9sB_s",
+      },
+      {
+        title: "From beginner to VC pro",
+        by: "YouTube",
+        url: "https://www.youtube.com/watch?v=lhf38qZyQK8",
+      },
+    ],
   },
   alumniLive: {
     eyebrow: "In person",
@@ -1026,11 +1061,11 @@ export const alumniSections = [
     description:
       "Fellows, their quotes and stories, and the wall's photos and logos.",
   },
-  { key: "alumniStories", label: "Impact stories", description: "The Vimeo stories, then more videos and podcasts (YouTube plays on the page)." },
+  { key: "alumniStories", label: "Impact stories", description: "The videos." },
   {
     key: "alumniBlog",
     label: "From the alumni",
-    description: "Featured article and the articles.",
+    description: "Featured article, articles, and the videos and podcasts.",
   },
   {
     key: "alumniLive",

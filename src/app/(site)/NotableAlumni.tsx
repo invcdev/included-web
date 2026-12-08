@@ -8,8 +8,7 @@ export type NotableCard = { name: string; role: string; year: string; quote: str
 /**
  * "Notable alumni" on the Ascend page: the Alumni page's Fellows as a row of
  * cards that scrolls sideways (swipe, trackpad or the arrows), with a bar
- * showing how far along you are. Each photo is a small headshot, so it is
- * shown crisp as a round portrait over a blurred copy of itself.
+ * showing how far along you are. Each photo fills its box.
  */
 export function NotableAlumni({ cards }: { cards: NotableCard[] }) {
   const row = useRef<HTMLDivElement>(null);
@@ -65,7 +64,6 @@ export function NotableAlumni({ cards }: { cards: NotableCard[] }) {
         {cards.map((c, i) => (
           <article className="na-card" role="listitem" key={i}>
             <div className="na-photo">
-              <img className="na-bg" src={c.photo} alt="" loading="lazy" decoding="async" />
               <img className="na-face" src={c.photo} alt={c.name} loading="lazy" decoding="async" />
               {c.year && <span className="na-year">{c.year}</span>}
             </div>
