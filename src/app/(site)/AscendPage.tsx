@@ -579,57 +579,6 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
           </div>
         </section>
 
-        {!A && (
-          <>
-            {/* ---------- The alumni globe (its script is the Alumni page's globe) ---------- */}
-            <section className="al-map" id="alumni-map">
-              <PageRoot page="alumniGlobe" data={globeData}>
-                <div className="w">
-                  <div className="almap-grid">
-                    <div>
-                      <div className="eb almap-eb">{c.alumniGlobe.eyebrow}</div>
-                      <h2>
-                        <H text={c.alumniGlobe.heading} />
-                      </h2>
-                      <p className="almap-lede">{c.alumniGlobe.lede}</p>
-                      <div className="almap-stats">
-                        {c.alumniGlobe.stats.map((st, i) => (
-                          <div key={i}>
-                            <b>{st.value}</b>
-                            <span>{st.label}</span>
-                          </div>
-                        ))}
-                      </div>
-                      <div className="hubs">
-                        {c.alumniMap.hubs.map((h, i) => (
-                          <button type="button" data-h={i} key={i}>
-                            {h.city}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="almap-stage">
-                        <canvas id="globe2" aria-label="A globe of where Included VC alumni are" role="img" />
-                        <div className="tip" id="gtip" />
-                      </div>
-                      <div className="almap-hint">{c.alumniGlobe.hint}</div>
-                    </div>
-                  </div>
-                </div>
-              </PageRoot>
-            </section>
-
-            {/* ---------- Notable alumni ---------- */}
-            <section className="sec notable" id="notable-alumni">
-              <div className="w">
-                <Head eyebrow={c.notableAlumni.eyebrow} heading={c.notableAlumni.heading} lede={c.notableAlumni.lede} />
-                <NotableAlumni cards={notableCards} />
-              </div>
-            </section>
-          </>
-        )}
-
         {/* ---------- In their own words ---------- */}
         <section className="sec cream voice" id="stories">
           <div className="w">
@@ -987,6 +936,57 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
             </div>
           </div>
         </section>
+
+        {!A && (
+          <>
+            {/* ---------- The alumni globe (its script is the Alumni page's globe) ---------- */}
+            <section className="al-map" id="alumni-map">
+              <PageRoot page="alumniGlobe" data={globeData}>
+                <div className="w">
+                  <div className="almap-grid">
+                    <div>
+                      <div className="eb almap-eb">{c.alumniGlobe.eyebrow}</div>
+                      <h2>
+                        <H text={c.alumniGlobe.heading} />
+                      </h2>
+                      <p className="almap-lede">{c.alumniGlobe.lede}</p>
+                      <div className="almap-stats">
+                        {c.alumniGlobe.stats.map((st, i) => (
+                          <div key={i}>
+                            <b>{st.value}</b>
+                            <span>{st.label}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="hubs">
+                        {c.alumniMap.hubs.map((h, i) => (
+                          <button type="button" data-h={i} key={i}>
+                            {h.city}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="almap-stage">
+                        <canvas id="globe2" aria-label="A globe of where Included VC alumni are" role="img" />
+                        <div className="tip" id="gtip" />
+                      </div>
+                      <div className="almap-hint">{c.alumniGlobe.hint}</div>
+                    </div>
+                  </div>
+                </div>
+              </PageRoot>
+            </section>
+
+            {/* ---------- Notable alumni ---------- */}
+            <section className="sec notable" id="notable-alumni">
+              <div className="w">
+                <Head eyebrow={c.notableAlumni.eyebrow} heading={c.notableAlumni.heading} lede={c.notableAlumni.lede} />
+                <NotableAlumni cards={notableCards} />
+              </div>
+            </section>
+          </>
+        )}
 
         {/* ---------- FAQ ---------- */}
         <section className="sec cream faq" id="faqs">

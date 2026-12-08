@@ -8,7 +8,7 @@ import { Blocks } from "@/components/site/Blocks";
 import { Txt, safeHref } from "@/components/site/Txt";
 import { pageMetadata } from "@/components/site/pageMetadata";
 import { AlumniPosts } from "./AlumniPosts";
-import { ImpactWatch } from "./AlumniWatch";
+import { AlumniWatch, WatchFrame } from "./AlumniWatch";
 import "./page.css";
 import "./extra.css";
 import { AlumniVoiceCards } from "./AlumniVoiceCards";
@@ -164,7 +164,8 @@ export default async function AlumniPage() {
           </div>
           <div className="row" id="srow">
             {st.videos.map((v, i) => {
-              const g = VIDEO_GRADS[(i - st.videos.findIndex((x) => !x.vimeoId) + VIDEO_GRADS.length * 4) % VIDEO_GRADS.length];
+              const link = !v.vimeoId && /^https:\/\//.test(v.link ?? "") ? v.link! : "";
+              const g = VIDEO_GRADS[(i - st.videos.findIndex((x) => !x.vimeoId && !x.link) + VIDEO_GRADS.length * 4) % VIDEO_GRADS.length];
               const vid = /^\d+$/.test(v.vimeoId) ? v.vimeoId : "";
               return (
                 <div className="v" key={i}>
@@ -177,6 +178,8 @@ export default async function AlumniPage() {
                         title={v.title}
                         loading="lazy"
                       />
+                    ) : link ? (
+                      <WatchFrame title={v.title} url={link} art={(i % 6) + 2} />
                     ) : (
                       <div className="ph" style={{ "--c1": g[0], "--c2": g[1] } as React.CSSProperties}>
                         <i>▶</i>
@@ -189,8 +192,6 @@ export default async function AlumniPage() {
                 </div>
               );
             })}
-            {/* More videos and podcasts (YouTube plays here; other links open in a new tab) */}
-            <ImpactWatch videos={st.watch.filter((v) => /^https:\/\//.test(v.url))} />
           </div>
           <div className="arrows">
             <button type="button" data-scroll="-1" aria-label="Scroll videos left">
@@ -233,6 +234,7 @@ export default async function AlumniPage() {
             posts={blog.posts.map((p) => ({ ...p, href: safeHref(p.href) }))}
             cta={blog.cta.href && blog.cta.href !== "#" ? { label: blog.cta.label, href: safeHref(blog.cta.href) } : undefined}
           />
+          <AlumniWatch heading={blog.videosHeading} videos={blog.videos.filter((v) => /^https:\/\//.test(v.url))} />
         </div>
       </section>
 

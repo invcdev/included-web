@@ -19,21 +19,45 @@
 .pg-alumni .al-blog .al-actions .btn.ghost:hover{border-color:#fff}
 .pg-alumni .al-blog .al-actions .btn:focus-visible{outline:2px solid #8fe9ff;outline-offset:3px}
 
-/* Impact stories: landscape cards for every video (the Vimeo stories are 16:9 too), then the
-   other videos and podcasts. A YouTube video plays in place; other links open in a new tab. */
-.pg-alumni .al-stories .v{flex:0 0 360px}
-.pg-alumni .al-stories .frame{aspect-ratio:16/9;border-radius:12px}
-.pg-alumni .al-stories .v .play,.pg-alumni .al-stories .v .ext{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fff;text-decoration:none}
-.pg-alumni .al-stories .v .play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.pg-alumni .al-stories .v .play:hover img{transform:scale(1.03)}
-.pg-alumni .al-stories .v .icon{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(11,13,20,.72);backdrop-filter:blur(4px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.pg-alumni .al-stories .v .icon::after{content:'';position:absolute;left:25px;top:20px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
-.pg-alumni .al-stories .v .play:hover .icon{background:#5533eb}
-.pg-alumni .al-stories .v .ext .art{position:absolute;inset:0;min-height:0}
-.pg-alumni .al-stories .v .ext .lbl{position:absolute;left:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:rgba(11,13,20,.78);font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
-.pg-alumni .al-stories .v .ext:hover .lbl{background:#5533eb}
-.pg-alumni .al-stories .v .play:focus-visible,.pg-alumni .al-stories .v .ext:focus-visible{outline:2px solid #5533eb;outline-offset:-2px}
-@media(max-width:640px){.pg-alumni .al-stories .v{flex:0 0 82%}}
+/* Watch & listen: videos and podcasts under the articles. */
+.pg-alumni .al-watch{margin-top:64px;padding-top:44px;border-top:1px solid rgba(255,255,255,.08)}
+html body .pg-alumni .al-watch .al-watch-h{color:#fff;font-size:clamp(22px,2.4vw,30px)!important;margin:0 0 22px}
+.pg-alumni .al-watch-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pg-alumni .al-watch-card{min-width:0}
+.pg-alumni .al-watch-card .frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#151826;border:1px solid rgba(255,255,255,.08)}
+.pg-alumni .al-watch-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pg-alumni .al-watch-card .play,.pg-alumni .al-watch-card .ext{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fff;text-decoration:none}
+.pg-alumni .al-watch-card .play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.pg-alumni .al-watch-card .play:hover img{transform:scale(1.03)}
+.pg-alumni .al-watch-card .icon{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(11,13,20,.72);backdrop-filter:blur(4px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pg-alumni .al-watch-card .icon::after{content:'';position:absolute;left:25px;top:20px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.pg-alumni .al-watch-card .play:hover .icon{background:#5533eb}
+.pg-alumni .al-watch-card .ext .art{position:absolute;inset:0;min-height:0}
+.pg-alumni .al-watch-card .ext .lbl{position:absolute;left:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:rgba(11,13,20,.78);font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
+.pg-alumni .al-watch-card .ext:hover .lbl{background:#5533eb}
+.pg-alumni .al-watch-card .play:focus-visible,.pg-alumni .al-watch-card .ext:focus-visible{outline:2px solid #8fe9ff;outline-offset:-2px}
+.pg-alumni .al-watch-card b{display:block;margin-top:14px;font-size:16px;font-weight:600;line-height:1.3;color:#fff}
+.pg-alumni .al-watch-card span:not(.icon):not(.art):not(.lbl){display:block;margin-top:4px;font-size:13px;color:#8d94b3}
+@media(max-width:900px){.pg-alumni .al-watch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .pg-alumni .al-watch-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:14px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .pg-alumni .al-watch-grid::-webkit-scrollbar{display:none}
+  .pg-alumni .al-watch-card{flex:0 0 82%;scroll-snap-align:start}
+}
+
+/* Impact stories: a YouTube or LinkedIn video in a tall story card. A YouTube one shows its
+   picture and plays in place; a LinkedIn one opens in a new tab. */
+.pg-alumni .al-stories .v .frame .play,.pg-alumni .al-stories .v .frame .ext{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;color:#fff;text-decoration:none}
+/* YouTube preview pictures carry black bars above and below the picture; the taller box crops them off. */
+.pg-alumni .al-stories .v .frame .play img{position:absolute;left:0;top:-16.7%;display:block;width:100%;height:133.4%;object-fit:cover;transition:transform .4s ease}
+.pg-alumni .al-stories .v .frame .play:hover img{transform:scale(1.03)}
+.pg-alumni .al-stories .v .frame .icon{position:absolute;left:50%;top:50%;display:block;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(11,13,20,.72);backdrop-filter:blur(4px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pg-alumni .al-stories .v .frame .icon::after{content:'';position:absolute;left:25px;top:20px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.pg-alumni .al-stories .v .frame .play:hover .icon{background:#5533eb}
+.pg-alumni .al-stories .v .frame .ext .art{position:absolute;inset:0;display:block;min-height:0;margin:0}
+.pg-alumni .al-stories .v .frame .ext .lbl{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;background:rgba(11,13,20,.78);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;backdrop-filter:blur(4px)}
+.pg-alumni .al-stories .v .frame .ext:hover .lbl{background:#5533eb}
+.pg-alumni .al-stories .v .frame .play:focus-visible,.pg-alumni .al-stories .v .frame .ext:focus-visible{outline:2px solid #5533eb;outline-offset:-2px}
 @media(max-width:640px){
   .pg-alumni .al-blog .al-actions{flex-direction:column;align-items:stretch;max-width:360px;margin-left:auto;margin-right:auto}
   .pg-alumni .al-blog .al-actions .btn{justify-content:center}
