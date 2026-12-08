@@ -269,3 +269,300 @@ html body .pg-africa .fac .grid.grid > .p {
   position: relative;
   top: auto;
 }
+
+/* ---------- The alumni globe (as on Ascend, in this page's greens) ---------- */
+.pg-africa .al-map {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0 72px;
+  background: radial-gradient(120% 100% at 50% 50%, #0d2616 0%, #07140c 55%, #030805 100%);
+  color: #fff;
+}
+.pg-africa .al-map .almap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 48px;
+  align-items: center;
+}
+.pg-africa .al-map .almap-eb {
+  color: #fff;
+  font-weight: 500;
+}
+.pg-africa .al-map h2 {
+  margin: 14px 0 0;
+  color: #fff;
+  font-family: var(--fd);
+  font-size: clamp(36px, 4.6vw, 64px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.pg-africa .al-map h2 em {
+  font-style: normal;
+}
+.pg-africa .al-map .almap-lede {
+  max-width: 34em;
+  margin-top: 18px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: #b9cbb3;
+}
+.pg-africa .al-map .almap-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+.pg-africa .al-map .almap-stats b {
+  display: block;
+  color: #fff;
+  font-family: var(--fd);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.pg-africa .al-map .almap-stats span {
+  display: block;
+  margin-top: 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #aabfa4;
+}
+.pg-africa .al-map .hubs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 30px;
+}
+.pg-africa .al-map .hubs button {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4efe0;
+  font: 500 13px/1.3 var(--fb);
+  cursor: pointer;
+}
+.pg-africa .al-map .hubs button:hover,
+.pg-africa .al-map .hubs button.on {
+  background: #fff;
+  color: #0b1710;
+}
+.pg-africa .al-map .almap-stage {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.pg-africa .al-map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.pg-africa .al-map .tip {
+  position: absolute;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b1710;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -130%);
+  transition: opacity 0.2s;
+}
+.pg-africa .al-map .tip b {
+  display: block;
+  font-size: 14px;
+}
+.pg-africa .al-map .almap-hint {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #8ea788;
+}
+@media (max-width: 900px) {
+  .pg-africa .al-map {
+    padding: 64px 0 48px;
+  }
+  .pg-africa .al-map .almap-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .pg-africa .al-map .almap-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+}
+
+/* ---------- Notable alumni (as on Ascend, in this page's greens) ---------- */
+.pg-africa .notable {
+  background: #fffdf6;
+}
+.pg-africa .notable .head {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.pg-africa .notable .head .lede {
+  max-width: 640px !important; /* over the heading row's inline width */
+}
+.pg-africa .notable .na {
+  position: relative;
+}
+.pg-africa .notable .na-arrows {
+  position: absolute;
+  top: -84px;
+  right: 0;
+  display: flex;
+  gap: 12px;
+}
+.pg-africa .notable .na-arrows button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pg-africa .notable .na-arrows button:disabled {
+  border-color: var(--line);
+  color: var(--mute);
+  cursor: default;
+  opacity: 0.6;
+}
+.pg-africa .notable .na-arrows svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pg-africa .notable .na-row {
+  display: flex;
+  gap: 20px;
+  margin: 0 -4px;
+  padding: 8px 4px 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scrollbar-width: none;
+}
+.pg-africa .notable .na-row::-webkit-scrollbar {
+  display: none;
+}
+.pg-africa .notable .na-card {
+  display: flex;
+  flex: 0 0 calc((100% - 40px) / 3.3);
+  flex-direction: column;
+  min-width: 280px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  scroll-snap-align: start;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.pg-africa .notable .na-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(20, 20, 19, 0.08);
+}
+.pg-africa .notable .na-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0b1710;
+}
+.pg-africa .notable .na-photo .na-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.pg-africa .notable .na-year {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(11, 23, 16, 0.85);
+  color: #fff;
+  font: 600 13px/1.2 var(--fd);
+  letter-spacing: 0.04em;
+}
+.pg-africa .notable .na-quote {
+  flex: 1;
+  margin: 0;
+  padding: 24px 26px 22px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+.pg-africa .notable .na-who {
+  padding: 20px 26px 24px;
+  border-top: 1px solid var(--line);
+}
+.pg-africa .notable .na-who b {
+  display: block;
+  color: var(--ink);
+  font-family: var(--fd);
+  font-size: 18px;
+  font-weight: 600;
+}
+.pg-africa .notable .na-who span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pg-africa .notable .na-progress {
+  width: min(380px, 40%);
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.pg-africa .notable .na-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--grad);
+  transition: width 0.2s;
+}
+@media (max-width: 640px) {
+  .pg-africa .notable .na-arrows {
+    display: none;
+  }
+  .pg-africa .notable .na-card {
+    flex-basis: 82%;
+    min-width: 0;
+  }
+  .pg-africa .notable .na-progress {
+    width: 60%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-africa .notable .na-card {
+    transition: none;
+  }
+  .pg-africa .notable .na-card:hover {
+    transform: none;
+  }
+}
