@@ -17,10 +17,9 @@ function page(env: Env, data: any) {
     card = document.getElementById("nwcard"),
     q = document.getElementById("nwq"),
     ff = document.getElementById("ff"),
-    cnt = document.getElementById("nwcount"),
     selF = "",
     cur = 0;
-  if (!rows || !card || !q || !ff || !cnt || !P.length) return;
+  if (!rows || !card || !q || !ff || !P.length) return;
   function ini(n) {
     return esc(n.split(" ").slice(0, 2).map(function (w) { return w[0] || ""; }).join("").toUpperCase());
   }
@@ -48,7 +47,6 @@ function page(env: Env, data: any) {
             '<i class="dash"></i></span></div><div class="t">' + esc(p.organisation) + '</div><div class="r">' + esc(p.title) + '</div><div class="fl">' + esc(p.fields.join(", ")) + "</div></div>";
         }).join("")
       : '<div class="empty">' + esc(data.emptyText) + "</div>";
-    cnt.textContent = list.length + " of " + P.length + " people" + (selF ? " · " + selF : "");
     [].slice.call(rows.children).forEach(function (r) {
       function pick() {
         cur = +r.getAttribute("data-i");

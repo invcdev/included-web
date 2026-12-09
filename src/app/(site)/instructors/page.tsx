@@ -131,9 +131,6 @@ export default async function InstructorsPage() {
                 </div>
                 <div id="nwrows" dangerouslySetInnerHTML={{ __html: rowsHtml(people) }} />
               </div>
-              <div className="count" id="nwcount">
-                {people.length} of {people.length} people
-              </div>
             </div>
             <div className="card" id="nwcard" dangerouslySetInnerHTML={{ __html: people[0] ? cardHtml(people[0]) : "" }} />
           </div>
