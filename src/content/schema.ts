@@ -278,7 +278,6 @@ export const alumniGlobeSchema = z.object({
   heading: z.string().describe("Put the part to emphasise in *stars*."),
   lede: z.string(),
   stats: z.array(statSchema),
-  hint: z.string().describe("Under the globe, e.g. Drag to spin · hover a city."),
 });
 
 /** Ascend page: a carousel of the Alumni page's Fellows (their photo, year, quote, name and role). */
@@ -399,7 +398,6 @@ export const faqSchema = z.object({
 });
 
 export const finalCtaSchema = z.object({
-  eyebrow: z.string(),
   heading: z.string(),
   body: z.string(),
   cta: linkSchema,

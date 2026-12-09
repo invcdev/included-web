@@ -51,7 +51,7 @@ export const saveTheDateDefaults: Content = {
     footer: "Included VC · included.vc",
     event: {
       title: "Ascend by Included VC — enrolment opens",
-      date: "2026-12-01",
+      date: "2027-01-30",
       time: "12:00",
       durationMinutes: 30,
       location: "https://included.vc",

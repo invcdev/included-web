@@ -910,7 +910,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   alumniGlobe: {
     eyebrow: "Where our alumni are",
-    heading: "The Included VC mafia is in every corner of the world.",
+    heading: "The #IncludedVCMafia is in every corner of the world.",
     lede: "Our Fellows and alumni are building across more than 40 countries.",
     stats: [
       { value: "40+", label: "Countries" },
@@ -918,7 +918,6 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
       { value: "55k+", label: "Community" },
       { value: "85%", label: "In investment" },
     ],
-    hint: "Drag to spin \u00b7 hover a city",
   },
 
   notableAlumni: {
@@ -1054,9 +1053,8 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
   },
 
   finalCta: {
-    eyebrow: "Ascend by Included VC",
     heading: "Start the year in the room.",
-    body: "Late January 2027, 16:00 UK time. Fourteen live weeks follow. About ten minutes to enrol. Enrolment closes shortly before the first session.",
+    body: "About ten minutes to enrol. Enrolment closes shortly before the first session.",
     cta: ENROL,
   },
 

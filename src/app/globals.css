@@ -224,3 +224,10 @@ main .fl .stage {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The closing "Ready to ascend?" band on the site pages: the date line sits right under the
+   heading (the line between them was removed), so it keeps a little space from it
+   (written to outrank each page's own .pg-<page> .door.cta2 .cdate rule). */
+[class^="pg-"] .door.cta2 h2 + .cdate {
+  margin-top: 20px;
+}

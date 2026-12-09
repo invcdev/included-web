@@ -25,9 +25,7 @@ const popupVariant = z.object({
 
 export const sharedSchemas = {
   siteClosing: z.object({
-    small: z.string(),
     heading: z.string(),
-    sub: z.string(),
     date: z.string(),
     cta: linkSchema,
   }),
@@ -45,9 +43,7 @@ export const sharedSchemas = {
 
 export const sharedDefaults: { [K in keyof typeof sharedSchemas]: z.infer<(typeof sharedSchemas)[K]> } = {
   siteClosing: {
-    small: "Ascend by Included VC",
     heading: "Ready to ascend?",
-    sub: "Join a fourteen-week programme taught by instructors with credible investing careers in venture capital.",
     date: "Programme starts in late January 2027. Applications close shortly before the first session.",
     cta: { label: "Apply now", href: APPLY_URL },
   },

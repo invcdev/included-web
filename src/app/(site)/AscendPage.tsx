@@ -969,7 +969,6 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                     <canvas id="globe2" aria-label="A globe of where Included VC alumni are" role="img" />
                     <div className="tip" id="gtip" />
                   </div>
-                  <div className="almap-hint">{c.alumniGlobe.hint}</div>
                 </div>
               </div>
             </div>

@@ -292,7 +292,7 @@ html body .pg-home .fac .grid.grid > .p {
   margin: 14px 0 0;
   color: #fff;
   font-family: var(--fd);
-  font-size: clamp(36px, 4.6vw, 64px);
+  font-size: clamp(36px, 4.2vw, 58px); /* small enough for #IncludedVCMafia to fit its column */
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.035em;
@@ -379,14 +379,6 @@ html body .pg-home .fac .grid.grid > .p {
 .pg-home .al-map .tip b {
   display: block;
   font-size: 14px;
-}
-.pg-home .al-map .almap-hint {
-  margin-top: 12px;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-align: center;
-  text-transform: uppercase;
-  color: #7f88ad;
 }
 @media (max-width: 900px) {
   .pg-home .al-map {

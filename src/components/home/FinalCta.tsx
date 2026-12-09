@@ -13,7 +13,6 @@ export function FinalCta({ content: c }: { content: SiteContent["finalCta"] }) {
     <section id="final" className={styles.final} aria-labelledby="final-heading">
       <StarSky density={0.6} />
       <div className={`container ${styles.inner}`}>
-        <p className={styles.eyebrow}>{c.eyebrow}</p>
         <h2 id="final-heading" className={styles.heading}>
           {c.heading.replace(/\*/g, "")}
         </h2>

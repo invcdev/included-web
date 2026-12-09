@@ -9,13 +9,9 @@ export function SiteClosing({ content: c }: { content: Content }) {
   return (
     <section className="door cta2">
       <div className="wrap">
-        <small>{c.small}</small>
         <h2>
           <Txt text={c.heading} />
         </h2>
-        <p className="csub">
-          <Txt text={c.sub} />
-        </p>
         <p className="cdate">
           <Txt text={c.date} />
         </p>
