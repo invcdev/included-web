@@ -5,8 +5,8 @@ import type { SiteContent } from "@/content/schema";
 import styles from "./TuesdaySlot.module.css";
 
 /*
- * "Your Tuesdays" panel. The heading, the pill and the centre of the orbit
- * all show the session in the visitor's own time zone.
+ * "Your Tuesdays" panel. The heading (for screen readers) and the centre of
+ * the orbit show the session in the visitor's own time zone.
  *
  * Times are worked out from the first session (Tuesday 5 January 2027,
  * 16:00-18:30 UK time) for each city and for the visitor's own time zone,
@@ -415,7 +415,7 @@ export function TuesdaySlot({
         <div ref={panelRef} className={styles.panel}>
           <div className={styles.glow} aria-hidden="true" />
 
-          {/* The animation alone, centred, with the visitor's time under it. The heading is for screen readers. */}
+          {/* The animation alone, centred. The heading is for screen readers. */}
           <h2 id="tuesdays-heading" className="sr-only">
             {c.headingPrefix} {yourStart} to {yourEnd}.
           </h2>
@@ -504,15 +504,6 @@ export function TuesdaySlot({
               })}
             </ul>
           </div>
-
-          <p className={styles.pill}>
-            <span className={styles.pillDot} aria-hidden="true" />
-            <span>{c.pillLabel}</span>
-            <strong className={styles.pillTime}>
-              {yourStart} to {yourEnd}
-            </strong>
-            <span className={styles.pillZone}>{tz}</span>
-          </p>
         </div>
       </div>
     </section>

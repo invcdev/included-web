@@ -6,7 +6,7 @@
 .panel {
   position: relative;
   overflow: hidden;
-  /* One centred column: the orbit, then the visitor's time. */
+  /* One centred column: the orbit. */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -31,40 +31,6 @@
 
 
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 41.5px;
-  margin-top: 20px;
-  padding: 0 16.5px 0 15px;
-  border: 1px solid #386e7b;
-  border-radius: 999px;
-  background: #182836;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: #fff;
-  white-space: nowrap;
-}
-
-.pillDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--lime);
-}
-
-.pillTime {
-  margin-left: 5.5px;
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-
-.pillZone {
-  margin-left: 9.5px;
-  font-weight: 400;
-  color: #bbc0c8;
-}
 
 
 /* ---------- Visual stage (545 x 440 at full size; scales with its width) ---------- */
@@ -313,13 +279,5 @@
   }
   .stage {
     --t: 1.35;
-  }
-  .pill {
-    flex-wrap: wrap;
-    height: auto;
-    min-height: 41.5px;
-    padding: 8px 16px;
-    row-gap: 2px;
-    white-space: normal;
   }
 }

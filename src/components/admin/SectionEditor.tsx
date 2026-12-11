@@ -74,7 +74,6 @@ const LABELS: Record<string, string> = {
   glance: "At a glance",
   glanceTitle: "At a glance title",
   headingPrefix: "Heading start",
-  pillLabel: "Pill label",
   priceSuffix: "After the price",
   admit: "Ticket top line",
   afterIntroducing: "After “Introducing Ascend”",

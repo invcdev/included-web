@@ -36,8 +36,6 @@ export const headerSchema = z.object({
 
 /** The opening of the landing page: a door of light that opens onto the world. */
 export const openDoorSchema = z.object({
-  brand: z.string().describe("The word at the top left, e.g. ASCEND."),
-  brandSub: z.string().describe("The smaller words beside it (hidden on phones)."),
   replayLabel: z.string().describe("The button that plays the door opening again."),
   eyebrow: z.string(),
   messages: z
@@ -205,7 +203,6 @@ export const tuesdaysSchema = z.object({
   headingPrefix: z
     .string()
     .describe('The section\'s heading for screen readers, before the visitor\'s local time, e.g. "Your Tuesdays:" 5 PM to 7:30 PM.'),
-  pillLabel: z.string().describe("In the pill under the orbit, before the visitor's local time, e.g. Your Tuesday:"),
   sphereLabel: z.string().describe("Above the time in the centre of the orbit, which shows the visitor's own time, e.g. Your time."),
   sphereTime: z.string().describe("Shown in the centre only if the visitor's time can't be worked out, e.g. 16:00–18:30."),
   sphereNote: z.string().describe("Under the time; the visitor's city is added in front, e.g. Lagos · every Tuesday."),

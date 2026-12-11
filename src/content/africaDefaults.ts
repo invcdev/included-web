@@ -39,7 +39,6 @@ export function africaDefaults(home: Home): Africa {
     },
     africaOpenDoor: {
       ...home.openDoor,
-      brand: "ASCEND AFRICA",
       eyebrow: "Ascend Africa: the Global Investment Academy by Included VC",
       messages: [
         {

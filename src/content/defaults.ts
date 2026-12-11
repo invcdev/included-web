@@ -656,8 +656,6 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
   },
 
   openDoor: {
-    brand: "ASCEND",
-    brandSub: "by Included VC",
     replayLabel: "Replay the opening",
     eyebrow: "The Global Investment Academy by Included VC",
     messages: [
@@ -870,7 +868,6 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
 
   tuesdays: {
     headingPrefix: "Your Tuesdays:",
-    pillLabel: "Your Tuesday:",
     sphereLabel: "Your time",
     sphereTime: "16:00\u201318:30",
     sphereNote: "every Tuesday",

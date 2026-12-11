@@ -195,11 +195,6 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
           <section className="dh" id="dhero" aria-labelledby="dh-heading">
             <canvas id="dhcv" aria-hidden="true" />
             <div className="dh-wrap">
-              <div className="dh-top">
-                <div className="dh-brand">
-                  {door.brand} <span>{door.brandSub}</span>
-                </div>
-              </div>
               {/* The headline, with the button right under it */}
               <div className="dh-main">
                 <div className="dh-beats" id="dhbeats">
