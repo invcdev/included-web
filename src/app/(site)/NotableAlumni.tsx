@@ -3,7 +3,8 @@
 /* eslint-disable @next/next/no-img-element -- photos may be Cloudinary or /public */
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type NotableCard = { name: string; role: string; year: string; quote: string; photo: string };
+/** company: shown above \u201cAlumni\u201d; empty for Fellows with no company. */
+export type NotableCard = { name: string; company: string; year: string; quote: string; photo: string };
 
 /**
  * "Notable alumni" on the Ascend page: the Alumni page's Fellows as a row of
@@ -70,7 +71,10 @@ export function NotableAlumni({ cards }: { cards: NotableCard[] }) {
             <blockquote className="na-quote">{c.quote}</blockquote>
             <div className="na-who">
               <b>{c.name}</b>
-              <span>{c.role}</span>
+              {/* The company, then "Alumni" under it. With no company, "Alumni" then a blank line, so every card's footer lines up. */}
+              {c.company && <span>{c.company}</span>}
+              <span>Alumni</span>
+              {!c.company && <span aria-hidden="true">{"\u00a0"}</span>}
             </div>
           </article>
         ))}
