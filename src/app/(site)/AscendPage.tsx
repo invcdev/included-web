@@ -38,6 +38,21 @@ function sized(url: string, width: number) {
 /** A two-tone heading: the part in *stars* is the lighter, slanted half. */
 const H = ({ text }: { text: string }) => <Txt text={text} emTag="em" emClass="" />;
 
+/**
+ * The company in a Fellow's title, for cards that show the company then "Alumni":
+ * "Analyst @ Pale Blue Dot" -> "Pale Blue Dot", "Investor - Beacon Capital" -> "Beacon Capital",
+ * "Managing Director ForsVC" -> "ForsVC", "Included VC Alumni" -> "" (no company).
+ */
+function companyOf(role: string) {
+  const r = role.trim();
+  if (!r || /^included\s*vc\s+alumni$/i.test(r)) return "";
+  if (r.includes("@")) return r.slice(r.lastIndexOf("@") + 1).trim();
+  if (r.includes(" - ")) return r.slice(r.lastIndexOf(" - ") + 3).trim();
+  return r
+    .replace(/^(managing director|managing partner|general partner|venture partner|partner|principal|director|analyst|investor|associate|investment (?:associate|manager|lead))\s+/i, "")
+    .trim();
+}
+
 /** The heading row most sections open with: heading on the left, intro on the right. */
 function Head({
   eyebrow,
@@ -150,7 +165,7 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
   const globeData = { hubs: c.alumniMap.hubs.map((h) => [h.city, h.lat, h.lng, h.country]), green: A };
   const notableCards: NotableCard[] = c.alumniFellows.fellows.map((f) => ({
     name: f.name,
-    role: f.role,
+    company: companyOf(f.role),
     year: f.year,
     quote: `\u201c${f.quote}\u201d`,
     photo: sized(f.photo.url, 400),
