@@ -77,12 +77,11 @@ export const investorDefaults: Content = {
       logo("g_eif", "European Investment Fund", 86, 46),
       logo("g_hsbc", "HSBC", 14, 56),
       logo("g_mangrove", "Mangrove Capital Partners", 28, 84),
-      logo("g_mouro", "Mouro Capital", 74, 80),
       logo("g_notion", "Notion Capital", 50, 8),
       logo("g_seedcamp", "Seedcamp", 60, 92),
       logo("g_wilson", "Wilson Sonsini", 8, 40),
     ],
-    caption: "Meet the nine [and the 55,000 people they opened the door for](/alumni)",
+    caption: "Meet the eight [and the 55,000 people they opened the door for](/alumni)",
   },
   investorEcosystem: {
     eyebrow: "The ecosystem",

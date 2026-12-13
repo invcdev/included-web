@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { imageSchema, linkSchema } from "../blocks";
 import { img } from "./img";
-import { orbSchema, partnerLogos } from "./parts";
+import { ASCEND_PARTNER_KEYS, orbSchema, partnerLogos } from "./parts";
 import { pageMetaSchema } from "./shared";
 
 export const aboutSchemas = {
@@ -264,11 +264,7 @@ export const aboutDefaults: Content = {
     lede: "Ascend’s teaching, faculty and platform are funded by partners of Included VC. Why would they? Because Included VC exists to change who gets to invest, and they have backed that since 2019.",
     globalLabel: { title: "Global partners", heading: "The funds changing *who gets to invest.*" },
     africaLabel: { title: "Africa partners", heading: "Building the continent’s *investment industry.*" },
-    logos: partnerLogos([
-      "g_creandum", "g_daphni", "g_eif", "g_hsbc", "g_mangrove", "g_mouro", "g_notion", "g_seedcamp", "g_wilson",
-      "a_undp", "a_timbuktoo", "a_german", "a_giz", "a_sais", "a_fsd", "a_aban", "a_ahl", "a_aruwa", "a_atg",
-      "a_enza", "a_launch", "a_jedar", "a_madica", "a_next176", "a_persistent", "a_sabou",
-    ]).map((l) => (l.name === "Mangrove Capital Partners" ? { ...l, scale: 1.8 } : l)),
+    logos: partnerLogos(ASCEND_PARTNER_KEYS),
   },
   aboutPress: {
     eyebrow: "As featured in",

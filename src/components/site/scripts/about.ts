@@ -56,17 +56,24 @@ function ascendOrb(opts){
   ctx.globalAlpha=1;
   var gi=0,ai=0,gTotal=D.filter(function(d){return d.g==='global'}).length,aTotal=N-gTotal;
   var cols=SMALL?(mob?6:Math.max(8,Math.floor(W/150))):(mob?2:4),gap=(SMALL?(mob?Math.min(62,W*.16):Math.min(140,(W-80)/Math.max(8,Math.floor(W/150)))):(mob?Math.min(96,W*.25):Math.min(190,W*.11)))*1.06,leftX=mob?W*.26:W*.25,rightX=mob?W*.74:W*.75,topG=mob?cy-152:cy-130*.72,topA=topG,RG=gap*.62;
+  var colsG=cols,colsA=cols,TS=.82;
   if(SMALL){var rows=Math.ceil(N/cols);RG=Math.min(gap*.62,(H-140)/Math.max(1,rows-1));topG=cy-((rows-1)*RG)/2;}
-  else if(mob){var mr=Math.max(Math.ceil(gTotal/cols),Math.ceil(aTotal/cols));topG=topA=Math.max(118,cy-152);RG=Math.min(RG,(H-topG-26)/Math.max(1,mr-1));}
-  else{var mr2=Math.max(Math.ceil(gTotal/cols),Math.ceil(aTotal/cols));RG=Math.min(gap*.78,(H-230)/Math.max(1,mr2-1));topG=topA=Math.max(118,(H-(mr2-1)*RG)/2);}
+  else{/* two groups side by side: each gets columns in proportion to its number of logos, so neither runs long; logos shrink a little only if space is tight */
+   var ws=chips.map(function(c){var im=c.querySelector('img');return Math.max(c.offsetWidth,im?im.offsetWidth:0)}).sort(function(a,b){return a-b}),cw=ws.length?ws[Math.floor(ws.length*.9)]:100,chh=chips[0]?chips[0].offsetHeight:60,K=mob?4:Math.max(5,Math.min(7,Math.floor((W-80)/(cw*.84))));
+   colsG=Math.max(2,Math.min(K-2,Math.floor(K*gTotal/Math.max(1,N))));colsA=Math.max(2,K-colsG);
+   gap=Math.min(mob?102:220,(W-(mob?24:80))/(colsG+colsA+(mob?.6:.8)));var gut=gap*(mob?.6:.8),st=(W-(colsG+colsA)*gap-gut)/2;leftX=st+colsG*gap/2;rightX=st+colsG*gap+gut+colsA*gap/2;
+   var mr=Math.max(Math.ceil(gTotal/colsG),Math.ceil(aTotal/colsA));
+   if(mob){topG=topA=Math.max(118,cy-152);RG=Math.min(gap*.62,(H-topG-26)/Math.max(1,mr-1));}
+   else{RG=Math.min(gap*.78,(H-230)/Math.max(1,mr-1));topG=topA=Math.max(118,(H-(mr-1)*RG)/2);}
+   TS=Math.min(.82,.9*gap/cw,.9*RG/chh);}
   var e=ease(p);
   chips.forEach(function(c,i){var d=D[i],q=pts[i];var ca=Math.cos(rot),sa=Math.sin(rot);var x=q.x*ca-q.z*sa,z=q.x*sa+q.z*ca;var ox=cx+x*RX*1.02,oy=cy+q.y*RY*1.08,os=.55+.45*(z+1)/2;var tx,ty;
    if(SMALL){var sp=gridPos(gi++,N,cx,cols,topG,gap,RG);tx=sp[0];ty=sp[1];}
-   else if(d.g==='global'){var gp=gridPos(gi++,gTotal,leftX,cols,topG,gap,RG);tx=gp[0];ty=gp[1];}
-   else{var ap=gridPos(ai++,aTotal,rightX,cols,topA,gap,RG);tx=ap[0];ty=ap[1];}
-   var X=ox+(tx-ox)*e,Y=oy+(ty-oy)*e,S=os+(0.82-os)*e;
+   else if(d.g==='global'){var gp=gridPos(gi++,gTotal,leftX,colsG,topG,gap,RG);tx=gp[0];ty=gp[1];}
+   else{var ap=gridPos(ai++,aTotal,rightX,colsA,topA,gap,RG);tx=ap[0];ty=ap[1];}
+   var X=ox+(tx-ox)*e,Y=oy+(ty-oy)*e,S=os+(TS-os)*e;
    c.style.transform='translate(-50%,-50%) translate('+X+'px,'+Y+'px) scale('+S+')';c.style.zIndex=Math.round(100+z*50*(1-p));c.style.opacity=(p<.5?(.35+.65*(z+1)/2):1);});
-  if(lg&&la&&!SMALL){lg.style.transform='translate(-50%,-50%) translate('+leftX+'px,'+(topG-(mob?72:112*.72))+'px)';la.style.transform='translate(-50%,-50%) translate('+rightX+'px,'+(topA-(mob?72:135*.72))+'px)';lg.classList.toggle('on',p>.46);la.classList.toggle('on',p>.46);}
+  if(lg&&la&&!SMALL){lg.style.transform='translate(-50%,-50%) translate('+Math.max(leftX,Math.max(lg.offsetWidth,lg.scrollWidth)/2+12)+'px,'+(topG-(mob?72:112*.72))+'px)';la.style.transform='translate(-50%,-50%) translate('+Math.min(rightX,W-Math.max(la.offsetWidth,la.scrollWidth)/2-12)+'px,'+(topA-(mob?72:135*.72))+'px)';lg.classList.toggle('on',p>.46);la.classList.toggle('on',p>.46);}
   requestAnimationFrame(frame);}
  function upd(){var r=stage.getBoundingClientRect();if(opts.pass){p=Math.min(1,Math.max(0,(innerHeight*0.55-r.top)/(innerHeight*0.5)));return}var h=Math.max(1,(stage.offsetHeight-pin.offsetHeight)*0.84);p=Math.min(1,Math.max(0,(-r.top)/h));}
  addEventListener('scroll',upd,{passive:true});upd();requestAnimationFrame(frame);}

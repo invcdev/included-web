@@ -8,7 +8,7 @@
  */
 import { ALUMNI_LOGOS } from "@/components/home/alumniData";
 import { FLAGS } from "@/components/home/flagData";
-import { GLOBE_LOGOS } from "@/components/home/globeData";
+import { ASCEND_PARTNER_KEYS, partnerLogos } from "./pages/parts";
 import type { ImageContent, SiteContent } from "./schema";
 import { pageDefaults } from "./pages";
 import { africaDefaults } from "./africaDefaults";
@@ -722,12 +722,11 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
       { id: "global", eyebrow: "Global partners", heading: "The funds changing who gets to invest." },
       { id: "africa", eyebrow: "Africa partners", heading: "Building the continent\u2019s investment industry." },
     ],
-    partners: GLOBE_LOGOS.map((l) => ({
-      slug: l.slug,
-      name: l.name,
-      group: l.group,
-      logo: img(`/partners/${l.slug}-placeholder.png`, l.w, l.h, l.name),
-    })),
+    // The same partners and logo files as the About page (src/content/pages/parts.ts).
+    partners: ASCEND_PARTNER_KEYS.map((slug) => {
+      const [l] = partnerLogos([slug]);
+      return { slug, name: l.name, group: l.group, logo: l.logo };
+    }),
   },
 
   founderLetter: {
