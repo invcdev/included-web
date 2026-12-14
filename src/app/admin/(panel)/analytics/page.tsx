@@ -4,6 +4,7 @@ import { isDatabaseConfigured } from "@/lib/mongodb";
 import { CALENDAR_TARGETS, TARGET_LABELS, TRACKED, analyticsEnv, getSummary, type AnalyticsSummary } from "@/lib/analytics";
 import styles from "../../admin.module.css";
 import a from "./analytics.module.css";
+import { FLAG_CODES } from "./flagCodes";
 
 export const instant = false;
 
@@ -219,7 +220,17 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
               <tbody>
                 {s.countries.map((c) => (
                   <tr key={c.country}>
-                    <th scope="row">{countryName(c.country)}</th>
+                    <th scope="row">
+                      <span className={a.country}>
+                        {FLAG_CODES.has(c.country.toLowerCase()) ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- tiny fixed flag images
+                          <img className={a.flag} src={`/flags/iso/${c.country.toLowerCase()}.png`} alt="" width={24} height={18} />
+                        ) : (
+                          <span className={a.flag} aria-hidden="true" />
+                        )}
+                        {countryName(c.country)}
+                      </span>
+                    </th>
                     <td className={a.barCol}>
                       <span className={a.share} style={{ width: `${(c.visitors / maxCountry) * 100}%` }} />
                     </td>

@@ -135,6 +135,20 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.country {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.flag {
+  flex: none;
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(21, 22, 27, 0.1);
+  background: var(--wash);
+  object-fit: cover;
+}
 .muted {
   color: var(--faint);
 }
