@@ -2,6 +2,9 @@
 
 import { useEffect } from "react";
 
+/** When this page load last reported a view (development mounts the page twice). */
+let lastView = 0;
+
 /**
  * Reports a view of this page, and clicks on anything marked data-track="…",
  * to the site's own analytics (no cookies; see src/lib/analytics.ts).
@@ -18,7 +21,8 @@ export function Tracker({ path }: { path: string }) {
       }
       fetch("/api/track", { method: "POST", body, keepalive: true }).catch(() => {});
     };
-    send({ type: "view" });
+    if (Date.now() - lastView > 2000) send({ type: "view" });
+    lastView = Date.now();
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest?.("[data-track]");
       const target = el?.getAttribute("data-track");

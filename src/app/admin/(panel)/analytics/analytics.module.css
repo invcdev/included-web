@@ -17,6 +17,9 @@
 .page a {
   color: var(--ink);
 }
+.envNote {
+  color: var(--red);
+}
 .ranges {
   display: inline-flex;
   padding: 3px;

@@ -7,6 +7,10 @@
  * person gets a new code each day and codes can't be traced back. Unique
  * visitors are therefore counted once per day. Events are deleted after about
  * 13 months.
+ *
+ * Each event is labelled with where it happened (production, preview or
+ * development), and the admin only counts its own, so test visits on a preview
+ * or a developer's computer never mix with the live site's numbers.
  */
 import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
@@ -40,7 +44,12 @@ export const eventSchema = z.discriminatedUnion("type", [
 ]);
 export type TrackEvent = z.infer<typeof eventSchema>;
 
+/** Where this copy of the site runs: "production" (the live site), "preview" or "development". */
+export const analyticsEnv = () => process.env.VERCEL_ENV || "development";
+
 export type AnalyticsEvent = {
+  /** See analyticsEnv. */
+  env: string;
   path: TrackedPath;
   type: "view" | "click";
   target?: string;
@@ -85,6 +94,7 @@ export async function recordEvent(event: TrackEvent, headers: Headers): Promise<
     .slice(0, 22);
 
   const doc: AnalyticsEvent = {
+    env: analyticsEnv(),
     path: event.path,
     type: event.type,
     ...(target ? { target } : {}),
@@ -111,7 +121,7 @@ export type AnalyticsSummary = {
 
 /** Totals for one page from a UK day (YYYY-MM-DD) onwards, or ever. */
 export async function getSummary(path: TrackedPath, sinceDay: string | null): Promise<AnalyticsSummary> {
-  const match: Record<string, unknown> = { path };
+  const match: Record<string, unknown> = { path, env: analyticsEnv() };
   if (sinceDay) match.day = { $gte: sinceDay };
   const visitorDay = { d: "$day", v: "$visitor" };
   const [r] = await (await getDb())

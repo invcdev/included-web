@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session";
 import { isDatabaseConfigured } from "@/lib/mongodb";
-import { CALENDAR_TARGETS, TARGET_LABELS, TRACKED, getSummary, type AnalyticsSummary } from "@/lib/analytics";
+import { CALENDAR_TARGETS, TARGET_LABELS, TRACKED, analyticsEnv, getSummary, type AnalyticsSummary } from "@/lib/analytics";
 import styles from "../../admin.module.css";
 import a from "./analytics.module.css";
 
@@ -112,6 +112,9 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
       <div className={a.toolbar}>
         <p className={a.page}>
           Page: <a href={path} target="_blank" rel="noopener noreferrer">{path}</a>
+          {analyticsEnv() !== "production" && (
+            <span className={a.envNote}> · visits to this {analyticsEnv()} copy only, not the live site</span>
+          )}
         </p>
         <nav className={a.ranges} aria-label="Period">
           {RANGES.map((r) => (
