@@ -69,21 +69,21 @@ export function CalendarButtons({ links }: { links: Links }) {
   const cls = (k: string) => `${styles.btn} ${suggested === k ? styles.suggested : ""}`;
   return (
     <div className={styles.grid}>
-      <a className={cls("google")} href={links.google} target="_blank" rel="noopener">
+      <a className={cls("google")} href={links.google} target="_blank" rel="noopener" data-track="google">
         <img className={styles.logo} src="/site/calendar/google-calendar.svg" width={20} height={20} alt="" />
         Google
         {tag("google")}
       </a>
-      <a className={cls("apple")} href={links.apple} download="ascend-launch.ics">
+      <a className={cls("apple")} href={links.apple} download="ascend-launch.ics" data-track="apple">
         <img className={styles.logo} src="/site/calendar/apple.svg" width={20} height={20} alt="" />
         Apple
         {tag("apple")}
       </a>
-      <a className={cls("outlook")} href={links.outlook} target="_blank" rel="noopener">
+      <a className={cls("outlook")} href={links.outlook} target="_blank" rel="noopener" data-track="outlook">
         <img className={styles.logo} src="/site/calendar/outlook.svg" width={20} height={20} alt="" />
         Outlook
       </a>
-      <a className={cls("yahoo")} href={links.yahoo} target="_blank" rel="noopener">
+      <a className={cls("yahoo")} href={links.yahoo} target="_blank" rel="noopener" data-track="yahoo">
         <img className={styles.logo} src="/site/calendar/yahoo.svg" width={20} height={20} alt="" />
         Yahoo
       </a>
