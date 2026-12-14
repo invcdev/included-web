@@ -6,6 +6,7 @@ import { Txt } from "@/components/site/Txt";
 import { pageMetadata } from "@/components/site/pageMetadata";
 import { eventDetails } from "./event";
 import { CalendarButtons, Stars } from "./Interactive";
+import { Tracker } from "./Tracker";
 import styles from "./page.module.css";
 
 /*
@@ -29,10 +30,13 @@ export default async function SaveTheDatePage() {
   return (
     <div className={`${styles.page} ${display.variable} ${body.variable}`}>
       <Stars />
+      {/* Views and clicks for the admin's Analytics page */}
+      <Tracker path="/save-the-date" />
       <main className={styles.wrap} id="main-content">
-        <Link href="/" className={styles.mark}>
-          <span className={styles.dot} aria-hidden="true" />
-          <span>{c.brand}</span>
+        <Link href="/" className={styles.mark} data-track="logo">
+          {/* The white Included VC logo (the page is dark); the brand wording is its description. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small fixed logo */}
+          <img className={styles.brandLogo} src="/site/invc-logo-rev.png" alt={c.brand} width={510} height={148} />
         </Link>
 
         <div className={styles.card}>

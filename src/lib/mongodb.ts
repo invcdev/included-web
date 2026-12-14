@@ -37,6 +37,10 @@ export const COLLECTIONS = {
   users: "admin_users",
   sessions: "admin_sessions",
   loginAttempts: "admin_login_attempts",
+  /** Page views and clicks (see src/lib/analytics.ts). */
+  analyticsEvents: "analytics_events",
+  /** The daily random values that keep analytics visitors anonymous. */
+  analyticsSalts: "analytics_salts",
 } as const;
 
 async function ensureIndexes(db: Db) {
@@ -48,6 +52,10 @@ async function ensureIndexes(db: Db) {
     db.collection(COLLECTIONS.loginAttempts).createIndex({ at: 1 }, { expireAfterSeconds: 15 * 60 }),
     db.collection(COLLECTIONS.loginAttempts).createIndex({ email: 1, at: -1 }),
     db.collection(COLLECTIONS.contentHistory).createIndex({ section: 1, savedAt: -1 }),
+    // Analytics: events are deleted after about 13 months, the daily random values after 3 days.
+    db.collection(COLLECTIONS.analyticsEvents).createIndex({ at: 1 }, { expireAfterSeconds: 400 * 24 * 60 * 60 }),
+    db.collection(COLLECTIONS.analyticsEvents).createIndex({ path: 1, day: 1 }),
+    db.collection(COLLECTIONS.analyticsSalts).createIndex({ at: 1 }, { expireAfterSeconds: 3 * 24 * 60 * 60 }),
   ]);
 }
 

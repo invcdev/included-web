@@ -5,7 +5,7 @@ import { pageMetaSchema } from "./shared";
 export const saveTheDateSchemas = {
   saveTheDateMeta: pageMetaSchema,
   saveTheDate: z.object({
-    brand: z.string().describe("The small name above the card."),
+    brand: z.string().describe("Describes the Included VC logo above the card for screen readers, e.g. Included VC."),
     eyebrow: z.string(),
     heading: z.string(),
     lede: z.string(),
@@ -44,7 +44,7 @@ export const saveTheDateDefaults: Content = {
     brand: "Included VC",
     eyebrow: "Save the date",
     heading: "Ascend enrolment opens",
-    lede: "Fourteen weeks of everything we have learned in seven years. Put the date in your calendar now and we will meet you there.",
+    lede: "Put the date in your calendar now and we will meet you there.",
     whereLabel: "Online",
     ask: "Add it to your calendar",
     note: "Apple and desktop Outlook download a small .ics file. Open it and your calendar does the rest.",

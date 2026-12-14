@@ -55,27 +55,18 @@
   color: inherit;
   text-decoration: none;
 }
-.mark span:last-child {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
+.brandLogo {
+  display: block;
+  width: auto;
+  height: 44px;
 }
-.mark:hover span:last-child {
-  color: var(--ink);
+.mark:hover .brandLogo {
+  opacity: 0.85;
 }
 .mark:focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 4px;
   border-radius: 4px;
-}
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--grad);
 }
 
 .card {
