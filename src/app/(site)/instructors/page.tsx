@@ -19,7 +19,7 @@ type Person = { name: string; title: string; organisation: string; fields: strin
 /**
  * Everyone on the faculty, as table rows: the landing page's Faculty, then the
  * Ascend Africa faculty (skipping anyone already listed, with names in capitals
- * to match). A role "Title · Organisation" is split at the last ·.
+ * to match), in A–Z order by first name. A role "Title · Organisation" is split at the last ·.
  */
 function peopleFrom(faculty: Faculty, africa: Faculty): Person[] {
   const key = (n: string) => n.trim().toLowerCase().replace(/\s+/g, " ");
@@ -28,7 +28,7 @@ function peopleFrom(faculty: Faculty, africa: Faculty): Person[] {
     ...faculty.people,
     ...africa.people.filter((p) => !seen.has(key(p.name))).map((p) => ({ ...p, name: p.name.toUpperCase() })),
   ];
-  return all.map((p) => {
+  const people = all.map((p) => {
     const at = p.role.lastIndexOf("·");
     return {
       name: p.name.trim(),
@@ -39,6 +39,8 @@ function peopleFrom(faculty: Faculty, africa: Faculty): Person[] {
       linkedin: p.linkedin,
     };
   });
+  // A–Z by first name, ignoring capitals and accents.
+  return people.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
 }
 
 /* The table's first state, rendered on the server so search engines see everyone.
