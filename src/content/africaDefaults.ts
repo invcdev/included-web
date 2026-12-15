@@ -95,12 +95,13 @@ export function africaDefaults(home: Home): Africa {
           label: "This page",
           title: "Ascend Africa",
           text: "Everything in Ascend Global, plus six Thursday sessions on African investment markets, taught by the funds shaping them.",
+          link: { label: "Explore Ascend Africa", href: "/ascend-africa" },
         },
         {
           label: "Also open to you",
           title: "Ascend Global",
           text: "The full programme on its own: live Tuesday sessions with the whole cohort, wherever you are in the world.",
-          link: { label: "See Ascend Global", href: "/" },
+          link: { label: "Explore Ascend Global", href: "/" },
         },
       ],
       stats: gmt(home.introducing.stats).map((s) =>

@@ -38,6 +38,18 @@
   color: var(--muted);
 }
 
+/* The tagline's first line (in **…** in the admin): bold, in the ink colour. */
+.tagline strong,
+.tagline b {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .colTitle {
   font-size: 13.75px;
   font-weight: 600;

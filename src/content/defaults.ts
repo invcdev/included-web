@@ -650,7 +650,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
       { label: "Faculty", href: "#faculty" },
       { label: "What you get", href: "#what-you-get" },
       { label: "How to join", href: "#how-to-join" },
-      { label: "FAQs", href: "#faqs" },
+      { label: "FAQs", href: "/faq" },
     ],
     cta: ENROL,
   },
@@ -772,11 +772,13 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
         label: "Track one",
         title: "Ascend Global",
         text: "The full programme: live Tuesday sessions with the whole cohort, wherever you are in the world.",
+        link: { label: "Explore Ascend Global", href: "/" },
       },
       {
         label: "Track two",
         title: "Ascend Africa",
         text: "Everything in Ascend Global, plus six Thursday sessions on African investment markets, taught by the funds shaping them.",
+        link: { label: "Explore Ascend Africa", href: "/ascend-africa" },
       },
     ],
     trackNote: "Everyone learns together on Tuesdays. You choose your track when you enrol, and the fee is the same for both.",
@@ -1057,7 +1059,7 @@ const homeDefaults: Omit<SiteContent, `africa${string}`> = {
   footer: {
     logo: img("/ascend/ascend-logo-placeholder.png", 1037, 226, "Ascend"),
     byline: img("/ascend/by-included-placeholder.png", 277, 65, "by Included VC"),
-    tagline: "Included VC exists to change who gets to invest.",
+    tagline: "**Changing the face of Venture Capital.**\nIncluded VC is disrupting the global venture capital ecosystem by providing individuals from diverse backgrounds access into the world of Venture Capital.",
     columns: footerColumns,
     copyright: "\u00a9 Included VC 2026. All rights reserved.",
     legal: [

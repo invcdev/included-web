@@ -403,7 +403,7 @@ export const finalCtaSchema = z.object({
 export const footerSchema = z.object({
   logo: imageSchema,
   byline: imageSchema,
-  tagline: z.string(),
+  tagline: z.string().describe("Under the logo. Put text in **double stars** for bold; a new line starts a new line."),
   columns: z.array(z.object({ title: z.string(), links: z.array(linkSchema) })),
   copyright: z.string(),
   legal: z.array(linkSchema),

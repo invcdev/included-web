@@ -655,10 +655,6 @@
     477,
     87
   ],
-  "/site/logos/g_seedcamp.png": [
-    560,
-    89
-  ],
   "/site/logos/g_wilson.png": [
     335,
     131
@@ -783,100 +779,16 @@
     200,
     199
   ],
-  "/site/logos/g_awief.png": [
-    342,
-    180
+  "/site/logos/g_mouro.png": [
+    244,
+    49
   ],
-  "/site/logos/g_bfa.png": [
+  "/site/logos/g_esprit.png": [
+    215,
+    63
+  ],
+  "/site/logos/g_seedcamp.png": [
     560,
-    75
-  ],
-  "/site/logos/g_camco.png": [
-    560,
-    148
-  ],
-  "/site/logos/g_craf.png": [
-    560,
-    156
-  ],
-  "/site/logos/g_araf.png": [
-    468,
-    180
-  ],
-  "/site/logos/g_algebra.png": [
-    434,
-    180
-  ],
-  "/site/logos/g_dob.png": [
-    400,
-    82
-  ],
-  "/site/logos/g_e3.png": [
-    212,
-    180
-  ],
-  "/site/logos/g_firstcircle.png": [
-    448,
-    180
-  ],
-  "/site/logos/g_frontend.png": [
-    342,
-    54
-  ],
-  "/site/logos/g_keyo.png": [
-    445,
-    180
-  ],
-  "/site/logos/g_khuwaylid.png": [
-    560,
-    112
-  ],
-  "/site/logos/g_kinjani.png": [
-    324,
-    180
-  ],
-  "/site/logos/g_loftyinc.png": [
-    560,
-    94
-  ],
-  "/site/logos/g_risingtide.png": [
-    299,
-    180
-  ],
-  "/site/logos/g_sahel.png": [
-    560,
-    118
-  ],
-  "/site/logos/g_sayuni.png": [
-    127,
-    36
-  ],
-  "/site/logos/g_trium.png": [
-    144,
-    50
-  ],
-  "/site/logos/g_vestedworld.png": [
-    406,
-    180
-  ],
-  "/site/logos/g_weav.png": [
-    424,
-    98
-  ],
-  "/site/logos/g_acv.png": [
-    392,
-    180
-  ],
-  "/site/logos/g_chui.png": [
-    356,
-    180
-  ],
-  "/site/logos/g_kazana.png": [
-    392,
-    180
-  ],
-  "/site/logos/g_wcap.png": [
-    560,
-    127
+    89
   ]
 }

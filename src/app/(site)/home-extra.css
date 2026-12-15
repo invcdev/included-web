@@ -558,3 +558,65 @@ html body .pg-home .fac .grid.grid > .p {
     transform: none;
   }
 }
+
+/* The two track cards: each links to its page (Ascend Global or Ascend Africa), and the whole card is clickable. */
+html body .pg-home .trk2x .tt .tplink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 16px;
+  padding-bottom: 3px;
+  font: 600 15px/1 var(--font-manrope), system-ui, sans-serif;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+html body .pg-home .trk2x .tp.g .tt .tplink {
+  color: #a99bff;
+}
+html body .pg-home .trk2x .tp.a .tt .tplink {
+  color: var(--lime);
+}
+html body .pg-home .trk2x .tt .tplink::after {
+  content: "\2192";
+  font-size: 1.05em;
+  transition: transform 0.2s ease;
+}
+html body .pg-home .trk2x .tt .tplink:hover {
+  color: #fff;
+}
+html body .pg-home .trk2x .tt .tplink:hover::after {
+  transform: translateX(3px);
+}
+html body .pg-home .trk2x .tp .tt .tplink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+html body .pg-home .trk2x .tp:has(.tplink) {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+html body .pg-home .trk2x .tp:has(.tplink:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+}
+html body .pg-home .trk2x .tp:has(.tplink:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+html body .pg-home .trk2x .tt .tplink:focus-visible {
+  outline: none;
+}
+@media (max-width: 760px) {
+  html body .pg-home .trk2x .tt .tplink {
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .pg-home .trk2x .tp:has(.tplink:hover) {
+    transform: none;
+  }
+}

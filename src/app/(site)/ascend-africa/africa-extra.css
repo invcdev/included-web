@@ -558,3 +558,38 @@ html body .pg-africa .fac .grid.grid > .p {
     transform: none;
   }
 }
+
+/* The two track cards: each links to its page, and the whole card is clickable. */
+html body .pg-africa .trk2x .tp .tt .tplink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+html body .pg-africa .trk2x .tp:has(.tplink) {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+html body .pg-africa .trk2x .tp:has(.tplink:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+}
+html body .pg-africa .trk2x .tp:has(.tplink:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+html body .pg-africa .trk2x .tt .tplink:focus-visible {
+  outline: none;
+}
+@media (max-width: 760px) {
+  html body .pg-africa .trk2x .tt .tplink:not(.pg-keep *) {
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .pg-africa .trk2x .tp:has(.tplink:hover) {
+    transform: none;
+  }
+}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { SiteContent } from "@/content/schema";
 import styles from "./Footer.module.css";
 import { siteHref } from "./siteHref";
+import { Txt } from "@/components/site/Txt";
 
 export function Footer({ content: c }: { content: SiteContent["footer"] }) {
   return (
@@ -26,7 +27,9 @@ export function Footer({ content: c }: { content: SiteContent["footer"] }) {
                 className={styles.byline}
               />
             </span>
-            <p className={styles.tagline}>{c.tagline}</p>
+            <p className={styles.tagline}>
+              <Txt text={c.tagline} />
+            </p>
           </div>
 
           {c.columns.map((col, i) => (

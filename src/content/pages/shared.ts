@@ -45,7 +45,7 @@ export const sharedDefaults: { [K in keyof typeof sharedSchemas]: z.infer<(typeo
   siteClosing: {
     heading: "Ready to ascend?",
     date: "Programme starts in late January 2027. Applications close shortly before the first session.",
-    cta: { label: "Apply now", href: APPLY_URL },
+    cta: { label: "Take your seat", href: "/save-the-date" },
   },
   sitePopup: {
     enabled: true,

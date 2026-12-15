@@ -1,7 +1,7 @@
 /** FAQs page (/faq). */
 import { z } from "zod";
 import { linkSchema } from "../blocks";
-import { APPLY_URL, pageMetaSchema } from "./shared";
+import { pageMetaSchema } from "./shared";
 
 export const faqPageSchemas = {
   faqPageMeta: pageMetaSchema,
@@ -297,16 +297,17 @@ export const faqPageDefaults: Content = {
     heading: "Still have a question *for us?*",
     body: "Join our office hours. Bring your questions and your half-formed ideas: whether Ascend is the right year for you, which track fits, how to talk to your employer about the fee, or the thing you have not worked out how to ask yet. A person from the team is on the call, not a form.",
     tags: ["Open to everyone", "No application needed", "Before you commit"],
-    cta: { label: "Join office hours", href: "#join" },
+    // No link yet: the button shows but goes nowhere until a link is added in the admin.
+    cta: { label: "Join office hours", href: "" },
     note: "Or email [hello@included.vc](mailto:hello@included.vc) and a person replies.",
   },
   faqPageEnd: {
     heading: "We cannot wait to see *you ascend.*",
     body: "Fourteen live weeks. One intake, starting in late January 2027.",
-    cta: { label: "Ready to ascend", href: APPLY_URL },
+    cta: { label: "Take your seat", href: "/save-the-date" },
     small: "Shown in your local time · Partners fund the majority of the cost · Ascend by Included VC",
     strip: "Included VC Limited · Be kind · Don’t compete · Pay it forward · Sparkle",
-    stripCta: { label: "Ready to ascend", href: "#join" },
+    stripCta: { label: "Take your seat", href: "/save-the-date" },
   },
 };
 

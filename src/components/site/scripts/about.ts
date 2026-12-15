@@ -60,7 +60,7 @@ function ascendOrb(opts){
   if(SMALL){var rows=Math.ceil(N/cols);RG=Math.min(gap*.62,(H-140)/Math.max(1,rows-1));topG=cy-((rows-1)*RG)/2;}
   else{/* two groups side by side: each gets columns in proportion to its number of logos, so neither runs long; logos shrink a little only if space is tight */
    var ws=chips.map(function(c){var im=c.querySelector('img');return Math.max(c.offsetWidth,im?im.offsetWidth:0)}).sort(function(a,b){return a-b}),cw=ws.length?ws[Math.floor(ws.length*.9)]:100,chh=chips[0]?chips[0].offsetHeight:60,K=mob?4:Math.max(5,Math.min(7,Math.floor((W-80)/(cw*.84))));
-   colsG=Math.max(2,Math.min(K-2,Math.floor(K*gTotal/Math.max(1,N))));colsA=Math.max(2,K-colsG);
+   colsG=Math.max(2,Math.min(K-2,Math.round(K*gTotal/Math.max(1,N))));colsA=Math.max(2,K-colsG);
    gap=Math.min(mob?102:220,(W-(mob?24:80))/(colsG+colsA+(mob?.6:.8)));var gut=gap*(mob?.6:.8),st=(W-(colsG+colsA)*gap-gut)/2;leftX=st+colsG*gap/2;rightX=st+colsG*gap+gut+colsA*gap/2;
    var mr=Math.max(Math.ceil(gTotal/colsG),Math.ceil(aTotal/colsA));
    if(mob){topG=topA=Math.max(118,cy-152);RG=Math.min(gap*.62,(H-topG-26)/Math.max(1,mr-1));}

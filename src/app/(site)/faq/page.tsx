@@ -84,9 +84,14 @@ export default async function FaqPage() {
                 </div>
               </div>
               <div className="act">
-                <a className="btn" href={safeHref(oh.cta.href)}>
-                  {oh.cta.label}
-                </a>
+                {/* With no link (or "#") it is shown as a button that goes nowhere, until one is added in the admin. */}
+                {oh.cta.href.trim() && oh.cta.href.trim() !== "#" ? (
+                  <a className="btn" href={safeHref(oh.cta.href)}>
+                    {oh.cta.label}
+                  </a>
+                ) : (
+                  <span className="btn nolink">{oh.cta.label}</span>
+                )}
                 <small>
                   <Txt text={oh.note} />
                 </small>

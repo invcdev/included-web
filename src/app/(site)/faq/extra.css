@@ -3,3 +3,65 @@
 .pg-faq .faq-foot a,.pg-faq .av2oh small a{color:inherit}
 .pg-faq .faq-strip{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
 .pg-faq .faq-strip .btn{padding:9px 15px;font-size:12px;letter-spacing:0;text-transform:none}
+
+/* The closing band and the strip under it: rounded "Take your seat" buttons like the rest of the site
+   (white on the blue band and on the dark strip). */
+html body .pg-faq .av2end .btn.lt,
+html body .pg-faq .faq-strip .btn.lt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+html body .pg-faq .av2end .btn.lt {
+  height: 54px;
+  padding: 0 30px;
+  font-size: 16px;
+}
+html body .pg-faq .faq-strip .btn.lt {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+html body .pg-faq .av2end .btn.lt:hover,
+html body .pg-faq .faq-strip .btn.lt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+}
+html body .pg-faq .av2end .btn.lt:focus-visible,
+html body .pg-faq .faq-strip .btn.lt:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Office hours: the same rounded dark button as the site's other buttons. */
+html body .pg-faq .av2oh .act .btn {
+  display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #141413;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html body .pg-faq .av2oh .act .btn.nolink {
+  cursor: default;
+}
+html body .pg-faq .av2oh .act .btn.nolink:hover {
+  transform: none;
+  box-shadow: none;
+}

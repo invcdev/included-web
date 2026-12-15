@@ -34,40 +34,17 @@ export type PressStripContent = z.infer<typeof pressStripSchema>;
 /* ---------- defaults ---------- */
 
 export const PARTNER_LOGOS: [string, string, "global" | "africa"][] = [
-  ["g_bitkraft", "BITKRAFT", "global"],
   ["g_creandum", "Creandum", "global"],
   ["g_daphni", "daphni", "global"],
   ["g_eif", "European Investment Fund", "global"],
   ["g_hsbc", "HSBC", "global"],
-  ["g_hv", "HV Capital", "global"],
   ["g_mangrove", "Mangrove Capital Partners", "global"],
+  ["g_mouro", "Mouro Capital", "global"],
   ["g_notion", "Notion Capital", "global"],
-  ["g_seedcamp", "Seedcamp", "global"],
   ["g_wilson", "Wilson Sonsini", "global"],
-  ["g_awief", "AWIEF (Africa Women Innovation & Entrepreneurship Forum)", "global"],
-  ["g_bfa", "BFA Global", "global"],
-  ["g_camco", "Camco", "global"],
-  ["g_craf", "Climate Resilient Africa Fund (CRAF)", "global"],
-  ["g_araf", "Acumen Resilient Agriculture Fund (ARAF)", "global"],
-  ["g_algebra", "Algebra Ventures", "global"],
-  ["g_dob", "DOB Equity", "global"],
-  ["g_e3", "E3 Capital", "global"],
-  ["g_firstcircle", "First Circle", "global"],
-  ["g_frontend", "FrontEnd", "global"],
-  ["g_keyo", "Keyo Ventures", "global"],
-  ["g_khuwaylid", "Khuwaylid Capital", "global"],
-  ["g_kinjani", "Kinjani", "global"],
-  ["g_loftyinc", "LoftyInc Capital", "global"],
-  ["g_risingtide", "The Rising Tide Africa", "global"],
-  ["g_sahel", "Sahel Capital", "global"],
-  ["g_sayuni", "Sayuni Capital", "global"],
-  ["g_trium", "Trium", "global"],
-  ["g_vestedworld", "Vested World", "global"],
-  ["g_weav", "WEAV", "global"],
-  ["g_acv", "Africa Climate Ventures", "global"],
-  ["g_chui", "Chui Ventures", "global"],
-  ["g_kazana", "Kazana Fund", "global"],
-  ["g_wcap", "wCap", "global"],
+  ["g_bitkraft", "BITKRAFT", "global"],
+  ["g_hv", "HV Capital", "global"],
+  ["g_esprit", "Esprit Foundation", "global"],
   ["a_undp", "UNDP", "africa"],
   ["a_timbuktoo", "timbuktoo", "africa"],
   ["a_german", "German Cooperation", "africa"],
@@ -86,10 +63,10 @@ export const PARTNER_LOGOS: [string, string, "global" | "africa"][] = [
   ["a_sabou", "Sabou Capital", "africa"],
 ];
 
-/** The partners on the Ascend, Ascend Africa and About pages (the Partners and Programme pages show every partner). */
+/** The partners on the Ascend, Ascend Africa and About pages, in order (the same partners as the Partners and Programme pages). */
 export const ASCEND_PARTNER_KEYS = [
-  "g_creandum", "g_daphni", "g_eif", "g_hsbc", "g_mangrove", "g_notion", "g_seedcamp", "g_wilson",
-  "g_awief", "g_bfa", "g_camco", "g_craf", "g_araf", "g_algebra", "g_dob", "g_e3", "g_firstcircle", "g_frontend", "g_keyo", "g_khuwaylid", "g_kinjani", "g_loftyinc", "g_risingtide", "g_sahel", "g_sayuni", "g_trium", "g_vestedworld", "g_weav", "g_acv", "g_chui", "g_kazana", "g_wcap",
+  "g_creandum", "g_daphni", "g_eif", "g_hsbc", "g_mangrove", "g_mouro", "g_notion", "g_wilson",
+  "g_bitkraft", "g_hv", "g_esprit",
   "a_undp", "a_timbuktoo", "a_german", "a_giz", "a_sais", "a_fsd", "a_aban", "a_ahl", "a_aruwa", "a_atg",
   "a_enza", "a_launch", "a_jedar", "a_madica", "a_persistent", "a_sabou",
 ];
