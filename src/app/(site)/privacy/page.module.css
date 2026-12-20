@@ -1,0 +1,99 @@
+/* The privacy policy: one reading column, the site's type, the spectrum as a single rule. */
+.doc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 96px 24px 120px;
+  color: var(--ink);
+}
+
+.head {
+  padding-bottom: 32px;
+  border-bottom: 3px solid transparent;
+  border-image: var(--spectrum) 1;
+}
+
+.eyebrow {
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.6vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.updated {
+  margin-top: 18px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.body {
+  margin-top: 48px;
+  font-size: 17px;
+  line-height: 1.68;
+}
+
+.body p {
+  margin-top: 16px;
+}
+
+.h2 {
+  margin-top: 52px;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.4vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.h2:first-child {
+  margin-top: 0;
+}
+
+.sub {
+  margin-top: 30px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.list {
+  margin-top: 16px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.list li {
+  margin-top: 10px;
+}
+
+.list li::marker {
+  color: var(--brand);
+}
+
+.body a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.body a:hover {
+  color: var(--brand);
+}
+
+@media (max-width: 640px) {
+  .doc {
+    padding: 64px 20px 88px;
+  }
+
+  .body {
+    font-size: 16.5px;
+  }
+}
