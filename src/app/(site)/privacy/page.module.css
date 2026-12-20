@@ -1,8 +1,8 @@
 /* The privacy policy: one reading column, the site's type, the spectrum as a single rule. */
 .doc {
-  max-width: 760px;
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 96px 24px 120px;
+  padding: 96px var(--gutter) 120px;
   color: var(--ink);
 }
 
@@ -37,8 +37,8 @@
 
 .body {
   margin-top: 48px;
-  font-size: 17px;
-  line-height: 1.68;
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 .body p {
