@@ -15,7 +15,7 @@ export async function generateMetadata() {
 
 export default async function FaqPage() {
   const c = await requirePageOn("faq");
-  const { faqPageHero: h, faqPageList: list, faqPageOfficeHours: oh, faqPageEnd: end } = c;
+  const { faqPageHero: h, faqPageList: list, faqPageOfficeHours: oh } = c;
   return (
     <PageRoot page="faq">
       <JsonLd data={faqPageData(list.groups)} />
@@ -100,29 +100,6 @@ export default async function FaqPage() {
           </div>
         </section>
 
-        <section className="av2end" id="join">
-          <div className="w">
-            <h2>
-              <Txt text={end.heading} />
-            </h2>
-            <p>
-              <Txt text={end.body} />
-            </p>
-            <a className="btn lt" href={safeHref(end.cta.href)}>
-              {end.cta.label}
-            </a>
-            <small>{end.small}</small>
-          </div>
-        </section>
-
-        <div className="av2tag">
-          <div className="w faq-strip">
-            <span>{end.strip}</span>
-            <a className="btn lt" href={safeHref(end.stripCta.href)}>
-              {end.stripCta.label}
-            </a>
-          </div>
-        </div>
       </div>
 
       <SiteClosing content={c.siteClosing} />
