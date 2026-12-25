@@ -159,6 +159,9 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
   const weeks = curriculum.blocks.flatMap((b) => b.weeks);
   const people = A ? c.africaFaculty.people : allFaculty(c);
   const room = c.everyoneIncluded;
+  // The office hours card under the FAQs reads the FAQ page's card, so the office hours
+  // message is written once, under FAQs in /admin, and both pages follow it.
+  const officeHours = c.faqPageOfficeHours;
   const ticket = A ? c.africaTicket : c.ticket;
   const pal = palette(A);
   // The alumni globe and Notable alumni (Ascend only) use the Alumni page's cities and Fellows.
@@ -361,6 +364,25 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
 
         <Breath t={c.seatCtas.afterIntroducing.testimonial} brk />
         <Band c={c.seatCtas.afterIntroducing} />
+
+        {/* ---------- Office hours, directly under the "Ascend starts" band ---------- */}
+        <section className="ohband">
+          <div className="w">
+            <div className="ohbox">
+              <div>
+                <b>{join.question.title}</b>
+                <p>{join.question.text}</p>
+              </div>
+              {join.question.cta.href.trim() && join.question.cta.href.trim() !== "#" ? (
+                <a className="btn ghost" href={safeHref(join.question.cta.href)}>
+                  {join.question.cta.label}
+                </a>
+              ) : (
+                <span className="btn ghost nolink">{join.question.cta.label}</span>
+              )}
+            </div>
+          </div>
+        </section>
 
         {/* ---------- Curriculum ---------- */}
         <section className="sec cur" id="curriculum">
@@ -1018,6 +1040,42 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
                     ))}
                   </div>
                 ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Office hours card, under the FAQs (the FAQ page's card) ---------- */}
+        <section className="ohfaq" id="office-hours">
+          <div className="w">
+            <div className="card">
+              <div>
+                <div className="eb">{officeHours.eyebrow}</div>
+                <h3>
+                  <Txt text={officeHours.heading} />
+                </h3>
+                <p>
+                  <Txt text={officeHours.body} />
+                </p>
+                <div className="when">
+                  {officeHours.tags.map((t, i) => (
+                    <span key={i}>{t}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="act">
+                {officeHours.cta.href.trim() && officeHours.cta.href.trim() !== "#" ? (
+                  <a className="btn" href={safeHref(officeHours.cta.href)}>
+                    {officeHours.cta.label}
+                  </a>
+                ) : (
+                  <span className="btn nolink">{officeHours.cta.label}</span>
+                )}
+                {officeHours.note && (
+                  <small>
+                    <Txt text={officeHours.note} />
+                  </small>
+                )}
               </div>
             </div>
           </div>
