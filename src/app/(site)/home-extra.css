@@ -700,8 +700,20 @@ html body .pg-home .ohfaq .act {
   align-items: flex-start;
 }
 html body .pg-home .ohfaq .act .btn {
-  width: 100%;
+  display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
+  align-items: center;
   justify-content: center;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #141413;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 html body .pg-home .ohfaq .act small {
   font-size: 12px;
