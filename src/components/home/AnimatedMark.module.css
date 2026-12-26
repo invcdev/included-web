@@ -1,0 +1,248 @@
+/*
+ * The animated Ascend logo (see AnimatedMark.tsx). Timeline, about 5.4 seconds, once:
+ *   0.0s  underline draws in, with a glowing tip
+ *   0.75s the colour chart in the A rises, bar by bar
+ *   1.3s  the A sweeps in
+ *   1.85s S, C, E, N, D rise from behind the underline while a spark arcs over them
+ *   3.0s  the E's colour block lights up
+ *   3.4s  "By Included VC" writes in
+ *   4.4s  a shine runs along the underline
+ * It then holds, fades out (.fade) and starts again, on a loop while on screen (see AnimatedMark.tsx).
+ * Units in transforms are the drawing's own units (it is 1290 wide).
+ */
+
+.mark {
+  display: block;
+}
+.mark :global(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: opacity 0.45s ease;
+}
+/* The end of each loop: the finished logo fades out before it builds again. */
+.fade :global(svg) {
+  opacity: 0;
+}
+
+/* Effects only exist while the animation plays. */
+.mark :global(.am-tip),
+.mark :global(.am-spark),
+.mark :global(.am-trail),
+.mark :global(.am-shine) {
+  opacity: 0;
+}
+
+.mark :global(#am-underline),
+.mark :global(#am-A),
+.mark :global(#am-S),
+.mark :global(#am-C),
+.mark :global(#am-E),
+.mark :global(#am-N),
+.mark :global(#am-D),
+.mark :global(#am-chart),
+.mark :global(#am-block),
+.mark :global(#am-byline) {
+  transform-box: fill-box;
+}
+
+/* Ready to play: the parts start hidden. */
+.ready :global(#am-underline) {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.ready :global(#am-chart) {
+  clip-path: inset(0 100% 0 0);
+}
+.ready :global(#am-A) {
+  opacity: 0;
+  transform-origin: 0 100%;
+}
+.ready :global(#am-S),
+.ready :global(#am-C),
+.ready :global(#am-E),
+.ready :global(#am-N),
+.ready :global(#am-D) {
+  transform: translateY(270px);
+}
+.ready :global(#am-block) {
+  opacity: 0;
+}
+.ready :global(#am-byline) {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Playing. */
+.play :global(#am-underline) {
+  animation: am-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.play :global(.am-tip) {
+  animation: am-tip 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.play :global(#am-chart) {
+  animation: am-bars 0.55s steps(7, end) 0.75s both;
+}
+.play :global(#am-A) {
+  animation: am-sweep 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) 1.3s both;
+}
+.play :global(#am-S) {
+  animation: am-rise 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.08) 1.85s both;
+}
+.play :global(#am-C) {
+  animation: am-rise 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.08) 2s both;
+}
+.play :global(#am-E) {
+  animation: am-rise 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.08) 2.15s both;
+}
+.play :global(#am-N) {
+  animation: am-rise 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.08) 2.3s both;
+}
+.play :global(#am-D) {
+  animation: am-rise 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.08) 2.45s both;
+}
+.play :global(#am-block) {
+  animation: am-light 0.7s ease-out 3s both;
+}
+.play :global(#am-byline) {
+  animation: am-type 0.8s steps(12, end) 3.4s both;
+}
+.play :global(.am-shine) {
+  animation: am-shine 1s ease-in-out 4.4s both;
+}
+/* The spark follows an arc over the letters (only where the browser can move along a path). */
+@supports (offset-path: path("M0 0")) {
+  .mark :global(.am-spark) {
+    offset-path: path("M 470 330 C 720 170, 1180 170, 1460 430");
+    offset-rotate: 0deg;
+  }
+  .play :global(.am-spark) {
+    animation: am-arc 1.1s ease-in-out 1.8s both;
+  }
+  /* A short streak that travels with the spark. */
+  .mark :global(.am-trail) {
+    stroke-dasharray: 160 1000;
+    stroke-dashoffset: 160;
+  }
+  .play :global(.am-trail) {
+    animation: am-trail 1.1s ease-in-out 1.8s both;
+  }
+}
+
+@keyframes am-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes am-tip {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(1281px);
+  }
+}
+@keyframes am-bars {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes am-sweep {
+  from {
+    opacity: 0;
+    transform: rotate(-38deg);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+@keyframes am-rise {
+  from {
+    transform: translateY(270px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes am-light {
+  0% {
+    opacity: 0;
+    filter: brightness(2.2);
+  }
+  55% {
+    opacity: 1;
+    filter: brightness(1.6);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes am-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes am-shine {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(1441px);
+  }
+}
+@keyframes am-arc {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes am-trail {
+  0% {
+    stroke-dashoffset: 160;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    stroke-dashoffset: -1000;
+    opacity: 0;
+  }
+}

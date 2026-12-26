@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- images may be Cloudinary or /public; sizes come from the content */
 import type { getSiteContent } from "@/content";
+import { AnimatedMark } from "@/components/home/AnimatedMark";
+import { ASCEND_MARKS } from "@/components/home/ascendMarks";
 import { PageRoot } from "@/components/site/PageRoot";
 import { Txt, safeHref } from "@/components/site/Txt";
 import { TuesdaySlot, AFRICA_CITIES } from "@/components/home/TuesdaySlot";
@@ -330,7 +332,15 @@ export function AscendPage({ c, africa: A = false }: { c: Content; africa?: bool
               <div>
                 <div className="eb">{intro.eyebrow}</div>
                 {intro.mark && (
-                  <img className="mark" src={intro.mark.url} alt={intro.mark.alt} width={intro.mark.width ?? 260} height={intro.mark.height ?? 83} />
+                  // Animated once when it scrolls into view (the plain image if the admin picks another file).
+                  <AnimatedMark
+                    className="mark"
+                    svg={ASCEND_MARKS[intro.mark.url]}
+                    url={intro.mark.url}
+                    alt={intro.mark.alt}
+                    width={intro.mark.width ?? 260}
+                    height={intro.mark.height ?? 83}
+                  />
                 )}
                 {intro.definition && <p className="idef">{intro.definition}</p>}
                 {intro.definition2 && <p className="idef2">{intro.definition2}</p>}
